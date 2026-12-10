@@ -105,6 +105,112 @@
       }
       input, select, textarea { font-size: 16px !important; }
     }
+
+    /* ==================== MOBILE PHONE APP MODE ==================== */
+    body.mobile-app-mode #t-left-nav-sidebar,
+    body.mobile-app-mode #view-student header .hidden.md\:flex,
+    body.mobile-app-mode .desktop-only-in-app {
+      display: none !important;
+    }
+    body.mobile-app-mode #t-mobile-bottom-nav:not(.hidden),
+    body.mobile-app-mode #s-mobile-bottom-nav:not(.hidden) {
+      display: grid !important;
+    }
+    body.mobile-app-mode #s-mobile-exam-bar:not(.hidden) {
+      display: flex !important;
+    }
+    body.mobile-app-mode #view-teacher main,
+    body.mobile-app-mode #view-student main {
+      padding-left: 0.75rem !important;
+      padding-right: 0.75rem !important;
+      padding-top: 0.85rem !important;
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)) !important;
+    }
+    body.mobile-app-mode #view-teacher .md\:flex-row,
+    body.mobile-app-mode #view-teacher .lg\:flex-row,
+    body.mobile-app-mode #view-student .md\:flex-row,
+    body.mobile-app-mode #view-student .lg\:flex-row {
+      flex-direction: column !important;
+    }
+    body.mobile-app-mode #view-teacher main .md\:grid-cols-2,
+    body.mobile-app-mode #view-teacher main .md\:grid-cols-3,
+    body.mobile-app-mode #view-teacher main .md\:grid-cols-4,
+    body.mobile-app-mode #view-teacher main .lg\:grid-cols-2,
+    body.mobile-app-mode #view-teacher main .lg\:grid-cols-3,
+    body.mobile-app-mode #view-teacher main .lg\:grid-cols-4,
+    body.mobile-app-mode #view-teacher main .lg\:grid-cols-12,
+    body.mobile-app-mode #view-teacher main .xl\:grid-cols-2,
+    body.mobile-app-mode #view-teacher main .xl\:grid-cols-3,
+    body.mobile-app-mode #view-teacher main .xl\:grid-cols-4,
+    body.mobile-app-mode #view-student main .md\:grid-cols-2,
+    body.mobile-app-mode #view-student main .md\:grid-cols-3,
+    body.mobile-app-mode #view-student main .md\:grid-cols-4,
+    body.mobile-app-mode #view-student main .lg\:grid-cols-2,
+    body.mobile-app-mode #view-student main .lg\:grid-cols-3,
+    body.mobile-app-mode #view-student main .lg\:grid-cols-4,
+    body.mobile-app-mode #view-student main .lg\:grid-cols-12 {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+    body.mobile-app-mode #view-teacher header > div,
+    body.mobile-app-mode #view-student header > div {
+      height: 3.5rem !important;
+      padding-left: 0.75rem !important;
+      padding-right: 0.75rem !important;
+    }
+    body.mobile-app-mode #take-sticky-topbar {
+      top: 3.5rem !important;
+    }
+    body.mobile-app-mode .pick-p1,
+    body.mobile-app-mode .pick-p2,
+    body.mobile-app-mode .arena-opt-btn {
+      min-height: 44px;
+    }
+    @media (min-width: 501px) {
+      body.mobile-app-mode {
+        background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%) !important;
+      }
+      body.mobile-app-mode #view-login,
+      body.mobile-app-mode #view-teacher,
+      body.mobile-app-mode #view-student {
+        max-width: 430px !important;
+        width: 100% !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        min-height: 100dvh !important;
+        background-color: #f8fafc;
+        box-shadow: 0 25px 70px rgba(0, 0, 0, 0.55);
+        border-left: 1px solid rgba(255, 255, 255, 0.14);
+        border-right: 1px solid rgba(255, 255, 255, 0.14);
+        position: relative;
+      }
+      body.mobile-app-mode #view-login {
+        padding: 1rem !important;
+        justify-content: center !important;
+      }
+      body.mobile-app-mode #t-mobile-bottom-nav,
+      body.mobile-app-mode #s-mobile-bottom-nav,
+      body.mobile-app-mode #s-mobile-exam-bar,
+      body.mobile-app-mode #offline-status-bar {
+        max-width: 430px !important;
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%) !important;
+        width: 100% !important;
+      }
+      body.mobile-app-mode #modal-overlay {
+        padding: 0.75rem !important;
+      }
+      body.mobile-app-mode #modal-box {
+        max-width: 410px !important;
+      }
+      body.mobile-app-mode #toast-container {
+        right: auto !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        max-width: 400px !important;
+      }
+    }
+
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-blue-100 selection:text-blue-900">
@@ -144,6 +250,18 @@
       <circle cx="1060" cy="560" r="210" stroke="#0d9488" stroke-width="1.5"/>
       <path d="M -50 560 C 220 260, 420 660, 650 380 S 1020 120, 1260 320" stroke="#2563eb" stroke-width="2.5"/>
     </svg>
+
+    <!-- Top Mobile/Desktop App Switcher -->
+    <div class="relative z-20 w-full max-w-[440px] flex items-center justify-between gap-2 mb-2 sm:mb-3 animate-fade">
+      <button type="button" class="btn-install-pwa-guide inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 hover:bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-bold shadow-sm transition">
+        <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+        <span>Cài lên Điện thoại</span>
+      </button>
+      <button type="button" class="btn-toggle-mobile-mode inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900 text-white hover:bg-slate-800 text-[11px] font-bold shadow-sm transition" title="Chuyển đổi giao diện Điện thoại / Máy tính">
+        <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
+        <span>Giao diện Máy tính</span>
+      </button>
+    </div>
 
     <!-- Centered Brand Header -->
     <div class="relative z-10 text-center mb-2 sm:mb-6 animate-fade">
@@ -291,34 +409,27 @@
 
 
 
-        <div class="flex items-center gap-2 shrink-0">
-          <button id="btn-classroom-toolkit" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-200 transition" title="Vòng quay gọi tên & Đồng hồ thảo luận nhóm">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-classroom-toolkit" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-200 transition" title="Vòng quay gọi tên & Đồng hồ thảo luận nhóm">
             <i data-lucide="timer" class="w-3.5 h-3.5 text-amber-600"></i>
-            <span class="hidden sm:inline">Dạy học trên lớp</span>
+            <span class="desktop-only-in-app hidden sm:inline">Dạy học trên lớp</span>
           </button>
-          <button id="t-switch-student-btn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition">
+          <button id="t-switch-student-btn" type="button" class="desktop-only-in-app hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition">
             <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
             Thi thử (HS)
           </button>
-          <button type="button" class="btn-toggle-fullscreen inline-flex items-center justify-center p-1.5 rounded-lg text-slate-600 hover:text-blue-700 hover:bg-blue-50 border border-slate-200 transition" title="Toàn màn hình">
+          <button type="button" class="btn-toggle-mobile-mode inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition" title="Chuyển giao diện Điện thoại / Máy tính">
+            <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
+            <span>Máy tính</span>
+          </button>
+          <button type="button" class="btn-toggle-fullscreen desktop-only-in-app inline-flex items-center justify-center p-1.5 rounded-lg text-slate-600 hover:text-blue-700 hover:bg-blue-50 border border-slate-200 transition" title="Toàn màn hình">
             <i data-lucide="maximize-2" class="w-4 h-4"></i>
           </button>
-          <button id="t-logout-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 transition">
+          <button id="t-logout-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 transition" title="Đăng xuất">
             <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-            <span class="hidden sm:inline">Đăng xuất</span>
+            <span class="desktop-only-in-app hidden sm:inline">Đăng xuất</span>
           </button>
         </div>
-      </div>
-
-      <!-- Mobile Tabs -->
-      <div class="md:hidden border-t border-slate-100 px-3 py-2 flex items-center gap-1.5 overflow-x-auto custom-scroll">
-        <button data-t-tab="dashboard" type="button" class="t-nav-btn-m shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-700 text-white">Tổng quan</button>
-        <button data-t-tab="create" type="button" class="t-nav-btn-m shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">Soạn đề 4 phần AI</button>
-        <button data-t-tab="exams" type="button" class="t-nav-btn-m shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">Ngân hàng đề</button>
-        <button data-t-tab="students" type="button" class="t-nav-btn-m shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">Lớp &amp; Học sinh</button>
-        <button data-t-tab="resources" type="button" class="t-nav-btn-m shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">Tài nguyên</button>
-        <button data-t-tab="analytics" type="button" class="t-nav-btn-m shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">Thống kê</button>
-        <button data-t-tab="settings" type="button" class="t-nav-btn-m shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">Cài đặt</button>
       </div>
     </header>
 
@@ -1343,7 +1454,11 @@ Lời giải: $y'=3x^2-3=0 \Rightarrow x=1$. So sánh $y(0)=1, y(1)=-1, y(2)=3 \
           <button id="s-nav-mistakes" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition">Câu sai (<span id="s-mistake-count">0</span>)</button>
           <button id="s-nav-history" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 border border-slate-200 transition">Lịch sử</button>
           </div>
-          <button type="button" class="btn-toggle-fullscreen inline-flex items-center justify-center p-1.5 rounded-lg text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 border border-slate-200 transition" title="Toàn màn hình">
+          <button type="button" class="btn-toggle-mobile-mode inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition" title="Chuyển giao diện Điện thoại / Máy tính">
+            <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
+            <span>Máy tính</span>
+          </button>
+          <button type="button" class="btn-toggle-fullscreen desktop-only-in-app inline-flex items-center justify-center p-1.5 rounded-lg text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 border border-slate-200 transition" title="Toàn màn hình">
             <i data-lucide="maximize-2" class="w-4 h-4"></i>
           </button>
           <button id="s-logout-btn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 transition">
@@ -1856,6 +1971,85 @@ Lời giải: $y'=3x^2-3=0 \Rightarrow x=1$. So sánh $y(0)=1, y(1)=-1, y(2)=3 \
     </main>
   </div>
 
+  <!-- FULLSCREEN CLASSROOM REVIEW PROJECTOR OVERLAY -->
+  <div id="projector-review-overlay" class="hidden fixed inset-0 z-[90] bg-slate-950 text-white flex flex-col">
+    <div class="px-6 py-4 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between gap-4 flex-wrap">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="px-3 py-1 rounded-xl bg-blue-600 text-white text-xs font-extrabold uppercase">Chiếu chữa đề</span>
+        <div class="min-w-0">
+          <div id="proj-exam-title" class="text-sm sm:text-base font-bold text-white truncate">Đề thi Toán THPT</div>
+          <div id="proj-meta-sub" class="text-xs text-slate-400">Câu 1 / 10</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="proj-font-down" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">A-</button>
+        <button id="proj-font-up" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">A+</button>
+        <button id="proj-toggle-sol" type="button" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">Hiện đáp án &amp; lời giải (Space)</button>
+        <button id="proj-close-btn" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">Đóng (Esc)</button>
+      </div>
+    </div>
+    <div id="proj-body" class="flex-1 overflow-y-auto px-6 sm:px-14 py-8 max-w-5xl w-full mx-auto space-y-6"></div>
+    <div class="px-6 py-3.5 bg-slate-900/90 border-t border-slate-800 flex items-center justify-between gap-4">
+      <button id="proj-prev-btn" type="button" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold transition">← Câu trước</button>
+      <div id="proj-dots" class="flex items-center gap-1.5 flex-wrap justify-center"></div>
+      <button id="proj-next-btn" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-bold transition">Câu tiếp theo →</button>
+    </div>
+  </div>
+
+  <!-- MOBILE FULLSCREEN BOTTOM NAV: TEACHER -->
+  <nav id="t-mobile-bottom-nav" class="hidden md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 safe-bottom px-1 py-1.5 grid grid-cols-5 gap-1 shadow-[0_-4px_20px_rgba(15,23,42,0.08)]">
+    <button type="button" data-tm-tab="dashboard" class="tm-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-blue-700 bg-blue-50">
+      <i data-lucide="layout-dashboard" class="w-4 h-4 mb-0.5"></i>Tổng quan
+    </button>
+    <button type="button" data-tm-tab="create" class="tm-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold text-slate-600">
+      <i data-lucide="sparkles" class="w-4 h-4 mb-0.5"></i>Soạn đề
+    </button>
+    <button type="button" data-tm-tab="exams" class="tm-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold text-slate-600">
+      <i data-lucide="folder-kanban" class="w-4 h-4 mb-0.5"></i>Ngân hàng
+    </button>
+    <button type="button" data-tm-tab="students" class="tm-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold text-slate-600">
+      <i data-lucide="users" class="w-4 h-4 mb-0.5"></i>Lớp &amp; HS
+    </button>
+    <button type="button" id="tm-more-btn" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold text-slate-600">
+      <i data-lucide="layout-grid" class="w-4 h-4 mb-0.5"></i>Thêm
+    </button>
+  </nav>
+
+  <!-- MOBILE FULLSCREEN BOTTOM NAV: STUDENT -->
+  <nav id="s-mobile-bottom-nav" class="hidden md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 safe-bottom px-1 py-1.5 grid grid-cols-5 gap-1 shadow-[0_-4px_20px_rgba(15,23,42,0.08)]">
+    <button type="button" data-sm-view="lobby" class="sm-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-emerald-700 bg-emerald-50">
+      <i data-lucide="door-open" class="w-4 h-4 mb-0.5"></i>Phòng thi
+    </button>
+    <button type="button" data-sm-view="flashcards" class="sm-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold text-slate-600">
+      <i data-lucide="layers" class="w-4 h-4 mb-0.5"></i>Công thức
+    </button>
+    <button type="button" data-sm-view="arena" class="sm-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold text-slate-600">
+      <i data-lucide="flame" class="w-4 h-4 mb-0.5"></i>Đấu trường
+    </button>
+    <button type="button" data-sm-view="mistakes" class="sm-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold text-slate-600">
+      <i data-lucide="alert-circle" class="w-4 h-4 mb-0.5"></i>Câu sai
+    </button>
+    <button type="button" id="sm-more-btn" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold text-slate-600">
+      <i data-lucide="menu" class="w-4 h-4 mb-0.5"></i>Thêm
+    </button>
+  </nav>
+
+  <!-- MOBILE FULLSCREEN EXAM TAKING ACTION BAR -->
+  <div id="s-mobile-exam-bar" class="hidden lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 safe-bottom px-3 py-2 flex items-center justify-between gap-2 shadow-[0_-4px_20px_rgba(15,23,42,0.1)]">
+    <button type="button" id="sm-jump-nav" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold flex items-center gap-1">
+      <i data-lucide="grid" class="w-3.5 h-3.5"></i>Sơ đồ câu
+    </button>
+    <button type="button" id="sm-open-calc" class="px-3 py-2 rounded-xl bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold flex items-center gap-1">
+      <i data-lucide="calculator" class="w-3.5 h-3.5"></i>Máy tính
+    </button>
+    <button type="button" id="sm-open-pad" class="px-3 py-2 rounded-xl bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-bold flex items-center gap-1">
+      <i data-lucide="pen-tool" class="w-3.5 h-3.5"></i>Nháp
+    </button>
+    <button type="button" id="sm-submit-btn" class="flex-1 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold shadow-sm">
+      Nộp bài
+    </button>
+  </div>
+
   <script>
     (function () {
       'use strict';
@@ -2036,18 +2230,17 @@ Lời giải: $y'=3x^2-3=0 \Rightarrow x=1$. So sánh $y(0)=1, y(1)=-1, y(2)=3 \
         s = s.replace(/(\d)([a-zA-Z(])/g, '$1*$2');
         s = s.replace(/([x)])(\()/g, '$1*$2');
         s = s.replace(/\)\s*([a-zA-Z\d])/g, ')*$1');
+        s = s.replace(/\b(ln|sin|cos|tan|sqrt|abs|log|exp|pow)\b/g, (_, f) => 'Math.' + (f === 'ln' ? 'log' : f));
+        s = s.replace(/\bpi\b/gi, 'Math.PI');
+        s = s.replace(/\be\b/g, 'Math.E');
         // Convert ^ safely to Math.pow from right to left (avoids JS unary -x**2 SyntaxError!)
-        const powToken = '(?:Math\\.[a-zA-Z0-9_]+\\([^()]*\\)|[a-zA-Z_][a-zA-Z0-9_]*\\([^()]*\\)|\\([^()]+\\)|[a-zA-Z_][a-zA-Z0-9_]*|\\d+(?:\\.\\d+)?)';
+        const powToken = '(?:Math\\.[a-zA-Z0-9_]+\\([^()]*\\)|\\([^()]+\\)|[a-zA-Z_][a-zA-Z0-9_]*|\\d+(?:\\.\\d+)?)';
         const powRe = new RegExp(`(${powToken})\\s*\\^\\s*(-?${powToken})`);
         let guard = 0;
         while (powRe.test(s) && guard++ < 25) {
           s = s.replace(powRe, 'Math.pow($1,$2)');
         }
         s = s.replace(/\^/g, '**');
-        s = s.replace(/\bln\b/g, 'Math.log');
-        s = s.replace(/\b(sin|cos|tan|sqrt|abs|log|exp|pow)\b/g, 'Math.$1');
-        s = s.replace(/\bpi\b/gi, 'Math.PI');
-        s = s.replace(/\be\b/g, 'Math.E');
         try {
           const fn = new Function('x', `return (${s});`);
           fn(0.37);
@@ -2435,6 +2628,46 @@ Lời giải: $y'=3x^2-3=0 \Rightarrow x=1$. So sánh $y(0)=1, y(1)=-1, y(2)=3 \
           body += `<text x="${cx + 6}" y="${(sy + cy) / 2}" font-size="12" font-style="italic" font-family="Times New Roman, serif" fill="#dc2626">h</text>`;
           body += `<text x="${cx + rx / 2}" y="${cy + 15}" font-size="12" font-style="italic" font-family="Times New Roman, serif" fill="#1d4ed8">R</text>`;
           body += `<text x="${cx + rx / 2 + 12}" y="${(sy + cy) / 2 - 4}" font-size="12" font-style="italic" font-family="Times New Roman, serif">l</text>`;
+        } else if (solid === 'frustum_pyramid') {
+          const A = [0,0,0], B = [3.4,0,0], C = [3.4,4.2,0], D = [0,4.2,0];
+          const A1 = [0.8,0.9,3.2], B1 = [2.6,0.9,3.2], C1 = [2.6,3.3,3.2], D1 = [0.8,3.3,3.2];
+          const O = [1.7,2.1,0], O1 = [1.7,2.1,3.2];
+          const pA = proj(...A), pB = proj(...B), pC = proj(...C), pD = proj(...D);
+          const pA1 = proj(...A1), pB1 = proj(...B1), pC1 = proj(...C1), pD1 = proj(...D1);
+          const pO = proj(...O), pO1 = proj(...O1);
+          body += seg(pA, pB, true) + seg(pA, pD, true) + seg(pA, pA1, true) + seg(pO, pO1, true, '#dc2626', 1.4);
+          if (cfg.showDiagonals) body += seg(pA, pC, true, '#64748b', 1.1) + seg(pB, pD, true, '#64748b', 1.1);
+          body += seg(pB, pC) + seg(pC, pD) + seg(pB, pB1) + seg(pC, pC1) + seg(pD, pD1);
+          body += seg(pA1, pB1) + seg(pB1, pC1) + seg(pC1, pD1) + seg(pD1, pA1);
+          body += lbl(pA,'A',-14,-4) + lbl(pB,'B',-14,14) + lbl(pC,'C',6,14) + lbl(pD,'D',8,4);
+          body += lbl(pA1,"A'",-16,-4) + lbl(pB1,"B'",-18,4) + lbl(pC1,"C'",6,6) + lbl(pD1,"D'",8,-4) + lbl(pO,'O',4,12,'#dc2626');
+        } else if (solid === 'frustum_cone') {
+          const cx = 190, cyB = 206, cyT = 76, rxB = 90, ryB = 25, rxT = 48, ryT = 14;
+          body += `<path d="M ${cx - rxB} ${cyB} A ${rxB} ${ryB} 0 0 1 ${cx + rxB} ${cyB}" fill="none" stroke="#0f172a" stroke-dasharray="5 4" stroke-width="1.6"/>`;
+          body += `<path d="M ${cx - rxB} ${cyB} A ${rxB} ${ryB} 0 0 0 ${cx + rxB} ${cyB}" fill="rgba(37,99,235,0.05)" stroke="#0f172a" stroke-width="1.9"/>`;
+          body += `<ellipse cx="${cx}" cy="${cyT}" rx="${rxT}" ry="${ryT}" fill="rgba(37,99,235,0.08)" stroke="#0f172a" stroke-width="1.9"/>`;
+          body += `<line x1="${cx - rxT}" y1="${cyT}" x2="${cx - rxB}" y2="${cyB}" stroke="#0f172a" stroke-width="1.9"/>`;
+          body += `<line x1="${cx + rxT}" y1="${cyT}" x2="${cx + rxB}" y2="${cyB}" stroke="#0f172a" stroke-width="1.9"/>`;
+          body += `<line x1="${cx}" y1="${cyT}" x2="${cx}" y2="${cyB}" stroke="#dc2626" stroke-dasharray="5 3" stroke-width="1.5"/>`;
+          body += `<line x1="${cx}" y1="${cyB}" x2="${cx + rxB}" y2="${cyB}" stroke="#1d4ed8" stroke-dasharray="4 3" stroke-width="1.3"/>`;
+          body += `<line x1="${cx}" y1="${cyT}" x2="${cx + rxT}" y2="${cyT}" stroke="#1d4ed8" stroke-dasharray="4 3" stroke-width="1.3"/>`;
+          body += lbl([cx, cyT], "O'", -16, 4) + lbl([cx, cyB], 'O', -16, 14);
+          body += `<text x="${cx + 6}" y="${(cyT + cyB) / 2}" font-size="12" font-style="italic" font-family="Times New Roman, serif" fill="#dc2626">h</text>`;
+        } else if (solid === 'sphere') {
+          const cx = 190, cy = 132, r = 88;
+          body += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(37,99,235,0.06)" stroke="#0f172a" stroke-width="2"/>`;
+          body += `<path d="M ${cx - r} ${cy} A ${r} 24 0 0 1 ${cx + r} ${cy}" fill="none" stroke="#1d4ed8" stroke-dasharray="5 4" stroke-width="1.4"/>`;
+          body += `<path d="M ${cx - r} ${cy} A ${r} 24 0 0 0 ${cx + r} ${cy}" fill="none" stroke="#1d4ed8" stroke-width="1.6"/>`;
+          body += `<line x1="${cx}" y1="${cy}" x2="${cx + r * 0.72}" y2="${cy - r * 0.45}" stroke="#dc2626" stroke-dasharray="4 3" stroke-width="1.5"/>`;
+          body += lbl([cx, cy], 'I', -14, 14, '#1d4ed8') + lbl([cx + r * 0.72, cy - r * 0.45], 'M', 6, -4, '#dc2626');
+          body += `<text x="${cx + 26}" y="${cy - 22}" font-size="12" font-style="italic" font-family="Times New Roman, serif" fill="#dc2626">R</text>`;
+        } else if (solid === 'prism_oblique') {
+          const A = [0,0,0], B = [3.0,1.2,0], C = [0.2,4.0,0];
+          const A1 = [0.9,1.2,3.5], B1 = [3.9,2.4,3.5], C1 = [1.1,5.2,3.5];
+          const pA = proj(...A), pB = proj(...B), pC = proj(...C), pA1 = proj(...A1), pB1 = proj(...B1), pC1 = proj(...C1);
+          body += seg(pA, pC, true);
+          body += seg(pA, pB) + seg(pB, pC) + seg(pA, pA1) + seg(pB, pB1) + seg(pC, pC1) + seg(pA1, pB1) + seg(pB1, pC1) + seg(pC1, pA1);
+          body += lbl(pA,'A',-16,4) + lbl(pB,'B',-4,16) + lbl(pC,'C',8,4) + lbl(pA1,"A'",-18,-4) + lbl(pB1,"B'",-4,-8) + lbl(pC1,"C'",8,-4);
         } else {
           // Cylinder
           const cx = 190, cyB = 208, cyT = 68, rx = 80, ry = 24;
@@ -2474,44 +2707,53 @@ Lời giải: $y'=3x^2-3=0 \Rightarrow x=1$. So sánh $y(0)=1, y(1)=-1, y(2)=3 \
         const full = text + ' ' + String((q && q.explanation) || '');
         const low = full.toLowerCase();
 
-        // Priority 1: Real-world & specialized templates (24 scenarios)
+        // Priority 1: Real-world & specialized templates (28 scenarios)
         const rw = detectRealWorldMathScenario(full);
         if (rw) {
           return { tab: 'realworld', rw };
         }
 
         // Priority 2: 3D Solid geometry
-        if (/(hình chóp|tứ diện|lập phương|lăng trụ|hình nón|hình trụ)/.test(low)) {
+        if (/(chóp cụt|nón cụt|mặt cầu|hình chóp|tứ diện|lập phương|hình hộp|lăng trụ|hình nón|hình trụ)/.test(low)) {
           let solid = 'pyramid_sa';
-          if (/(chóp tứ giác đều|chóp đều.*abcd)/.test(low)) solid = 'pyramid_regular';
+          if (/chóp cụt/.test(low)) solid = 'frustum_pyramid';
+          else if (/nón cụt/.test(low)) solid = 'frustum_cone';
+          else if (/(chóp tứ giác đều|chóp đều.*abcd|so\s*\\perp)/.test(low)) solid = 'pyramid_regular';
           else if (/(tứ diện|chóp tam giác|s\.abc)/.test(low)) solid = 'tetrahedron';
-          else if (/lập phương/.test(low)) solid = 'cube';
+          else if (/(lập phương|hình hộp)/.test(low)) solid = 'cube';
+          else if (/lăng trụ xiên/.test(low)) solid = 'prism_oblique';
           else if (/lăng trụ/.test(low)) solid = 'prism';
           else if (/hình nón/.test(low)) solid = 'cone';
           else if (/hình trụ/.test(low)) solid = 'cylinder';
+          else if (/mặt cầu/.test(low)) solid = 'sphere';
           return { tab: 'solid', solid, showAxes: /oxyz/.test(low) };
         }
 
-        // Priority 3: Function graph & Integral
-        const fnMatch = text.match(/(?:y|f\(x\)|g\(x\))\s*=\s*([^,;.$\n]+)/i);
+        // Priority 3: Function graph & Integral (supports 1 or 2 curves)
+        const fnMatches = [...text.matchAll(/(?:y|f\(x\)|g\(x\))\s*=\s*([^,;.$\n]+)/gi)]
+          .map((m) => latexExprToJsMath(m[1]))
+          .filter((ex) => ex && /[x]/i.test(ex) && ex.length <= 45);
         const intMatch = text.match(/\\int_\{?(-?\d+(?:[.,]\d+)?)\}?\^\{?(-?\d+(?:[.,]\d+)?)\}?/);
-        if (fnMatch && /[x]/i.test(fnMatch[1])) {
-          const expr1 = latexExprToJsMath(fnMatch[1]);
-          if (expr1 && expr1.length <= 45) {
-            return {
-              tab: 'graph',
-              expr1,
-              shadeIntegral: !!intMatch,
-              intA: intMatch ? Number(intMatch[1].replace(',', '.')) : 0,
-              intB: intMatch ? Number(intMatch[2].replace(',', '.')) : 2
-            };
-          }
+        if (fnMatches.length > 0) {
+          const expr1 = fnMatches[0];
+          const expr2 = fnMatches[1] && fnMatches[1] !== expr1 ? fnMatches[1] : '';
+          const isLogOnly = /log\(/.test(expr1) && !/x\^/.test(expr1);
+          return {
+            tab: 'graph',
+            expr1,
+            expr2,
+            xmin: isLogOnly ? 0.1 : -4,
+            xmax: isLogOnly ? 6 : 4,
+            shadeIntegral: !!intMatch || !!expr2,
+            intA: intMatch ? Number(intMatch[1].replace(',', '.')) : 0,
+            intB: intMatch ? Number(intMatch[2].replace(',', '.')) : 2
+          };
         }
 
         // Priority 4: 2D Plane geometry
-        if (/(tam giác abc|đường tròn.*tiếp tuyến|elip)/.test(low)) {
+        if (/(tam giác abc|tam giác vuông|tam giác đều|đường tròn.*tiếp tuyến|đường tròn tâm|elip)/.test(low)) {
           let shape = 'triangle';
-          if (/tiếp tuyến/.test(low)) shape = 'circle_tangent';
+          if (/(tiếp tuyến|đường tròn tâm)/.test(low)) shape = 'circle_tangent';
           else if (/elip/.test(low)) shape = 'ellipse';
           return {
             tab: 'plane',
@@ -2530,7 +2772,7 @@ Lời giải: $y'=3x^2-3=0 \Rightarrow x=1$. So sánh $y(0)=1, y(1)=-1, y(2)=3 \
         if (!spec) return '';
         if (spec.tab === 'realworld') return buildRealWorldMathSvg(spec.rw.type, spec.rw);
         if (spec.tab === 'solid') return buildSolid3DSvg({ solid: spec.solid, yaw: 35, showDiagonals: true, showAxes: !!spec.showAxes });
-        if (spec.tab === 'graph') return buildAdvancedGraphSvg({ expr1: spec.expr1, xmin: -4, xmax: 4, ymin: -4, ymax: 4, autoFitY: true, markExtrema: true, shadeIntegral: spec.shadeIntegral, intA: spec.intA, intB: spec.intB, showFormulaLabel: false });
+        if (spec.tab === 'graph') return buildAdvancedGraphSvg({ expr1: spec.expr1, expr2: spec.expr2 || '', xmin: spec.xmin ?? -4, xmax: spec.xmax ?? 4, ymin: -4, ymax: 4, autoFitY: true, markExtrema: true, shadeIntegral: spec.shadeIntegral, intA: spec.intA, intB: spec.intB, showFormulaLabel: false });
         if (spec.tab === 'plane') return buildPlaneGeometrySvg({ shape: spec.shape, a: 7, b: 6, c: 5, showAltitude: spec.showAltitude, showMedian: spec.showMedian, showCircum: spec.showCircum, showIncircle: spec.showIncircle });
         return '';
       }
@@ -2625,6 +2867,10 @@ Lời giải: $y'=3x^2-3=0 \Rightarrow x=1$. So sánh $y(0)=1, y(1)=-1, y(2)=3 \
                     <option value="prism">Hình lăng trụ đứng tam giác ABC.A'B'C'</option>
                     <option value="cone">Hình nón (đỉnh S, tâm O, bán kính R, chiều cao h)</option>
                     <option value="cylinder">Hình trụ (2 đáy O, O', bán kính R, chiều cao h)</option>
+                    <option value="frustum_pyramid">Hình chóp cụt đều ABCD.A'B'C'D' (Toán 11)</option>
+                    <option value="frustum_cone">Hình nón cụt (2 đáy O, O', chiều cao h)</option>
+                    <option value="sphere">Mặt cầu tâm I, bán kính R (Toán 12)</option>
+                    <option value="prism_oblique">Hình lăng trụ xiên ABC.A'B'C' (Toán 11)</option>
                   </select>
                 </div>
                 <div>
@@ -2669,6 +2915,20 @@ Lời giải: $y'=3x^2-3=0 \Rightarrow x=1$. So sánh $y(0)=1, y(1)=-1, y(2)=3 \
                     <option value="integral_area_volume">22. Tích phân: Diện tích phẳng &amp; Tròn xoay</option>
                     <option value="oxy_circle_line">23. Tọa độ Oxy: Đường tròn &amp; Tiếp tuyến</option>
                     <option value="sequence_fractal">24. Cấp số nhân: Hình vuông lồng nhau</option>
+                    <option value="arch_bridge">25. Cầu vòm / Cầu dây văng qua sông</option>
+                    <option value="clock_angle">26. Đồng hồ treo tường / Góc quay lượng giác</option>
+                    <option value="solar_roof">27. Mái nhà nghiêng / Pin mặt trời</option>
+                    <option value="pill_capsule">28. Viên nang / Bồn chứa 2 đầu bán cầu</option>
+                    <option value="unit_circle_trig">29. Đường tròn lượng giác (Toán 11)</option>
+                    <option value="conic_hyperbola">30. Hypebol chuẩn tắc &amp; 2 tiệm cận (Toán 10)</option>
+                    <option value="conic_parabola">31. Parabol chuẩn tắc y²=2px &amp; Đường chuẩn (Toán 10)</option>
+                    <option value="skew_lines_dist">32. Góc nhị diện / Hai mặt phẳng cắt nhau (Toán 11)</option>
+                    <option value="bbt_cubic">33. Bảng biến thiên hàm bậc 3 (Toán 12)</option>
+                    <option value="bbt_rational">34. Bảng biến thiên hàm phân thức có TCĐ (Toán 12)</option>
+                    <option value="vec_oxyz_plane">35. Oxyz: Mặt phẳng (P), VTPT n &amp; khoảng cách MH</option>
+                    <option value="vec_oxyz_line_sphere">36. Oxyz: Đường thẳng Δ cắt Mặt cầu (S)</option>
+                    <option value="box_whisker_stats">37. Thống kê: Biểu đồ hộp &amp; Tứ phân vị Q₁, Q₂, Q₃</option>
+                    <option value="euler_hamilton_graph">38. Lí thuyết đồ thị: Chu trình Euler / Hamilton (Toán 11)</option>
                   </select>
                 </div>
                 <div class="grid grid-cols-3 gap-1.5">
@@ -2756,6 +3016,9 @@ Lời giải: $y'=3x^2-3=0 \Rightarrow x=1$. So sánh $y(0)=1, y(1)=-1, y(2)=3 \
         if (autoSpec) {
           if (autoSpec.tab === 'graph' && $('md-expr1')) {
             $('md-expr1').value = autoSpec.expr1 || 'x^3 - 3*x + 1';
+            if ($('md-expr2')) $('md-expr2').value = autoSpec.expr2 || '';
+            if ($('md-xmin') && autoSpec.xmin !== undefined) $('md-xmin').value = autoSpec.xmin;
+            if ($('md-xmax') && autoSpec.xmax !== undefined) $('md-xmax').value = autoSpec.xmax;
             if ($('md-shade')) $('md-shade').checked = !!autoSpec.shadeIntegral;
             if ($('md-inta') && autoSpec.intA !== undefined) $('md-inta').value = autoSpec.intA;
             if ($('md-intb') && autoSpec.intB !== undefined) $('md-intb').value = autoSpec.intB;
@@ -3988,7 +4251,7 @@ Mọi công thức viết bằng LaTeX chuẩn trong $...$ (tự kiểm tra tín
                 autoSvg = buildRealWorldMathSvg(q.diagram.type, q.diagram);
               }
               if (!autoSvg) {
-                autoSvg = autoBuildRealWorldMathSvg(qText + ' ' + qExp);
+                autoSvg = autoDrawDiagramForQuestion({ text: qText, explanation: qExp });
               }
               return {
                 id: 'ai-' + Date.now() + '-' + i,
@@ -4045,7 +4308,7 @@ Mọi công thức viết bằng LaTeX chuẩn trong $...$ (tự kiểm tra tín
 
         generated.forEach((q) => {
           if (!q.svg && !q.imgDataUrl) {
-            const svg = autoBuildRealWorldMathSvg((q.text || '') + ' ' + (q.explanation || ''));
+            const svg = autoDrawDiagramForQuestion(q);
             if (svg) q.svg = svg;
           }
         });
@@ -5132,7 +5395,7 @@ Mọi công thức viết bằng LaTeX chuẩn trong $...$ (tự kiểm tra tín
             svg = buildRealWorldMathSvg(q.diagram.type, q.diagram);
           }
           if (!svg) {
-            svg = autoBuildRealWorldMathSvg(text + ' ' + explanation);
+            svg = autoDrawDiagramForQuestion({ text, explanation });
           }
           return {
             id: `${prefix}-${Date.now()}-${i}`,
@@ -5706,10 +5969,32 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
       }
 
       // ---------- MACBOOK WORD (NATIVE MATHML EQUATIONS / MATHTYPE LATEX) & PDF MATH EXPORTER ----------
+      function estimateMathDisplayLen(rawText) {
+        let s = String(rawText || '');
+        s = s.replace(/\$/g, '').replace(/\\(left|right|displaystyle|text|mathrm|mathbf|mathbb)\b/g, '');
+        s = s.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, (_, a, b) => (a.length >= b.length ? a : b));
+        s = s.replace(/\\sqrt\{([^{}]+)\}/g, '$1');
+        s = s.replace(/\\[a-zA-Z]+/g, 'x');
+        s = s.replace(/[{}^_\s]+/g, ' ').trim();
+        return s.length;
+      }
+
+      function cleanKatexMathMLForWord(mathmlHtml) {
+        const m = String(mathmlHtml || '').match(/<math[\s\S]*?<\/math>/i);
+        if (!m) return '';
+        let xml = m[0];
+        // Strip <annotation> and <semantics> wrappers so Microsoft Word converts cleanly to native OMML Equation
+        xml = xml.replace(/<annotation[\s\S]*?<\/annotation>/gi, '');
+        xml = xml.replace(/<\/?semantics>/gi, '');
+        if (!/xmlns=/.test(xml)) {
+          xml = xml.replace(/<math\b/i, '<math xmlns="http://www.w3.org/1998/Math/MathML"');
+        }
+        return xml;
+      }
+
       function latexToWordMathML(rawText, mode = 'mathml') {
-        const text = String(rawText || '');
+        const text = sanitizeMathTextForExport(rawText || '');
         if (mode === 'latex' || !window.katex) return escapeHtml(text).replace(/\n/g, '<br/>');
-        // Tách lần lượt $$...$$ và $...$ sang MathML chuẩn để Word for Mac tự nhận diện thành Equation chỉnh sửa được
         const tokens = [];
         const re = /\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g;
         let lastIdx = 0, m;
@@ -5718,9 +6003,9 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
           const expr = (m[1] !== undefined ? m[1] : m[2]).trim();
           const isDisplay = m[1] !== undefined;
           try {
-            const rendered = window.katex.renderToString(expr, { output: 'mathml', displayMode: isDisplay, throwOnError: false });
-            const mathMatch = rendered.match(/<math[\s\S]*?<\/math>/i);
-            tokens.push(mathMatch ? mathMatch[0] : escapeHtml(m[0]));
+            const rendered = window.katex.renderToString(expr, { output: 'mathml', displayMode: isDisplay, throwOnError: false, strict: false });
+            const cleanMath = cleanKatexMathMLForWord(rendered);
+            tokens.push(cleanMath || escapeHtml(m[0]));
           } catch (e) {
             tokens.push(escapeHtml(m[0]));
           }
@@ -5730,35 +6015,68 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
         return tokens.join('').replace(/\n/g, '<br/>');
       }
 
-      function buildExamVariantWordBody(exam, vIdx, opts, isLast) {
+      function svgStringToPngDataUrl(svgStr) {
+        return new Promise((resolve) => {
+          if (!svgStr || !svgStr.includes('<svg')) { resolve(''); return; }
+          try {
+            const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const img = new Image();
+            img.onload = () => {
+              try {
+                const canvas = document.createElement('canvas');
+                const scale = 2;
+                const w = img.naturalWidth || 400;
+                const h = img.naturalHeight || 230;
+                canvas.width = w * scale;
+                canvas.height = h * scale;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                URL.revokeObjectURL(url);
+                resolve(canvas.toDataURL('image/png'));
+              } catch (e) { URL.revokeObjectURL(url); resolve(''); }
+            };
+            img.onerror = () => { URL.revokeObjectURL(url); resolve(''); };
+            img.src = url;
+          } catch (e) { resolve(''); }
+        });
+      }
+
+      function buildExamVariantWordBody(exam, vIdx, opts, isLast, pngMap = {}) {
         const v = buildExamVariant(exam, vIdx);
         const fmt = (t) => latexToWordMathML(t, opts.wordMathMode);
         const renderPart = (part, heading) => {
           const qs = v.questions.filter((q) => q.part === part);
           if (!qs.length) return '';
-          return `<p style="font-weight:bold; margin:10pt 0 4pt 0; text-transform:uppercase;">${heading}</p>` + qs.map((q, i) => {
-            const fig = q.imgDataUrl ? `<p style="text-align:center; margin:4pt 0;"><img src="${q.imgDataUrl}" style="max-width:260pt; height:auto;" /></p>` : '';
+          return `<p style="font-family:'Times New Roman', serif; font-size:13pt; font-weight:bold; margin:10pt 0 4pt 0; text-transform:uppercase;">${heading}</p>` + qs.map((q, i) => {
+            const imgSrc = q.imgDataUrl || (q.id && pngMap[q.id]) || '';
+            const fig = imgSrc ? `<p style="text-align:center; margin:4pt 0;"><img src="${imgSrc}" style="max-width:260pt; height:auto;" /></p>` : '';
             if (part === 'p1') {
               const opts4 = (q.options || []).slice(0, 4);
-              const maxLen = Math.max(...opts4.map((o) => String(o || '').length));
+              const maxLen = Math.max(...opts4.map((o) => estimateMathDisplayLen(o)));
               let optLayout = '';
-              if (maxLen <= 22) {
-                optLayout = `<table width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse; border:none; margin:2pt 0 4pt 0;"><tr>${opts4.map((o, oi) => `<td width="25%" valign="top" style="border:none; padding:1pt 4pt;"><b>${LETTERS[oi]}.</b> ${fmt(o)}</td>`).join('')}</tr></table>`;
-              } else if (maxLen <= 48) {
-                optLayout = `<table width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse; border:none; margin:2pt 0 4pt 0;"><tr><td width="50%" valign="top" style="border:none; padding:1pt 6pt;"><b>A.</b> ${fmt(opts4[0])}</td><td width="50%" valign="top" style="border:none; padding:1pt 6pt;"><b>B.</b> ${fmt(opts4[1])}</td></tr><tr><td width="50%" valign="top" style="border:none; padding:1pt 6pt;"><b>C.</b> ${fmt(opts4[2])}</td><td width="50%" valign="top" style="border:none; padding:1pt 6pt;"><b>D.</b> ${fmt(opts4[3])}</td></tr></table>`;
+              if (maxLen <= 14) {
+                // 1 line (4 columns)
+                optLayout = `<table width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse; border:none; margin:2pt 0 4pt 0; font-family:'Times New Roman', serif; font-size:13pt;"><tr>${opts4.map((o, oi) => `<td width="25%" valign="top" style="border:none; padding:1pt 4pt; font-family:'Times New Roman', serif; font-size:13pt;"><b>${LETTERS[oi]}.</b> ${fmt(o)}</td>`).join('')}</tr></table>`;
+              } else if (maxLen <= 34) {
+                // 2 lines (2 columns)
+                optLayout = `<table width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse; border:none; margin:2pt 0 4pt 0; font-family:'Times New Roman', serif; font-size:13pt;"><tr><td width="50%" valign="top" style="border:none; padding:1pt 6pt; font-family:'Times New Roman', serif; font-size:13pt;"><b>A.</b> ${fmt(opts4[0])}</td><td width="50%" valign="top" style="border:none; padding:1pt 6pt; font-family:'Times New Roman', serif; font-size:13pt;"><b>B.</b> ${fmt(opts4[1])}</td></tr><tr><td width="50%" valign="top" style="border:none; padding:1pt 6pt; font-family:'Times New Roman', serif; font-size:13pt;"><b>C.</b> ${fmt(opts4[2])}</td><td width="50%" valign="top" style="border:none; padding:1pt 6pt; font-family:'Times New Roman', serif; font-size:13pt;"><b>D.</b> ${fmt(opts4[3])}</td></tr></table>`;
               } else {
-                optLayout = opts4.map((o, oi) => `<p style="margin:1pt 0 2pt 14pt;"><b>${LETTERS[oi]}.</b> ${fmt(o)}</p>`).join('');
+                // 4 lines (1 option per line)
+                optLayout = opts4.map((o, oi) => `<p style="margin:1pt 0 2pt 14pt; font-family:'Times New Roman', serif; font-size:13pt;"><b>${LETTERS[oi]}.</b> ${fmt(o)}</p>`).join('');
               }
-              return `<p style="margin:4pt 0 2pt 0;"><b>Câu ${i + 1}:</b> ${fmt(q.text)}</p>${fig}${optLayout}`;
+              return `<p style="margin:4pt 0 2pt 0; font-family:'Times New Roman', serif; font-size:13pt;"><b>Câu ${i + 1}:</b> ${fmt(q.text)}</p>${fig}${optLayout}`;
             }
             if (part === 'p2') {
-              return `<p style="margin:4pt 0 2pt 0;"><b>Câu ${i + 1}:</b> ${fmt(q.text)}</p>${fig}` +
-                (q.statements || []).map((st, si) => `<p style="margin:1pt 0 2pt 14pt;"><b>${TF_LETTERS[si]})</b> ${fmt(st.text)}</p>`).join('');
+              return `<p style="margin:4pt 0 2pt 0; font-family:'Times New Roman', serif; font-size:13pt;"><b>Câu ${i + 1}:</b> ${fmt(q.text)}</p>${fig}` +
+                (q.statements || []).map((st, si) => `<p style="margin:1pt 0 2pt 14pt; font-family:'Times New Roman', serif; font-size:13pt;"><b>${TF_LETTERS[si]})</b> ${fmt(st.text)}</p>`).join('');
             }
             if (part === 'p4') {
-              return `<p style="margin:4pt 0 2pt 0;"><b>Câu ${i + 1}:</b> ${fmt(q.text)}</p>${fig}<p style="margin:2pt 0 6pt 14pt; color:#475569;"><i>Bài làm tự luận:</i><br/>................................................................................................................................................<br/>................................................................................................................................................</p>`;
+              return `<p style="margin:4pt 0 2pt 0; font-family:'Times New Roman', serif; font-size:13pt;"><b>Câu ${i + 1}:</b> ${fmt(q.text)}</p>${fig}<p style="margin:2pt 0 6pt 14pt; color:#475569; font-family:'Times New Roman', serif; font-size:13pt;"><i>Bài làm tự luận:</i><br/>....................................................................................................................................<br/>....................................................................................................................................</p>`;
             }
-            return `<p style="margin:4pt 0 2pt 0;"><b>Câu ${i + 1}:</b> ${fmt(q.text)}</p>${fig}<p style="margin:1pt 0 4pt 14pt;"><i>Đáp số: ..............................</i></p>`;
+            return `<p style="margin:4pt 0 2pt 0; font-family:'Times New Roman', serif; font-size:13pt;"><b>Câu ${i + 1}:</b> ${fmt(q.text)}</p>${fig}<p style="margin:1pt 0 4pt 14pt; font-family:'Times New Roman', serif; font-size:13pt;"><i>Đáp số: ..............................</i></p>`;
           }).join('');
         };
 
@@ -5767,25 +6085,25 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
           const p1Qs = v.questions.filter((q) => q.part === 'p1');
           const p2Qs = v.questions.filter((q) => q.part === 'p2');
           const p3Qs = v.questions.filter((q) => q.part === 'p3');
-          keyHtml += `<p style="margin:12pt 0 4pt 0; font-weight:bold; text-align:center;">BẢNG ĐÁP ÁN MÃ ĐỀ ${v.variantCode}</p>`;
-          if (p1Qs.length) keyHtml += `<p style="margin:2pt 0;"><b>Phần I (MCQ):</b> ${p1Qs.map((q, i) => `${i + 1}.${LETTERS[q.answerIndex]}`).join(' | ')}</p>`;
-          if (p2Qs.length) keyHtml += `<p style="margin:2pt 0;"><b>Phần II (Đúng/Sai):</b> ${p2Qs.map((q, i) => `Câu ${i + 1}: ${q.statements.map((st, si) => `${TF_LETTERS[si]}-${st.isTrue ? 'Đ' : 'S'}`).join(', ')}`).join(' ; ')}</p>`;
-          if (p3Qs.length) keyHtml += `<p style="margin:2pt 0;"><b>Phần III (Trả lời ngắn):</b> ${p3Qs.map((q, i) => `Câu ${i + 1}: ${escapeHtml(q.shortAnswer)}`).join(' | ')}</p>`;
+          keyHtml += `<p style="margin:12pt 0 4pt 0; font-weight:bold; text-align:center; font-family:'Times New Roman', serif; font-size:13pt;">BẢNG ĐÁP ÁN MÃ ĐỀ ${v.variantCode}</p>`;
+          if (p1Qs.length) keyHtml += `<p style="margin:2pt 0; font-family:'Times New Roman', serif; font-size:13pt;"><b>Phần I (MCQ):</b> ${p1Qs.map((q, i) => `${i + 1}.${LETTERS[q.answerIndex]}`).join(' | ')}</p>`;
+          if (p2Qs.length) keyHtml += `<p style="margin:2pt 0; font-family:'Times New Roman', serif; font-size:13pt;"><b>Phần II (Đúng/Sai):</b> ${p2Qs.map((q, i) => `Câu ${i + 1}: ${q.statements.map((st, si) => `${TF_LETTERS[si]}-${st.isTrue ? 'Đ' : 'S'}`).join(', ')}`).join(' ; ')}</p>`;
+          if (p3Qs.length) keyHtml += `<p style="margin:2pt 0; font-family:'Times New Roman', serif; font-size:13pt;"><b>Phần III (Trả lời ngắn):</b> ${p3Qs.map((q, i) => `Câu ${i + 1}: ${escapeHtml(q.shortAnswer)}`).join(' | ')}</p>`;
         }
         if (opts.includeSolutions) {
-          keyHtml += `<p style="margin:10pt 0 4pt 0; font-weight:bold;">HƯỚNG DẪN GIẢI CHI TIẾT (MÃ ĐỀ ${v.variantCode})</p>` +
-            v.questions.map((q, i) => `<p style="margin:2pt 0;"><b>Câu ${i + 1} (${q.part.toUpperCase()}):</b> ${fmt(q.explanation || 'Áp dụng công thức chuẩn chương trình Toán THPT.')}</p>`).join('');
+          keyHtml += `<p style="margin:10pt 0 4pt 0; font-weight:bold; font-family:'Times New Roman', serif; font-size:13pt;">HƯỚNG DẪN GIẢI CHI TIẾT (MÃ ĐỀ ${v.variantCode})</p>` +
+            v.questions.map((q, i) => `<p style="margin:2pt 0; font-family:'Times New Roman', serif; font-size:13pt;"><b>Câu ${i + 1} (${q.part.toUpperCase()}):</b> ${fmt(q.explanation || 'Áp dụng công thức chuẩn chương trình Toán THPT.')}</p>`).join('');
         }
 
         return `
-          <div>
-            <table width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse; border:none; margin-bottom:6pt;">
+          <div style="font-family:'Times New Roman', serif; font-size:13pt;">
+            <table width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse; border:none; margin-bottom:6pt; font-family:'Times New Roman', serif; font-size:13pt;">
               <tr>
-                <td width="46%" align="center" valign="top" style="border:none;"><b>${escapeHtml(state.settings.schoolName)}</b><br/><span>ĐỀ KIỂM TRA MÔN TOÁN</span></td>
-                <td width="54%" align="center" valign="top" style="border:none;"><b>${escapeHtml(exam.title.toUpperCase())}</b><br/><i>Thời gian: ${exam.duration} phút — <b>Mã đề: ${v.variantCode}</b></i></td>
+                <td width="46%" align="center" valign="top" style="border:none; font-family:'Times New Roman', serif; font-size:13pt;"><b>${escapeHtml(state.settings.schoolName)}</b><br/><span>ĐỀ KIỂM TRA MÔN TOÁN</span></td>
+                <td width="54%" align="center" valign="top" style="border:none; font-family:'Times New Roman', serif; font-size:13pt;"><b>${escapeHtml(exam.title.toUpperCase())}</b><br/><i>Thời gian: ${exam.duration} phút — <b>Mã đề: ${v.variantCode}</b></i></td>
               </tr>
             </table>
-            <p style="margin:2pt 0 8pt 0; border-bottom:1px solid #000; padding-bottom:4pt;"><b>Họ và tên:</b> .................................................................. &nbsp;&nbsp; <b>Lớp:</b> .............. &nbsp;&nbsp; <b>SBD:</b> ..............</p>
+            <p style="margin:2pt 0 8pt 0; border-bottom:1px solid #000; padding-bottom:4pt; font-family:'Times New Roman', serif; font-size:13pt;"><b>Họ và tên:</b> ............................................................. &nbsp;&nbsp; <b>Lớp:</b> ............ &nbsp;&nbsp; <b>SBD:</b> ............</p>
             ${renderPart('p1', 'PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn')}
             ${renderPart('p2', 'PHẦN II. Câu trắc nghiệm đúng sai')}
             ${renderPart('p3', 'PHẦN III. Câu trắc nghiệm trả lời ngắn')}
@@ -5796,111 +6114,41 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
         `;
       }
 
-      function exportMathWord(exam, variantIndices = [0], opts = {}) {
+      async function exportMathWord(exam, variantIndices = [0], opts = {}) {
         if (!exam || !exam.questions || !exam.questions.length) { showToast('Chưa có câu hỏi để xuất Word.', 'warning'); return; }
         const indices = Array.isArray(variantIndices) ? variantIndices : [variantIndices];
         const cfg = { wordMathMode: opts.wordMathMode || 'mathml', includeKey: opts.includeKey !== false, includeSolutions: Boolean(opts.includeSolutions) };
-        const bodyHtml = indices.map((vi, idx) => buildExamVariantWordBody(exam, vi, cfg, idx === indices.length - 1)).join('');
 
-        const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns:m="http://schemas.microsoft.com/office/2004/12/omml" xmlns="http://www.w3.org/TR/REC-html40">
+        // Convert inline SVG diagrams to crisp PNG data URLs so Microsoft Word displays all figures
+        const pngMap = {};
+        for (const q of exam.questions) {
+          if (!q.imgDataUrl && q.svg && q.id) {
+            const png = await svgStringToPngDataUrl(q.svg);
+            if (png) pngMap[q.id] = png;
+          }
+        }
+
+        const bodyHtml = indices.map((vi, idx) => buildExamVariantWordBody(exam, vi, cfg, idx === indices.length - 1, pngMap)).join('');
+
+        const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns:m="http://schemas.microsoft.com/office/2004/12/omml" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns="http://www.w3.org/TR/REC-html40">
         <head><meta charset="utf-8" /><title>${escapeHtml(exam.title)}</title>
         <style>
           @page { size: A4; margin: 1.5cm 1.5cm 1.5cm 1.8cm; }
-          body { font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.25; color: #000; }
-          p, td { font-family: 'Times New Roman', Times, serif; font-size: 12pt; }
-        </style></head><body>${bodyHtml}  <!-- FULLSCREEN CLASSROOM REVIEW PROJECTOR OVERLAY -->
-  <div id="projector-review-overlay" class="hidden fixed inset-0 z-[90] bg-slate-950 text-white flex flex-col">
-    <div class="px-6 py-4 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between gap-4 flex-wrap">
-      <div class="flex items-center gap-3 min-w-0">
-        <span class="px-3 py-1 rounded-xl bg-blue-600 text-white text-xs font-extrabold uppercase">Chiếu chữa đề</span>
-        <div class="min-w-0">
-          <div id="proj-exam-title" class="text-sm sm:text-base font-bold text-white truncate">Đề thi Toán THPT</div>
-          <div id="proj-meta-sub" class="text-xs text-slate-400">Câu 1 / 10</div>
-        </div>
-      </div>
-      <div class="flex items-center gap-2 flex-wrap">
-        <button id="proj-font-down" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">A-</button>
-        <button id="proj-font-up" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">A+</button>
-        <button id="proj-toggle-sol" type="button" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">Hiện đáp án &amp; lời giải (Space)</button>
-        <button id="proj-close-btn" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">Đóng (Esc)</button>
-      </div>
-    </div>
-    <div id="proj-body" class="flex-1 overflow-y-auto px-6 sm:px-14 py-8 max-w-5xl w-full mx-auto space-y-6"></div>
-    <div class="px-6 py-3.5 bg-slate-900/90 border-t border-slate-800 flex items-center justify-between gap-4">
-      <button id="proj-prev-btn" type="button" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold transition">← Câu trước</button>
-      <div id="proj-dots" class="flex items-center gap-1.5 flex-wrap justify-center"></div>
-      <button id="proj-next-btn" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-bold transition">Câu tiếp theo →</button>
-    </div>
-  </div>
-
-  <!-- MOBILE FULLSCREEN BOTTOM NAV: TEACHER -->
-  <nav id="t-mobile-bottom-nav" class="hidden md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 safe-bottom px-1 py-1.5 grid grid-cols-5 gap-1 shadow-[0_-4px_20px_rgba(15,23,42,0.08)]">
-    <button type="button" data-tm-tab="dashboard" class="tm-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-blue-700 bg-blue-50">
-      <i data-lucide="layout-dashboard" class="w-4 h-4 mb-0.5"></i>Tổng quan
-    </button>
-    <button type="button" data-tm-tab="create" class="tm-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold text-slate-600">
-      <i data-lucide="sparkles" class="w-4 h-4 mb-0.5"></i>Soạn đề
-    </button>
-    <button type="button" data-tm-tab="exams" class="tm-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold text-slate-600">
-      <i data-lucide="folder-kanban" class="w-4 h-4 mb-0.5"></i>Ngân hàng
-    </button>
-    <button type="button" data-tm-tab="students" class="tm-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold text-slate-600">
-      <i data-lucide="users" class="w-4 h-4 mb-0.5"></i>Lớp &amp; HS
-    </button>
-    <button type="button" data-tm-tab="analytics" class="tm-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold text-slate-600">
-      <i data-lucide="bar-chart-3" class="w-4 h-4 mb-0.5"></i>Thống kê
-    </button>
-  </nav>
-
-  <!-- MOBILE FULLSCREEN BOTTOM NAV: STUDENT -->
-  <nav id="s-mobile-bottom-nav" class="hidden md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 safe-bottom px-1 py-1.5 grid grid-cols-5 gap-1 shadow-[0_-4px_20px_rgba(15,23,42,0.08)]">
-    <button type="button" data-sm-view="lobby" class="sm-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-emerald-700 bg-emerald-50">
-      <i data-lucide="door-open" class="w-4 h-4 mb-0.5"></i>Phòng thi
-    </button>
-    <button type="button" data-sm-view="flashcards" class="sm-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold text-slate-600">
-      <i data-lucide="layers" class="w-4 h-4 mb-0.5"></i>Công thức
-    </button>
-    <button type="button" data-sm-view="arena" class="sm-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold text-slate-600">
-      <i data-lucide="flame" class="w-4 h-4 mb-0.5"></i>Đấu trường
-    </button>
-    <button type="button" data-sm-view="mistakes" class="sm-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold text-slate-600">
-      <i data-lucide="alert-circle" class="w-4 h-4 mb-0.5"></i>Câu sai
-    </button>
-    <button type="button" id="sm-more-btn" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold text-slate-600">
-      <i data-lucide="menu" class="w-4 h-4 mb-0.5"></i>Thêm
-    </button>
-  </nav>
-
-  <!-- MOBILE FULLSCREEN EXAM TAKING ACTION BAR -->
-  <div id="s-mobile-exam-bar" class="hidden lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 safe-bottom px-3 py-2 flex items-center justify-between gap-2 shadow-[0_-4px_20px_rgba(15,23,42,0.1)]">
-    <button type="button" id="sm-jump-nav" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold flex items-center gap-1">
-      <i data-lucide="grid" class="w-3.5 h-3.5"></i>Sơ đồ câu
-    </button>
-    <button type="button" id="sm-open-calc" class="px-3 py-2 rounded-xl bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold flex items-center gap-1">
-      <i data-lucide="calculator" class="w-3.5 h-3.5"></i>Máy tính
-    </button>
-    <button type="button" id="sm-open-pad" class="px-3 py-2 rounded-xl bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-bold flex items-center gap-1">
-      <i data-lucide="pen-tool" class="w-3.5 h-3.5"></i>Nháp
-    </button>
-    <button type="button" id="sm-submit-btn" class="flex-1 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold shadow-sm">
-      Nộp bài
-    </button>
-  </div>
-
-</body></html>`;
+          body, p, td, th, span, div { font-family: 'Times New Roman', Times, serif; font-size: 13pt; line-height: 1.3; color: #000; }
+        </style></head><body>${bodyHtml}</body></html>`;
 
         const blob = new Blob(['\ufeff', html], { type: 'application/msword;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
         const suffix = indices.length > 1 ? `_${indices.length}_MaDe` : `_Ma_${101 + indices[0]}`;
-        const modeTag = cfg.wordMathMode === 'mathml' ? '_WordMac_Equation' : '_MathType_LaTeX';
+        const modeTag = cfg.wordMathMode === 'mathml' ? '_Word_Equation_13pt' : '_MathType_LaTeX_13pt';
         a.download = `${(exam.pin || 'DeToan').replace(/[^a-zA-Z0-9_-]/g, '_')}${suffix}${modeTag}.doc`;
         a.click();
         URL.revokeObjectURL(url);
         showToast(cfg.wordMathMode === 'mathml'
-          ? `Đã xuất file Word chuẩn Equation (mở đẹp trực tiếp trên Word for MacBook) — ${indices.length} mã đề!`
-          : `Đã xuất file Word giữ mã LaTeX $...$ (dùng MathType Toggle TeX trên MacBook)!`, 'success');
+          ? `Đã xuất file Word chuẩn Equation (Times New Roman 13pt, tự chia 1/2/4 dòng đáp án) — ${indices.length} mã đề!`
+          : `Đã xuất file Word Times New Roman 13pt giữ mã LaTeX $...$!`, 'success');
       }
 
       function sanitizeMathTextForExport(raw) {
@@ -9380,8 +9628,78 @@ Trả về JSON mảng 3 chuỗi: ["Bước 1...", "Bước 2...", "Bước 3...
 
 
       // =========================================================================
-      // MOBILE FULLSCREEN APP NAVIGATION & EXAM BAR SYNC
+      // MOBILE PHONE APP MODE, BOTTOM NAVIGATION & PWA INSTALL GUIDE
       // =========================================================================
+      let deferredInstallPrompt = null;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+      });
+
+      function isMobileAppMode() {
+        try {
+          return localStorage.getItem('mathexam_mobile_mode') !== '0';
+        } catch (e) {
+          return true;
+        }
+      }
+
+      function applyMobileAppMode(enabled) {
+        try {
+          localStorage.setItem('mathexam_mobile_mode', enabled ? '1' : '0');
+        } catch (e) {}
+        document.body.classList.toggle('mobile-app-mode', !!enabled);
+        document.querySelectorAll('.btn-toggle-mobile-mode').forEach((btn) => {
+          const isLoginBtn = btn.closest('#view-login');
+          btn.innerHTML = enabled
+            ? `<i data-lucide="monitor" class="w-3.5 h-3.5"></i><span>${isLoginBtn ? 'Giao diện Máy tính' : 'Máy tính'}</span>`
+            : `<i data-lucide="smartphone" class="w-3.5 h-3.5"></i><span>${isLoginBtn ? 'App Điện thoại' : 'App ĐT'}</span>`;
+        });
+        applyMobileAppMode(isMobileAppMode());
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function openMobileInstallGuideModal() {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          deferredInstallPrompt.userChoice.finally(() => { deferredInstallPrompt = null; });
+          return;
+        }
+        openModal('Cài đặt MathExam AI lên Điện thoại', `
+          <div class="space-y-3 text-xs sm:text-sm text-slate-700">
+            <div class="p-3.5 rounded-2xl bg-blue-50 border border-blue-200">
+              <div class="font-extrabold text-blue-900 mb-1">📱 Trên iPhone / iPad (Safari)</div>
+              <ol class="list-decimal list-inside space-y-1 text-blue-800">
+                <li>Mở trang web bằng trình duyệt <strong>Safari</strong>.</li>
+                <li>Chạm biểu tượng <strong>Chia sẻ</strong> (ô vuông có mũi tên lên) ở thanh dưới.</li>
+                <li>Chọn <strong>Thêm vào Màn hình chính (Add to Home Screen)</strong> → bấm <strong>Thêm</strong>.</li>
+              </ol>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <div class="font-extrabold text-emerald-900 mb-1">🤖 Trên Android (Chrome / Edge)</div>
+              <ol class="list-decimal list-inside space-y-1 text-emerald-800">
+                <li>Mở trang web bằng trình duyệt <strong>Chrome</strong>.</li>
+                <li>Chạm biểu tượng <strong>⋮ (3 chấm)</strong> ở góc trên bên phải.</li>
+                <li>Chọn <strong>Cài đặt ứng dụng</strong> hoặc <strong>Thêm vào Màn hình chính</strong>.</li>
+              </ol>
+            </div>
+            <p class="text-[11px] text-slate-500">Sau khi cài, biểu tượng <strong>MathExam AI</strong> sẽ xuất hiện trên màn hình điện thoại và chạy toàn màn hình như ứng dụng riêng biệt.</p>
+          </div>
+        `, [{ label: 'Đã hiểu', variant: 'primary', onClick: closeModal }]);
+      }
+
+      document.querySelectorAll('.btn-toggle-mobile-mode').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = !document.body.classList.contains('mobile-app-mode');
+          applyMobileAppMode(next);
+          showToast(next ? 'Đã chuyển sang chế độ App Điện thoại.' : 'Đã chuyển sang chế độ Máy tính.', 'info');
+        });
+      });
+
+      document.querySelectorAll('.btn-install-pwa-guide').forEach((btn) => {
+        btn.addEventListener('click', openMobileInstallGuideModal);
+      });
+
       function syncMobileBottomBars() {
         const tNav = $('t-mobile-bottom-nav');
         const sNav = $('s-mobile-bottom-nav');
@@ -9400,6 +9718,11 @@ Trả về JSON mảng 3 chuỗi: ["Bước 1...", "Bước 2...", "Bước 3...
             b.className = 'tm-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] ' +
               (active ? 'font-bold text-blue-700 bg-blue-50' : 'font-semibold text-slate-600');
           });
+          const moreActive = ['analytics', 'resources', 'settings'].includes(state.teacherTab);
+          if ($('tm-more-btn')) {
+            $('tm-more-btn').className = 'flex flex-col items-center justify-center py-1 rounded-xl text-[10px] ' +
+              (moreActive ? 'font-bold text-blue-700 bg-blue-50' : 'font-semibold text-slate-600');
+          }
         }
         if (isStudent && sNav) {
           sNav.querySelectorAll('.sm-nav-btn').forEach((b) => {
@@ -9407,6 +9730,11 @@ Trả về JSON mảng 3 chuỗi: ["Bước 1...", "Bước 2...", "Bước 3...
             b.className = 'sm-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] ' +
               (active ? 'font-bold text-emerald-700 bg-emerald-50' : 'font-semibold text-slate-600');
           });
+          const sMoreActive = ['resources', 'history'].includes(state.studentView);
+          if ($('sm-more-btn')) {
+            $('sm-more-btn').className = 'flex flex-col items-center justify-center py-1 rounded-xl text-[10px] ' +
+              (sMoreActive ? 'font-bold text-emerald-700 bg-emerald-50' : 'font-semibold text-slate-600');
+          }
         }
       }
 
@@ -9414,6 +9742,43 @@ Trả về JSON mảng 3 chuỗi: ["Bước 1...", "Bước 2...", "Bước 3...
         switchTeacherTab(b.dataset.tmTab);
         syncMobileBottomBars();
       }));
+
+      if ($('tm-more-btn')) {
+        $('tm-more-btn').addEventListener('click', () => {
+          openModal('Menu Giáo viên', `
+            <div class="grid grid-cols-1 gap-2">
+              <button type="button" id="tm-go-analytics" class="w-full py-3 px-4 rounded-xl bg-blue-50 text-blue-900 font-bold text-sm text-left flex items-center justify-between">
+                <span>📊 Thống kê &amp; Chứng nhận</span><span>→</span>
+              </button>
+              <button type="button" id="tm-go-resources" class="w-full py-3 px-4 rounded-xl bg-indigo-50 text-indigo-900 font-bold text-sm text-left flex items-center justify-between">
+                <span>📚 Tài nguyên giảng dạy</span><span>→</span>
+              </button>
+              <button type="button" id="tm-go-settings" class="w-full py-3 px-4 rounded-xl bg-slate-100 text-slate-800 font-bold text-sm text-left flex items-center justify-between">
+                <span>⚙️ Cài đặt &amp; Google Sheet</span><span>→</span>
+              </button>
+              <button type="button" id="tm-go-toolkit" class="w-full py-3 px-4 rounded-xl bg-amber-50 text-amber-900 font-bold text-sm text-left flex items-center justify-between">
+                <span>⏱️ Dạy học trên lớp (Vòng quay &amp; Đồng hồ)</span><span>→</span>
+              </button>
+              <button type="button" id="tm-go-student" class="w-full py-3 px-4 rounded-xl bg-emerald-50 text-emerald-900 font-bold text-sm text-left flex items-center justify-between">
+                <span>▶️ Thi thử (Giao diện Học sinh)</span><span>→</span>
+              </button>
+              <button type="button" id="tm-go-install" class="w-full py-3 px-4 rounded-xl bg-sky-50 text-sky-900 font-bold text-sm text-left flex items-center justify-between">
+                <span>📲 Cài App lên Điện thoại (iPhone / Android)</span><span>→</span>
+              </button>
+              <button type="button" id="tm-go-desktop" class="w-full py-3 px-4 rounded-xl border border-slate-200 bg-white text-slate-700 font-bold text-sm text-left flex items-center justify-between">
+                <span>💻 Chuyển giao diện Máy tính / Điện thoại</span><span>⇄</span>
+              </button>
+            </div>
+          `, [{ label: 'Đóng', variant: 'ghost', onClick: closeModal }]);
+          if ($('tm-go-analytics')) $('tm-go-analytics').addEventListener('click', () => { closeModal(); switchTeacherTab('analytics'); syncMobileBottomBars(); });
+          if ($('tm-go-resources')) $('tm-go-resources').addEventListener('click', () => { closeModal(); switchTeacherTab('resources'); syncMobileBottomBars(); });
+          if ($('tm-go-settings')) $('tm-go-settings').addEventListener('click', () => { closeModal(); switchTeacherTab('settings'); syncMobileBottomBars(); });
+          if ($('tm-go-toolkit')) $('tm-go-toolkit').addEventListener('click', () => { closeModal(); $('btn-classroom-toolkit')?.click(); });
+          if ($('tm-go-student')) $('tm-go-student').addEventListener('click', () => { closeModal(); $('t-switch-student-btn')?.click(); });
+          if ($('tm-go-install')) $('tm-go-install').addEventListener('click', () => { closeModal(); openMobileInstallGuideModal(); });
+          if ($('tm-go-desktop')) $('tm-go-desktop').addEventListener('click', () => { closeModal(); applyMobileAppMode(!document.body.classList.contains('mobile-app-mode')); });
+        });
+      }
 
       document.querySelectorAll('.sm-nav-btn').forEach((b) => b.addEventListener('click', () => {
         const v = b.dataset.smView;
@@ -9426,17 +9791,25 @@ Trả về JSON mảng 3 chuỗi: ["Bước 1...", "Bước 2...", "Bước 3...
         $('sm-more-btn').addEventListener('click', () => {
           if (state.activeAttempt) { showToast('Vui lòng nộp bài trước khi chuyển mục.', 'warning'); return; }
           openModal('Menu Học sinh', `
-            <div class="grid grid-cols-1 gap-2.5">
+            <div class="grid grid-cols-1 gap-2">
               <button type="button" id="sm-go-res" class="w-full py-3 px-4 rounded-xl bg-blue-50 text-blue-800 font-bold text-sm text-left flex items-center justify-between">
                 <span>📚 Tài nguyên tham khảo</span><span>→</span>
               </button>
               <button type="button" id="sm-go-hist" class="w-full py-3 px-4 rounded-xl bg-slate-100 text-slate-800 font-bold text-sm text-left flex items-center justify-between">
                 <span>🕘 Lịch sử làm bài</span><span>→</span>
               </button>
+              <button type="button" id="sm-go-install" class="w-full py-3 px-4 rounded-xl bg-emerald-50 text-emerald-900 font-bold text-sm text-left flex items-center justify-between">
+                <span>📲 Cài App lên Điện thoại (iPhone / Android)</span><span>→</span>
+              </button>
+              <button type="button" id="sm-go-desktop" class="w-full py-3 px-4 rounded-xl border border-slate-200 bg-white text-slate-700 font-bold text-sm text-left flex items-center justify-between">
+                <span>💻 Chuyển giao diện Máy tính / Điện thoại</span><span>⇄</span>
+              </button>
             </div>
           `, [{ label: 'Đóng', variant: 'ghost', onClick: closeModal }]);
           if ($('sm-go-res')) $('sm-go-res').addEventListener('click', () => { closeModal(); switchStudentView('resources'); syncMobileBottomBars(); });
           if ($('sm-go-hist')) $('sm-go-hist').addEventListener('click', () => { closeModal(); switchStudentView('history'); syncMobileBottomBars(); });
+          if ($('sm-go-install')) $('sm-go-install').addEventListener('click', () => { closeModal(); openMobileInstallGuideModal(); });
+          if ($('sm-go-desktop')) $('sm-go-desktop').addEventListener('click', () => { closeModal(); applyMobileAppMode(!document.body.classList.contains('mobile-app-mode')); });
         });
       }
 
@@ -9655,363 +10028,737 @@ Trả về JSON mảng 3 chuỗi: ["Bước 1...", "Bước 2...", "Bước 3...
         if (/(hình vuông.*lồng nhau|nối trung điểm.*hình vuông|tam giác.*lồng nhau|tổng diện tích.*vô hạn|bông tuyết)/.test(s)) {
           return { type: 'sequence_fractal', a: 'S₁', b: 'q = 1/2', c: 'S = S₁/(1-q)' };
         }
+        if (/(cầu vòm|cầu dây văng|nhịp cầu|cầu bắc qua sông|mặt cầu.*sông)/.test(s)) {
+          return { type: 'arch_bridge', a: (nums[0] || '40') + unit, b: (nums[1] || '12') + unit, c: 'Oxy' };
+        }
+        if (/(đồng hồ|kim giờ|kim phút|bánh xe.*quay|vòng quay.*phút)/.test(s)) {
+          return { type: 'clock_angle', a: 'R', b: 'α', c: 'O' };
+        }
+        if (/(mái nhà|tấm pin|năng lượng mặt trời|mái nghiêng|độ dốc mái)/.test(s)) {
+          return { type: 'solar_roof', a: 'α', b: 'h', c: 'O' };
+        }
+        if (/(viên nang|con nhộng|hai đầu bán cầu|nửa mặt cầu.*hình trụ|bồn.*bán cầu)/.test(s)) {
+          return { type: 'pill_capsule', a: 'R', b: 'h', c: 'O' };
+        }
+        if (/(đường tròn lượng giác|điểm ngọn|cung lượng giác|góc lượng giác.*rad)/.test(s)) {
+          return { type: 'unit_circle_trig', a: 'cos α', b: 'sin α', c: 'M' };
+        }
+        if (/(hypebol|hyperbol)/.test(s)) {
+          return { type: 'conic_hyperbola', a: 'F₁, F₂', b: '2a', c: 'Oxy' };
+        }
+        if (/(đường chuẩn.*parabol|parabol.*y\^2|tiêu điểm.*parabol)/.test(s)) {
+          return { type: 'conic_parabola', a: 'F', b: 'Δ', c: 'Oxy' };
+        }
+        if (/(góc nhị diện|nhị diện|khoảng cách giữa hai đường thẳng chéo nhau|đoạn vuông góc chung)/.test(s)) {
+          return { type: 'skew_lines_dist', a: '(P), (Q)', b: 'd', c: 'φ' };
+        }
+        if (/(bảng biến thiên.*tiệm cận|bảng biến thiên.*phân thức)/.test(s)) {
+          return { type: 'bbt_rational', a: 'x₀', b: "y'", c: 'y' };
+        }
+        if (/(bảng biến thiên)/.test(s)) {
+          return { type: 'bbt_cubic', a: 'x₁, x₂', b: "y'", c: 'y' };
+        }
+        if (/(vectơ pháp tuyến|khoảng cách từ điểm.*mặt phẳng|hình chiếu vuông góc.*lên mặt phẳng)/.test(s)) {
+          return { type: 'vec_oxyz_plane', a: 'M', b: 'H', c: '(P)' };
+        }
+        if (/(đường thẳng.*cắt mặt cầu|đường thẳng.*tiếp xúc mặt cầu|dây cung.*mặt cầu)/.test(s)) {
+          return { type: 'vec_oxyz_line_sphere', a: 'I', b: 'H', c: 'A, B' };
+        }
+        if (/(biểu đồ hộp|khoảng tứ phân vị|tứ phân vị.*q_1|trung vị.*q_2)/.test(s)) {
+          return { type: 'box_whisker_stats', a: 'Q₁', b: 'Q₂', c: 'Q₃' };
+        }
+        if (/(chu trình euler|chu trình hamilton|đồ thị euler|cây khung)/.test(s)) {
+          return { type: 'euler_hamilton_graph', a: 'G', b: 'V, E', c: 'Euler' };
+        }
         if (/(bayes|xác suất có điều kiện|tỉ lệ mắc bệnh|xét nghiệm|phế phẩm|phân xưởng|máy i|máy ii|hộp bi)/.test(s)) {
           return { type: 'bayes_tree', a: 'P(A)', b: 'P(B|A)', c: 'Bayes' };
         }
         return null;
       }
 
+      let _rwSvgCounter = 0;
       function buildRealWorldMathSvg(type, params = {}) {
-        const head = '<svg viewBox="0 0 420 220" width="100%" style="max-width:400px;background:#ffffff;border-radius:12px;border:1px solid #e2e8f0;font-family:Times New Roman, serif;" xmlns="http://www.w3.org/2000/svg">';
+        const uid = 'rw' + (++_rwSvgCounter);
+        const head = '<svg viewBox="0 0 420 225" width="100%" style="max-width:410px;background:#ffffff;border-radius:12px;border:1px solid #e2e8f0;font-family:Times New Roman, serif;" xmlns="http://www.w3.org/2000/svg">';
         const foot = '</svg>';
 
         if (type === 'parabol_gate') {
           return head + `
-            <defs><linearGradient id="archGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6" stop-opacity="0.18"/><stop offset="100%" stop-color="#3b82f6" stop-opacity="0.03"/></linearGradient></defs>
-            <line x1="40" y1="185" x2="380" y2="185" stroke="#334155" stroke-width="1.5"/>
-            <line x1="210" y1="24" x2="210" y2="205" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 3"/>
-            <path d="M 85 185 Q 210 -75 335 185 Z" fill="url(#archGrad)" stroke="#1d4ed8" stroke-width="2.6"/>
-            <circle cx="210" cy="55" r="3.2" fill="#1d4ed8"/>
-            <text x="197" y="199" font-size="12" font-style="italic" fill="#0f172a">O</text>
-            <text x="372" y="179" font-size="12" font-style="italic" fill="#0f172a">x</text>
-            <text x="216" y="28" font-size="12" font-style="italic" fill="#0f172a">y</text>
+            <defs>
+              <linearGradient id="${uid}_sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#eff6ff"/><stop offset="100%" stop-color="#ffffff"/></linearGradient>
+              <linearGradient id="${uid}_arch" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="0.22"/><stop offset="100%" stop-color="#3b82f6" stop-opacity="0.04"/></linearGradient>
+            </defs>
+            <rect x="0" y="0" width="420" height="186" fill="url(#${uid}_sky)"/>
+            <rect x="0" y="186" width="420" height="39" fill="#f1f5f9"/>
+            <path d="M 76 186 Q 210 -95 344 186 Z" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/>
+            <path d="M 92 186 Q 210 -65 328 186 Z" fill="url(#${uid}_arch)" stroke="#2563eb" stroke-width="2.2"/>
+            <line x1="145" y1="98" x2="145" y2="186" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <line x1="275" y1="98" x2="275" y2="186" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <line x1="36" y1="186" x2="386" y2="186" stroke="#0f172a" stroke-width="1.6"/>
+            <polygon points="384,182 393,186 384,190" fill="#0f172a"/>
+            <line x1="210" y1="22" x2="210" y2="206" stroke="#0f172a" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <polygon points="206,24 210,15 214,24" fill="#0f172a"/>
+            <circle cx="210" cy="60" r="3.5" fill="#1d4ed8"/>
+            <circle cx="210" cy="186" r="3" fill="#0f172a"/>
+            <text x="196" y="201" font-size="12" font-style="italic" fill="#0f172a">O</text>
+            <text x="380" y="178" font-size="12" font-style="italic" fill="#0f172a">x</text>
+            <text x="218" y="25" font-size="12" font-style="italic" fill="#0f172a">y</text>
+          ` + foot;
+        }
+        if (type === 'arch_bridge') {
+          return head + `
+            <defs>
+              <linearGradient id="${uid}_water" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#e0f2fe"/></linearGradient>
+            </defs>
+            <rect x="0" y="158" width="420" height="67" fill="url(#${uid}_water)"/>
+            <path d="M 15 178 Q 45 172 75 178 T 135 178 T 195 178 T 255 178 T 315 178 T 375 178" fill="none" stroke="#38bdf8" stroke-width="1.3" opacity="0.7"/>
+            <rect x="20" y="120" width="380" height="10" rx="2" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
+            <path d="M 65 158 Q 210 15 355 158" fill="none" stroke="#1d4ed8" stroke-width="3.2"/>
+            <path d="M 74 158 Q 210 28 346 158" fill="none" stroke="#60a5fa" stroke-width="1.5"/>
+            <line x1="115" y1="120" x2="115" y2="108" stroke="#475569" stroke-width="1.4"/>
+            <line x1="155" y1="120" x2="155" y2="82" stroke="#475569" stroke-width="1.4"/>
+            <line x1="210" y1="120" x2="210" y2="74" stroke="#475569" stroke-width="1.4"/>
+            <line x1="265" y1="120" x2="265" y2="82" stroke="#475569" stroke-width="1.4"/>
+            <line x1="305" y1="120" x2="305" y2="108" stroke="#475569" stroke-width="1.4"/>
+            <line x1="30" y1="158" x2="392" y2="158" stroke="#0f172a" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <line x1="210" y1="22" x2="210" y2="195" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <text x="196" y="172" font-size="11" font-style="italic" fill="#0f172a">O</text>
+            <text x="386" y="152" font-size="11" font-style="italic" fill="#0f172a">x</text>
+            <text x="216" y="28" font-size="11" font-style="italic" fill="#0f172a">y</text>
           ` + foot;
         }
         if (type === 'box_optimize') {
           return head + `
-            <rect x="30" y="42" width="145" height="125" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-            <rect x="30" y="42" width="26" height="26" fill="#fecaca" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 2"/>
-            <rect x="149" y="42" width="26" height="26" fill="#fecaca" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 2"/>
-            <rect x="30" y="141" width="26" height="26" fill="#fecaca" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 2"/>
-            <rect x="149" y="141" width="26" height="26" fill="#fecaca" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 2"/>
-            <rect x="56" y="68" width="93" height="73" fill="none" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="4 3"/>
-            <path d="M 192 104 L 222 104" stroke="#334155" stroke-width="2"/>
-            <polygon points="222,99 232,104 222,109" fill="#334155"/>
-            <polygon points="255,88 345,88 380,62 290,62" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
-            <polygon points="255,88 345,88 345,165 255,165" fill="#bfdbfe" fill-opacity="0.7" stroke="#1d4ed8" stroke-width="2"/>
-            <polygon points="345,88 380,62 380,139 345,165" fill="#93c5fd" fill-opacity="0.7" stroke="#1d4ed8" stroke-width="2"/>
-            <line x1="290" y1="62" x2="290" y2="139" stroke="#1d4ed8" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <rect x="28" y="42" width="146" height="126" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+            <rect x="28" y="42" width="26" height="26" fill="#fecaca" fill-opacity="0.85" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <rect x="148" y="42" width="26" height="26" fill="#fecaca" fill-opacity="0.85" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <rect x="28" y="142" width="26" height="26" fill="#fecaca" fill-opacity="0.85" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <rect x="148" y="142" width="26" height="26" fill="#fecaca" fill-opacity="0.85" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <rect x="54" y="68" width="94" height="74" fill="#fde68a" fill-opacity="0.4" stroke="#92400e" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <path d="M 190 105 L 222 105" stroke="#334155" stroke-width="2.2"/>
+            <polygon points="222,100 232,105 222,110" fill="#334155"/>
+            <polygon points="256,88 346,88 382,62 292,62" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+            <polygon points="256,88 346,88 346,166 256,166" fill="#fde68a" fill-opacity="0.75" stroke="#b45309" stroke-width="2"/>
+            <polygon points="346,88 382,62 382,140 346,166" fill="#fcd34d" fill-opacity="0.8" stroke="#b45309" stroke-width="2"/>
+            <line x1="292" y1="62" x2="292" y2="140" stroke="#92400e" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <line x1="256" y1="166" x2="292" y2="140" stroke="#92400e" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <line x1="292" y1="140" x2="382" y2="140" stroke="#92400e" stroke-width="1.2" stroke-dasharray="4 3"/>
           ` + foot;
         }
         if (type === 'trapezoid_canal') {
           return head + `
-            <polygon points="105,60 315,60 270,165 150,165" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.4"/>
-            <line x1="75" y1="165" x2="345" y2="165" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
-            <line x1="150" y1="60" x2="150" y2="165" stroke="#334155" stroke-width="1.4" stroke-dasharray="4 3"/>
-            <rect x="150" y="155" width="10" height="10" fill="none" stroke="#334155" stroke-width="1.2"/>
-            <path d="M 122 165 A 25 25 0 0 1 135 143" fill="none" stroke="#d97706" stroke-width="1.8"/>
+            <defs>
+              <linearGradient id="${uid}_water" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/><stop offset="100%" stop-color="#0284c7" stop-opacity="0.7"/></linearGradient>
+            </defs>
+            <polygon points="72,56 105,56 150,166 270,166 315,56 348,56 348,190 72,190" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+            <polygon points="105,64 315,64 270,166 150,166" fill="url(#${uid}_water)" stroke="#0284c7" stroke-width="2.2"/>
+            <path d="M 118 82 Q 150 77 182 82 T 246 82 T 302 82" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.85"/>
+            <line x1="150" y1="64" x2="150" y2="166" stroke="#0f172a" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <rect x="150" y="156" width="10" height="10" fill="none" stroke="#0f172a" stroke-width="1.2"/>
+            <path d="M 120 166 A 26 26 0 0 1 135 142" fill="none" stroke="#d97706" stroke-width="1.8"/>
           ` + foot;
         }
         if (type === 'height_angle') {
           return head + `
-            <line x1="30" y1="185" x2="385" y2="185" stroke="#334155" stroke-width="1.8"/>
-            <rect x="308" y="45" width="22" height="140" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.8"/>
-            <polygon points="304,45 319,20 334,45" fill="#475569"/>
-            <rect x="300" y="175" width="8" height="10" fill="none" stroke="#334155" stroke-width="1.2"/>
-            <line x1="65" y1="185" x2="319" y2="22" stroke="#2563eb" stroke-width="1.8"/>
-            <line x1="175" y1="185" x2="319" y2="22" stroke="#059669" stroke-width="1.8"/>
-            <circle cx="65" cy="185" r="3" fill="#2563eb"/>
-            <circle cx="175" cy="185" r="3" fill="#059669"/>
-            <circle cx="319" cy="185" r="3" fill="#0f172a"/>
-            <path d="M 98 185 A 33 33 0 0 0 92 167" fill="none" stroke="#2563eb" stroke-width="1.5"/>
-            <path d="M 205 185 A 30 30 0 0 0 197 162" fill="none" stroke="#059669" stroke-width="1.5"/>
-            <text x="60" y="202" font-size="12" font-style="italic" fill="#0f172a">A</text>
-            <text x="170" y="202" font-size="12" font-style="italic" fill="#0f172a">B</text>
-            <text x="319" y="202" font-size="12" font-style="italic" fill="#0f172a">H</text>
-            <text x="336" y="27" font-size="12" font-style="italic" fill="#0f172a">C</text>
+            <defs>
+              <linearGradient id="${uid}_sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#eff6ff"/><stop offset="100%" stop-color="#ffffff"/></linearGradient>
+            </defs>
+            <rect x="0" y="0" width="420" height="186" fill="url(#${uid}_sky)"/>
+            <rect x="0" y="186" width="420" height="39" fill="#dcfce7"/>
+            <line x1="25" y1="186" x2="395" y2="186" stroke="#15803d" stroke-width="2"/>
+            <polygon points="306,186 312,50 328,50 334,186" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.8"/>
+            <rect x="310" y="34" width="20" height="16" fill="#fef08a" stroke="#1e293b" stroke-width="1.5"/>
+            <polygon points="306,34 320,18 334,34" fill="#dc2626" stroke="#1e293b" stroke-width="1.4"/>
+            <line x1="320" y1="42" x2="248" y2="26" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="3 2" opacity="0.7"/>
+            <line x1="320" y1="42" x2="245" y2="48" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="3 2" opacity="0.7"/>
+            <rect x="296" y="176" width="10" height="10" fill="none" stroke="#334155" stroke-width="1.2"/>
+            <line x1="65" y1="186" x2="320" y2="18" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5 3"/>
+            <line x1="175" y1="186" x2="320" y2="18" stroke="#059669" stroke-width="1.8" stroke-dasharray="5 3"/>
+            <circle cx="65" cy="186" r="3.5" fill="#2563eb"/>
+            <circle cx="175" cy="186" r="3.5" fill="#059669"/>
+            <circle cx="320" cy="186" r="3.5" fill="#0f172a"/>
+            <path d="M 98 186 A 33 33 0 0 0 91 168" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+            <path d="M 205 186 A 30 30 0 0 0 197 163" fill="none" stroke="#059669" stroke-width="1.6"/>
+            <text x="60" y="203" font-size="12" font-style="italic" fill="#0f172a">A</text>
+            <text x="170" y="203" font-size="12" font-style="italic" fill="#0f172a">B</text>
+            <text x="318" y="203" font-size="12" font-style="italic" fill="#0f172a">H</text>
+            <text x="339" y="24" font-size="12" font-style="italic" fill="#0f172a">C</text>
           ` + foot;
         }
         if (type === 'ellipse_stadium') {
           return head + `
-            <line x1="35" y1="110" x2="385" y2="110" stroke="#475569" stroke-width="1.2" stroke-dasharray="4 3"/>
-            <line x1="210" y1="22" x2="210" y2="198" stroke="#475569" stroke-width="1.2" stroke-dasharray="4 3"/>
-            <ellipse cx="210" cy="110" rx="145" ry="72" fill="#ecfdf5" fill-opacity="0.6" stroke="#059669" stroke-width="2.2"/>
-            <circle cx="95" cy="110" r="3.5" fill="#dc2626"/>
-            <circle cx="325" cy="110" r="3.5" fill="#dc2626"/>
-            <circle cx="210" cy="110" r="2.8" fill="#0f172a"/>
-            <text x="95" y="128" text-anchor="middle" font-size="11" font-style="italic" fill="#0f172a">F₁</text>
-            <text x="325" y="128" text-anchor="middle" font-size="11" font-style="italic" fill="#0f172a">F₂</text>
-            <text x="215" y="124" font-size="11" font-style="italic" fill="#0f172a">O</text>
+            <ellipse cx="210" cy="112" rx="158" ry="82" fill="#fed7aa" fill-opacity="0.55" stroke="#ea580c" stroke-width="2"/>
+            <ellipse cx="210" cy="112" rx="142" ry="68" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+            <ellipse cx="210" cy="112" rx="126" ry="54" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-dasharray="5 3"/>
+            <line x1="25" y1="112" x2="395" y2="112" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <line x1="210" y1="16" x2="210" y2="208" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <circle cx="95" cy="112" r="3.8" fill="#dc2626"/>
+            <circle cx="325" cy="112" r="3.8" fill="#dc2626"/>
+            <circle cx="210" cy="112" r="3" fill="#0f172a"/>
+            <text x="95" y="130" text-anchor="middle" font-size="11" font-style="italic" fill="#0f172a">F₁</text>
+            <text x="325" y="130" text-anchor="middle" font-size="11" font-style="italic" fill="#0f172a">F₂</text>
+            <text x="215" y="126" font-size="11" font-style="italic" fill="#0f172a">O</text>
           ` + foot;
         }
         if (type === 'optimal_path') {
           return head + `
-            <rect x="25" y="135" width="370" height="65" fill="#e0f2fe"/>
-            <line x1="25" y1="135" x2="395" y2="135" stroke="#0284c7" stroke-width="2.2"/>
-            <line x1="25" y1="45" x2="395" y2="45" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
-            <line x1="75" y1="45" x2="75" y2="135" stroke="#475569" stroke-width="1.4" stroke-dasharray="4 3"/>
-            <line x1="75" y1="45" x2="225" y2="135" stroke="#dc2626" stroke-width="2.2"/>
-            <line x1="225" y1="135" x2="345" y2="135" stroke="#059669" stroke-width="2.6"/>
-            <circle cx="75" cy="45" r="4" fill="#dc2626"/>
-            <circle cx="75" cy="135" r="3.2" fill="#475569"/>
-            <circle cx="225" cy="135" r="4" fill="#2563eb"/>
-            <circle cx="345" cy="135" r="4" fill="#059669"/>
-            <text x="75" y="34" text-anchor="middle" font-size="12" font-style="italic" fill="#0f172a">A</text>
-            <text x="75" y="154" text-anchor="middle" font-size="12" font-style="italic" fill="#0f172a">H</text>
-            <text x="225" y="154" text-anchor="middle" font-size="12" font-style="italic" fill="#0f172a">M</text>
-            <text x="345" y="154" text-anchor="middle" font-size="12" font-style="italic" fill="#0f172a">B</text>
+            <rect x="20" y="20" width="380" height="114" fill="#f0fdf4"/>
+            <rect x="20" y="134" width="380" height="72" fill="#bae6fd"/>
+            <path d="M 35 162 Q 70 155 105 162 T 175 162 T 245 162 T 315 162 T 385 162" fill="none" stroke="#38bdf8" stroke-width="1.4"/>
+            <line x1="20" y1="134" x2="400" y2="134" stroke="#0284c7" stroke-width="2.4"/>
+            <line x1="78" y1="48" x2="78" y2="134" stroke="#475569" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <rect x="78" y="124" width="10" height="10" fill="none" stroke="#475569" stroke-width="1.2"/>
+            <line x1="78" y1="48" x2="228" y2="134" stroke="#dc2626" stroke-width="2.4"/>
+            <line x1="228" y1="134" x2="352" y2="134" stroke="#059669" stroke-width="3"/>
+            <polygon points="68,48 78,34 88,48" fill="#dc2626"/>
+            <rect x="71" y="48" width="14" height="10" fill="#fca5a5" stroke="#dc2626" stroke-width="1.2"/>
+            <circle cx="78" cy="134" r="3.4" fill="#475569"/>
+            <circle cx="228" cy="134" r="4.5" fill="#2563eb"/>
+            <rect x="345" y="120" width="14" height="14" rx="2" fill="#10b981" stroke="#047857" stroke-width="1.4"/>
+            <text x="78" y="28" text-anchor="middle" font-size="12" font-style="italic" fill="#0f172a">A</text>
+            <text x="78" y="153" text-anchor="middle" font-size="12" font-style="italic" fill="#0f172a">H</text>
+            <text x="228" y="153" text-anchor="middle" font-size="12" font-style="italic" fill="#0f172a">M</text>
+            <text x="352" y="153" text-anchor="middle" font-size="12" font-style="italic" fill="#0f172a">B</text>
           ` + foot;
         }
         if (type === 'motion_vt') {
           return head + `
-            <line x1="48" y1="180" x2="385" y2="180" stroke="#0f172a" stroke-width="1.6"/>
-            <line x1="48" y1="22" x2="48" y2="192" stroke="#0f172a" stroke-width="1.6"/>
-            <path d="M 95 180 L 95 125 Q 190 45 315 80 L 315 180 Z" fill="#fef3c7" stroke="none"/>
-            <path d="M 55 168 Q 175 40 355 92" fill="none" stroke="#d97706" stroke-width="2.6"/>
-            <line x1="95" y1="125" x2="95" y2="180" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
-            <line x1="315" y1="80" x2="315" y2="180" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
-            <text x="378" y="173" font-size="12" font-style="italic" fill="#0f172a">t</text>
-            <text x="56" y="30" font-size="12" font-style="italic" fill="#0f172a">v</text>
-            <text x="36" y="192" font-size="11" font-style="italic" fill="#0f172a">O</text>
+            <defs>
+              <linearGradient id="${uid}_vt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35"/><stop offset="100%" stop-color="#fef3c7" stop-opacity="0.2"/></linearGradient>
+            </defs>
+            <line x1="48" y1="182" x2="386" y2="182" stroke="#0f172a" stroke-width="1.7"/>
+            <polygon points="384,178 393,182 384,186" fill="#0f172a"/>
+            <line x1="48" y1="22" x2="48" y2="195" stroke="#0f172a" stroke-width="1.7"/>
+            <polygon points="44,24 48,15 52,24" fill="#0f172a"/>
+            <path d="M 95 182 L 95 124 Q 190 42 315 80 L 315 182 Z" fill="url(#${uid}_vt)"/>
+            <path d="M 55 168 Q 175 38 355 92" fill="none" stroke="#d97706" stroke-width="2.8" stroke-linecap="round"/>
+            <line x1="95" y1="124" x2="95" y2="182" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <line x1="315" y1="80" x2="315" y2="182" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <circle cx="95" cy="124" r="3.5" fill="#d97706"/>
+            <circle cx="315" cy="80" r="3.5" fill="#d97706"/>
+            <text x="380" y="172" font-size="12" font-style="italic" fill="#0f172a">t</text>
+            <text x="58" y="28" font-size="12" font-style="italic" fill="#0f172a">v</text>
+            <text x="36" y="195" font-size="11" font-style="italic" fill="#0f172a">O</text>
           ` + foot;
         }
         if (type === 'tank_cylinder_cone') {
           return head + `
-            <ellipse cx="210" cy="48" rx="86" ry="19" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-            <path d="M 124 124 L 124 172 A 86 19 0 0 0 296 172 L 296 124 Z" fill="#bae6fd" fill-opacity="0.65" stroke="none"/>
-            <ellipse cx="210" cy="124" rx="86" ry="17" fill="#7dd3fc" fill-opacity="0.55" stroke="#0284c7" stroke-width="1.4"/>
-            <line x1="124" y1="48" x2="124" y2="172" stroke="#1d4ed8" stroke-width="2.1"/>
-            <line x1="296" y1="48" x2="296" y2="172" stroke="#1d4ed8" stroke-width="2.1"/>
-            <path d="M 124 172 A 86 19 0 0 0 296 172" fill="none" stroke="#1d4ed8" stroke-width="2.1"/>
-            <path d="M 124 172 A 86 19 0 0 1 296 172" fill="none" stroke="#1d4ed8" stroke-width="1.2" stroke-dasharray="4 3"/>
-            <polygon points="210,48 166,172 254,172" fill="#fef3c7" fill-opacity="0.6" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 2"/>
-            <ellipse cx="210" cy="172" rx="44" ry="10" fill="none" stroke="#d97706" stroke-width="1.4" stroke-dasharray="3 2"/>
-            <line x1="210" y1="48" x2="210" y2="172" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <defs>
+              <linearGradient id="${uid}_glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#dbeafe" stop-opacity="0.5"/><stop offset="50%" stop-color="#ffffff" stop-opacity="0.2"/><stop offset="100%" stop-color="#bfdbfe" stop-opacity="0.55"/></linearGradient>
+            </defs>
+            <rect x="124" y="46" width="172" height="128" fill="url(#${uid}_glass)"/>
+            <ellipse cx="210" cy="46" rx="86" ry="18" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+            <path d="M 124 122 L 124 174 A 86 18 0 0 0 296 174 L 296 122 Z" fill="#7dd3fc" fill-opacity="0.55"/>
+            <ellipse cx="210" cy="122" rx="86" ry="17" fill="#38bdf8" fill-opacity="0.45" stroke="#0284c7" stroke-width="1.5"/>
+            <line x1="124" y1="46" x2="124" y2="174" stroke="#1d4ed8" stroke-width="2.2"/>
+            <line x1="296" y1="46" x2="296" y2="174" stroke="#1d4ed8" stroke-width="2.2"/>
+            <path d="M 124 174 A 86 18 0 0 0 296 174" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+            <path d="M 124 174 A 86 18 0 0 1 296 174" fill="none" stroke="#1d4ed8" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <polygon points="210,46 164,174 256,174" fill="#fef3c7" fill-opacity="0.65" stroke="#d97706" stroke-width="1.7" stroke-dasharray="4 2"/>
+            <ellipse cx="210" cy="174" rx="46" ry="10" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <line x1="210" y1="46" x2="210" y2="174" stroke="#334155" stroke-width="1.3" stroke-dasharray="4 3"/>
           ` + foot;
         }
         if (type === 'oxyz_radar') {
           return head + `
-            <line x1="165" y1="142" x2="72" y2="202" stroke="#0f172a" stroke-width="1.8"/>
-            <line x1="165" y1="142" x2="365" y2="142" stroke="#0f172a" stroke-width="1.8"/>
-            <line x1="165" y1="142" x2="165" y2="20" stroke="#0f172a" stroke-width="1.8"/>
-            <circle cx="165" cy="142" r="56" fill="#dbeafe" fill-opacity="0.4" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5 3"/>
-            <ellipse cx="165" cy="142" rx="56" ry="19" fill="none" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="4 3"/>
-            <line x1="165" y1="142" x2="288" y2="54" stroke="#dc2626" stroke-width="2"/>
-            <line x1="288" y1="54" x2="288" y2="160" stroke="#059669" stroke-width="1.4" stroke-dasharray="4 3"/>
-            <line x1="165" y1="142" x2="288" y2="160" stroke="#475569" stroke-width="1.3" stroke-dasharray="4 3"/>
-            <circle cx="165" cy="142" r="4" fill="#1d4ed8"/>
-            <circle cx="288" cy="54" r="4.5" fill="#dc2626"/>
-            <circle cx="288" cy="160" r="3" fill="#059669"/>
-            <text x="64" y="210" font-size="12" font-style="italic" fill="#0f172a">x</text>
-            <text x="372" y="147" font-size="12" font-style="italic" fill="#0f172a">y</text>
-            <text x="172" y="27" font-size="12" font-style="italic" fill="#0f172a">z</text>
-            <text x="150" y="138" font-size="11" font-style="italic" fill="#0f172a">O</text>
-            <text x="295" y="50" font-size="12" font-style="italic" fill="#0f172a">A</text>
+            <polygon points="72,202 280,202 365,142 165,142" fill="#f1f5f9" opacity="0.65"/>
+            <line x1="165" y1="142" x2="68" y2="206" stroke="#0f172a" stroke-width="1.7"/>
+            <line x1="165" y1="142" x2="375" y2="142" stroke="#0f172a" stroke-width="1.7"/>
+            <line x1="165" y1="142" x2="165" y2="18" stroke="#0f172a" stroke-width="1.7"/>
+            <circle cx="165" cy="142" r="64" fill="#dbeafe" fill-opacity="0.32" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5 3"/>
+            <circle cx="165" cy="142" r="34" fill="none" stroke="#60a5fa" stroke-width="1" stroke-dasharray="3 3"/>
+            <ellipse cx="165" cy="142" rx="64" ry="20" fill="none" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <line x1="165" y1="142" x2="290" y2="52" stroke="#dc2626" stroke-width="2"/>
+            <line x1="290" y1="52" x2="290" y2="162" stroke="#059669" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <line x1="165" y1="142" x2="290" y2="162" stroke="#475569" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <path d="M 280 54 L 302 48 L 294 58 Z" fill="#dc2626"/>
+            <circle cx="165" cy="142" r="4.5" fill="#1d4ed8"/>
+            <circle cx="290" cy="52" r="4" fill="#dc2626"/>
+            <circle cx="290" cy="162" r="3" fill="#059669"/>
+            <text x="58" y="213" font-size="12" font-style="italic" fill="#0f172a">x</text>
+            <text x="380" y="147" font-size="12" font-style="italic" fill="#0f172a">y</text>
+            <text x="172" y="24" font-size="12" font-style="italic" fill="#0f172a">z</text>
+            <text x="149" y="137" font-size="11" font-style="italic" fill="#0f172a">O</text>
+            <text x="298" y="46" font-size="12" font-style="italic" fill="#0f172a">A</text>
           ` + foot;
         }
         if (type === 'exp_growth') {
           return head + `
-            <line x1="48" y1="180" x2="385" y2="180" stroke="#0f172a" stroke-width="1.6"/>
-            <line x1="48" y1="22" x2="48" y2="192" stroke="#0f172a" stroke-width="1.6"/>
-            <path d="M 55 48 Q 135 135 355 168" fill="none" stroke="#059669" stroke-width="2.6"/>
-            <line x1="150" y1="115" x2="150" y2="180" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
-            <line x1="275" y1="152" x2="275" y2="180" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
-            <circle cx="150" cy="115" r="3.5" fill="#059669"/>
-            <circle cx="275" cy="152" r="3.5" fill="#059669"/>
-            <text x="378" y="173" font-size="12" font-style="italic" fill="#0f172a">t</text>
-            <text x="56" y="30" font-size="12" font-style="italic" fill="#0f172a">y</text>
-            <text x="36" y="192" font-size="11" font-style="italic" fill="#0f172a">O</text>
+            <line x1="48" y1="182" x2="386" y2="182" stroke="#0f172a" stroke-width="1.7"/>
+            <polygon points="384,178 393,182 384,186" fill="#0f172a"/>
+            <line x1="48" y1="22" x2="48" y2="194" stroke="#0f172a" stroke-width="1.7"/>
+            <polygon points="44,24 48,15 52,24" fill="#0f172a"/>
+            <path d="M 55 48 Q 135 135 355 168" fill="none" stroke="#059669" stroke-width="2.8" stroke-linecap="round"/>
+            <line x1="150" y1="115" x2="150" y2="182" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <line x1="275" y1="152" x2="275" y2="182" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <circle cx="150" cy="115" r="4" fill="#059669"/>
+            <circle cx="275" cy="152" r="4" fill="#059669"/>
+            <text x="380" y="172" font-size="12" font-style="italic" fill="#0f172a">t</text>
+            <text x="58" y="28" font-size="12" font-style="italic" fill="#0f172a">y</text>
+            <text x="36" y="194" font-size="11" font-style="italic" fill="#0f172a">O</text>
           ` + foot;
         }
         if (type === 'tent_prism') {
           return head + `
-            <polygon points="90,175 245,175 315,135 160,135" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
-            <line x1="160" y1="135" x2="202" y2="42" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 3"/>
-            <line x1="90" y1="175" x2="202" y2="42" stroke="#047857" stroke-width="2.2"/>
-            <line x1="245" y1="175" x2="202" y2="42" stroke="#047857" stroke-width="2.2"/>
-            <line x1="315" y1="135" x2="202" y2="42" stroke="#047857" stroke-width="2.2"/>
+            <rect x="0" y="172" width="420" height="53" fill="#ecfdf5"/>
+            <polygon points="90,176 245,176 315,135 160,135" fill="#bbf7d0" stroke="#059669" stroke-width="1.8"/>
+            <polygon points="90,176 245,176 202,42" fill="#d1fae5" fill-opacity="0.7" stroke="#047857" stroke-width="2"/>
+            <polygon points="245,176 315,135 202,42" fill="#6ee7b7" fill-opacity="0.65" stroke="#047857" stroke-width="2"/>
+            <polygon points="152,176 184,176 168,118" fill="#065f46" fill-opacity="0.25" stroke="#047857" stroke-width="1.3"/>
+            <line x1="160" y1="135" x2="202" y2="42" stroke="#047857" stroke-width="1.5" stroke-dasharray="4 3"/>
             <line x1="202" y1="42" x2="202" y2="155" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 3"/>
             <circle cx="202" cy="42" r="3.5" fill="#047857"/>
             <circle cx="202" cy="155" r="2.8" fill="#334155"/>
             <text x="202" y="32" text-anchor="middle" font-size="12" font-style="italic" fill="#0f172a">S</text>
-            <text x="80" y="185" font-size="11" font-style="italic" fill="#0f172a">A</text>
-            <text x="250" y="185" font-size="11" font-style="italic" fill="#0f172a">B</text>
+            <text x="79" y="186" font-size="11" font-style="italic" fill="#0f172a">A</text>
+            <text x="249" y="186" font-size="11" font-style="italic" fill="#0f172a">B</text>
             <text x="322" y="138" font-size="11" font-style="italic" fill="#0f172a">C</text>
-            <text x="148" y="135" font-size="11" font-style="italic" fill="#0f172a">D</text>
+            <text x="146" y="135" font-size="11" font-style="italic" fill="#0f172a">D</text>
           ` + foot;
         }
         if (type === 'trig_wave') {
           return head + `
-            <line x1="42" y1="180" x2="388" y2="180" stroke="#0f172a" stroke-width="1.6"/>
-            <line x1="42" y1="22" x2="42" y2="192" stroke="#0f172a" stroke-width="1.6"/>
+            <defs>
+              <linearGradient id="${uid}_sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.32"/><stop offset="100%" stop-color="#bae6fd" stop-opacity="0.08"/></linearGradient>
+            </defs>
+            <path d="M 42 54 C 85 54, 105 166, 148 166 C 191 166, 211 54, 254 54 C 297 54, 317 166, 360 166 L 360 182 L 42 182 Z" fill="url(#${uid}_sea)"/>
+            <line x1="42" y1="182" x2="388" y2="182" stroke="#0f172a" stroke-width="1.7"/>
+            <polygon points="386,178 395,182 386,186" fill="#0f172a"/>
+            <line x1="42" y1="22" x2="42" y2="194" stroke="#0f172a" stroke-width="1.7"/>
+            <polygon points="38,24 42,15 46,24" fill="#0f172a"/>
             <line x1="42" y1="110" x2="380" y2="110" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4 3"/>
-            <path d="M 42 52 C 85 52, 105 168, 148 168 C 191 168, 211 52, 254 52 C 297 52, 317 168, 360 168" fill="none" stroke="#0284c7" stroke-width="2.6"/>
-            <text x="378" y="173" font-size="12" font-style="italic" fill="#0f172a">t</text>
-            <text x="50" y="30" font-size="12" font-style="italic" fill="#0f172a">h</text>
-            <text x="30" y="192" font-size="11" font-style="italic" fill="#0f172a">O</text>
+            <path d="M 42 54 C 85 54, 105 166, 148 166 C 191 166, 211 54, 254 54 C 297 54, 317 166, 360 166" fill="none" stroke="#0284c7" stroke-width="2.8"/>
+            <text x="380" y="172" font-size="12" font-style="italic" fill="#0f172a">t</text>
+            <text x="52" y="28" font-size="12" font-style="italic" fill="#0f172a">h</text>
+            <text x="30" y="194" font-size="11" font-style="italic" fill="#0f172a">O</text>
           ` + foot;
         }
         if (type === 'linear_prog') {
           return head + `
-            <line x1="65" y1="182" x2="375" y2="182" stroke="#0f172a" stroke-width="1.6"/>
-            <line x1="65" y1="22" x2="65" y2="198" stroke="#0f172a" stroke-width="1.6"/>
-            <polygon points="65,182 245,182 205,112 65,64" fill="#dbeafe" fill-opacity="0.78" stroke="#1d4ed8" stroke-width="2"/>
+            <defs>
+              <pattern id="${uid}_hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#3b82f6" stroke-width="1.2" opacity="0.35"/>
+              </pattern>
+            </defs>
+            <line x1="65" y1="184" x2="378" y2="184" stroke="#0f172a" stroke-width="1.7"/>
+            <polygon points="376,180 385,184 376,188" fill="#0f172a"/>
+            <line x1="65" y1="22" x2="65" y2="200" stroke="#0f172a" stroke-width="1.7"/>
+            <polygon points="61,24 65,15 69,24" fill="#0f172a"/>
+            <polygon points="65,184 245,184 205,112 65,64" fill="#dbeafe" fill-opacity="0.6"/>
+            <polygon points="65,184 245,184 205,112 65,64" fill="url(#${uid}_hatch)" stroke="#1d4ed8" stroke-width="2.2"/>
             <line x1="45" y1="57" x2="345" y2="162" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
-            <line x1="150" y1="30" x2="275" y2="202" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
-            <circle cx="65" cy="182" r="3.5" fill="#0f172a"/>
-            <circle cx="245" cy="182" r="3.5" fill="#1d4ed8"/>
-            <circle cx="205" cy="112" r="3.8" fill="#1d4ed8"/>
-            <circle cx="65" cy="64" r="3.5" fill="#1d4ed8"/>
-            <text x="52" y="196" font-size="11" font-style="italic" fill="#0f172a">O</text>
-            <text x="245" y="198" text-anchor="middle" font-size="11" font-style="italic" fill="#0f172a">A</text>
-            <text x="214" y="108" font-size="11" font-style="italic" fill="#0f172a">B</text>
+            <line x1="150" y1="30" x2="275" y2="204" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <circle cx="65" cy="184" r="3.5" fill="#0f172a"/>
+            <circle cx="245" cy="184" r="3.8" fill="#1d4ed8"/>
+            <circle cx="205" cy="112" r="4" fill="#1d4ed8"/>
+            <circle cx="65" cy="64" r="3.8" fill="#1d4ed8"/>
+            <text x="52" y="198" font-size="11" font-style="italic" fill="#0f172a">O</text>
+            <text x="245" y="200" text-anchor="middle" font-size="11" font-style="italic" fill="#0f172a">A</text>
+            <text x="215" y="108" font-size="11" font-style="italic" fill="#0f172a">B</text>
             <text x="52" y="67" text-anchor="end" font-size="11" font-style="italic" fill="#0f172a">C</text>
-            <text x="368" y="176" font-size="12" font-style="italic" fill="#0f172a">x</text>
-            <text x="72" y="30" font-size="12" font-style="italic" fill="#0f172a">y</text>
+            <text x="372" y="174" font-size="12" font-style="italic" fill="#0f172a">x</text>
+            <text x="74" y="28" font-size="12" font-style="italic" fill="#0f172a">y</text>
           ` + foot;
         }
         if (type === 'force_equilibrium') {
           return head + `
-            <polygon points="85,170 225,170 315,75 175,75" fill="#fef9c3" fill-opacity="0.45" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
-            <line x1="85" y1="170" x2="225" y2="170" stroke="#2563eb" stroke-width="2.5"/>
-            <polygon points="220,164 233,170 220,176" fill="#2563eb"/>
-            <line x1="85" y1="170" x2="175" y2="75" stroke="#059669" stroke-width="2.5"/>
+            <polygon points="85,172 225,172 315,75 175,75" fill="#fef9c3" fill-opacity="0.5" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <line x1="85" y1="172" x2="225" y2="172" stroke="#2563eb" stroke-width="2.6"/>
+            <polygon points="220,166 234,172 220,178" fill="#2563eb"/>
+            <line x1="85" y1="172" x2="175" y2="75" stroke="#059669" stroke-width="2.6"/>
             <polygon points="166,77 180,70 175,85" fill="#059669"/>
-            <line x1="85" y1="170" x2="310" y2="78" stroke="#dc2626" stroke-width="2.8"/>
+            <line x1="85" y1="172" x2="310" y2="78" stroke="#dc2626" stroke-width="2.8"/>
             <polygon points="304,74 318,75 309,86" fill="#dc2626"/>
-            <path d="M 122 170 A 38 38 0 0 0 110 143" fill="none" stroke="#d97706" stroke-width="1.6"/>
-            <circle cx="85" cy="170" r="4" fill="#0f172a"/>
-            <text x="72" y="185" font-size="12" font-style="italic" fill="#0f172a">O</text>
+            <path d="M 122 172 A 38 38 0 0 0 110 144" fill="none" stroke="#d97706" stroke-width="1.6"/>
+            <circle cx="85" cy="172" r="5" fill="#0f172a"/>
+            <text x="70" y="188" font-size="12" font-style="italic" fill="#0f172a">O</text>
           ` + foot;
         }
         if (type === 'stats_histogram') {
           return head + `
-            <line x1="48" y1="180" x2="385" y2="180" stroke="#0f172a" stroke-width="1.6"/>
-            <line x1="48" y1="25" x2="48" y2="188" stroke="#0f172a" stroke-width="1.6"/>
-            <rect x="75" y="130" width="52" height="50" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.6"/>
-            <rect x="127" y="90" width="52" height="90" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.6"/>
-            <rect x="179" y="52" width="52" height="128" fill="#60a5fa" stroke="#1e40af" stroke-width="1.8"/>
-            <rect x="231" y="102" width="52" height="78" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.6"/>
-            <rect x="283" y="142" width="52" height="38" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.6"/>
+            <line x1="48" y1="182" x2="386" y2="182" stroke="#0f172a" stroke-width="1.7"/>
+            <polygon points="384,178 393,182 384,186" fill="#0f172a"/>
+            <line x1="48" y1="25" x2="48" y2="190" stroke="#0f172a" stroke-width="1.7"/>
+            <polygon points="44,27 48,18 52,27" fill="#0f172a"/>
+            <rect x="75" y="130" width="52" height="52" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.6"/>
+            <rect x="127" y="90" width="52" height="92" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.6"/>
+            <rect x="179" y="52" width="52" height="130" fill="#60a5fa" stroke="#1e40af" stroke-width="1.8"/>
+            <rect x="231" y="102" width="52" height="80" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.6"/>
+            <rect x="283" y="142" width="52" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.6"/>
+            <polyline points="101,130 153,90 205,52 257,102 309,142" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 2"/>
+            <circle cx="101" cy="130" r="3" fill="#dc2626"/><circle cx="153" cy="90" r="3" fill="#dc2626"/><circle cx="205" cy="52" r="3" fill="#dc2626"/><circle cx="257" cy="102" r="3" fill="#dc2626"/><circle cx="309" cy="142" r="3" fill="#dc2626"/>
           ` + foot;
         }
         if (type === 'venn_diagram') {
           return head + `
-            <rect x="35" y="24" width="350" height="172" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6"/>
-            <circle cx="165" cy="110" r="64" fill="#3b82f6" fill-opacity="0.18" stroke="#2563eb" stroke-width="2.2"/>
-            <circle cx="255" cy="110" r="64" fill="#10b981" fill-opacity="0.18" stroke="#059669" stroke-width="2.2"/>
-            <text x="122" y="114" text-anchor="middle" font-size="13" font-style="italic" font-weight="bold" fill="#1e40af">A</text>
-            <text x="298" y="114" text-anchor="middle" font-size="13" font-style="italic" font-weight="bold" fill="#065f46">B</text>
-            <text x="368" y="42" text-anchor="end" font-size="12" font-style="italic" fill="#475569">Ω</text>
+            <rect x="35" y="24" width="350" height="176" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6"/>
+            <circle cx="165" cy="112" r="65" fill="#3b82f6" fill-opacity="0.18" stroke="#2563eb" stroke-width="2.2"/>
+            <circle cx="255" cy="112" r="65" fill="#10b981" fill-opacity="0.18" stroke="#059669" stroke-width="2.2"/>
+            <text x="122" y="116" text-anchor="middle" font-size="14" font-style="italic" font-weight="bold" fill="#1e40af">A</text>
+            <text x="298" y="116" text-anchor="middle" font-size="14" font-style="italic" font-weight="bold" fill="#065f46">B</text>
+            <text x="368" y="42" text-anchor="end" font-size="13" font-style="italic" fill="#475569">Ω</text>
           ` + foot;
         }
         if (type === 'graph_network') {
           return head + `
-            <line x1="65" y1="110" x2="165" y2="48" stroke="#64748b" stroke-width="1.8"/>
-            <line x1="65" y1="110" x2="165" y2="172" stroke="#64748b" stroke-width="1.8"/>
-            <line x1="165" y1="48" x2="275" y2="48" stroke="#64748b" stroke-width="1.8"/>
-            <line x1="165" y1="172" x2="275" y2="48" stroke="#64748b" stroke-width="1.8"/>
-            <line x1="165" y1="172" x2="275" y2="172" stroke="#64748b" stroke-width="1.8"/>
-            <line x1="275" y1="48" x2="355" y2="110" stroke="#64748b" stroke-width="1.8"/>
-            <line x1="275" y1="172" x2="355" y2="110" stroke="#64748b" stroke-width="1.8"/>
-            <circle cx="65" cy="110" r="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/><text x="65" y="114" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">A</text>
-            <circle cx="165" cy="48" r="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/><text x="165" y="52" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">B</text>
-            <circle cx="165" cy="172" r="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/><text x="165" y="176" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">C</text>
-            <circle cx="275" cy="48" r="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/><text x="275" y="52" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">D</text>
-            <circle cx="275" cy="172" r="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/><text x="275" y="176" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">E</text>
-            <circle cx="355" cy="110" r="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/><text x="355" y="114" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">F</text>
+            <line x1="65" y1="112" x2="165" y2="48" stroke="#475569" stroke-width="2"/>
+            <line x1="65" y1="112" x2="165" y2="176" stroke="#475569" stroke-width="2"/>
+            <line x1="165" y1="48" x2="275" y2="48" stroke="#475569" stroke-width="2"/>
+            <line x1="165" y1="176" x2="275" y2="48" stroke="#475569" stroke-width="2"/>
+            <line x1="165" y1="176" x2="275" y2="176" stroke="#475569" stroke-width="2"/>
+            <line x1="275" y1="48" x2="355" y2="112" stroke="#475569" stroke-width="2"/>
+            <line x1="275" y1="176" x2="355" y2="112" stroke="#475569" stroke-width="2"/>
+            <circle cx="65" cy="112" r="15" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/><text x="65" y="116" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">A</text>
+            <circle cx="165" cy="48" r="15" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/><text x="165" y="52" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">B</text>
+            <circle cx="165" cy="176" r="15" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/><text x="165" y="180" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">C</text>
+            <circle cx="275" cy="48" r="15" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/><text x="275" y="52" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">D</text>
+            <circle cx="275" cy="176" r="15" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/><text x="275" y="180" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">E</text>
+            <circle cx="355" cy="112" r="15" fill="#ecfdf5" stroke="#059669" stroke-width="2.2"/><text x="355" y="116" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">F</text>
           ` + foot;
         }
         if (type === 'unfold_shortest_path') {
           return head + `
             <ellipse cx="88" cy="52" rx="42" ry="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-            <line x1="46" y1="52" x2="46" y2="168" stroke="#1d4ed8" stroke-width="2"/>
-            <line x1="130" y1="52" x2="130" y2="168" stroke="#1d4ed8" stroke-width="2"/>
-            <path d="M 46 168 A 42 12 0 0 0 130 168" fill="none" stroke="#1d4ed8" stroke-width="2"/>
-            <path d="M 46 168 Q 130 120 88 95 Q 46 72 88 52" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 2"/>
-            <circle cx="46" cy="168" r="3.5" fill="#dc2626"/>
+            <line x1="46" y1="52" x2="46" y2="170" stroke="#1d4ed8" stroke-width="2"/>
+            <line x1="130" y1="52" x2="130" y2="170" stroke="#1d4ed8" stroke-width="2"/>
+            <path d="M 46 170 A 42 12 0 0 0 130 170" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+            <path d="M 46 170 A 42 12 0 0 1 130 170" fill="none" stroke="#1d4ed8" stroke-width="1.1" stroke-dasharray="3 3"/>
+            <path d="M 46 170 Q 130 120 88 95 Q 46 72 88 52" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4 2"/>
+            <circle cx="46" cy="170" r="3.5" fill="#dc2626"/>
             <circle cx="88" cy="52" r="3.5" fill="#059669"/>
             <path d="M 150 110 L 182 110" stroke="#334155" stroke-width="2"/>
             <polygon points="182,105 192,110 182,115" fill="#334155"/>
-            <rect x="205" y="52" width="165" height="116" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
-            <line x1="205" y1="168" x2="370" y2="52" stroke="#dc2626" stroke-width="2.4"/>
-            <circle cx="205" cy="168" r="3.5" fill="#dc2626"/>
+            <rect x="205" y="52" width="165" height="118" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+            <line x1="205" y1="170" x2="370" y2="52" stroke="#dc2626" stroke-width="2.5"/>
+            <circle cx="205" cy="170" r="3.5" fill="#dc2626"/>
             <circle cx="370" cy="52" r="3.5" fill="#059669"/>
-            <text x="195" y="176" text-anchor="end" font-size="12" font-style="italic" fill="#0f172a">A</text>
+            <text x="195" y="178" text-anchor="end" font-size="12" font-style="italic" fill="#0f172a">A</text>
             <text x="378" y="52" font-size="12" font-style="italic" fill="#0f172a">B</text>
           ` + foot;
         }
         if (type === 'rational_asymptote') {
           return head + `
-            <line x1="40" y1="125" x2="385" y2="125" stroke="#0f172a" stroke-width="1.5"/>
-            <line x1="175" y1="20" x2="175" y2="200" stroke="#0f172a" stroke-width="1.5"/>
-            <line x1="225" y1="22" x2="225" y2="200" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 3"/>
+            <line x1="40" y1="125" x2="386" y2="125" stroke="#0f172a" stroke-width="1.6"/>
+            <polygon points="384,121 393,125 384,129" fill="#0f172a"/>
+            <line x1="175" y1="20" x2="175" y2="202" stroke="#0f172a" stroke-width="1.6"/>
+            <polygon points="171,22 175,13 179,22" fill="#0f172a"/>
+            <line x1="225" y1="22" x2="225" y2="202" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 3"/>
             <line x1="55" y1="190" x2="365" y2="40" stroke="#059669" stroke-width="1.4" stroke-dasharray="5 3"/>
-            <path d="M 65 178 Q 195 118 214 32" fill="none" stroke="#2563eb" stroke-width="2.5"/>
-            <path d="M 238 196 Q 258 106 365 50" fill="none" stroke="#2563eb" stroke-width="2.5"/>
-            <text x="378" y="118" font-size="12" font-style="italic" fill="#0f172a">x</text>
-            <text x="182" y="28" font-size="12" font-style="italic" fill="#0f172a">y</text>
-            <text x="163" y="138" font-size="11" font-style="italic" fill="#0f172a">O</text>
+            <path d="M 65 178 Q 195 118 214 32" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+            <path d="M 238 196 Q 258 106 365 50" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+            <text x="380" y="116" font-size="12" font-style="italic" fill="#0f172a">x</text>
+            <text x="183" y="26" font-size="12" font-style="italic" fill="#0f172a">y</text>
+            <text x="163" y="139" font-size="11" font-style="italic" fill="#0f172a">O</text>
           ` + foot;
         }
         if (type === 'cone_cylinder_sphere') {
           return head + `
-            <circle cx="210" cy="112" r="80" fill="#eff6ff" fill-opacity="0.55" stroke="#2563eb" stroke-width="2"/>
-            <ellipse cx="210" cy="112" rx="80" ry="19" fill="none" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="4 3"/>
-            <polygon points="210,32 142,155 278,155" fill="#fef3c7" fill-opacity="0.5" stroke="#d97706" stroke-width="2"/>
-            <ellipse cx="210" cy="155" rx="68" ry="14" fill="none" stroke="#d97706" stroke-width="1.6"/>
-            <line x1="210" y1="32" x2="210" y2="155" stroke="#334155" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <defs>
+              <radialGradient id="${uid}_sph" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/><stop offset="100%" stop-color="#bfdbfe" stop-opacity="0.55"/></radialGradient>
+            </defs>
+            <circle cx="210" cy="112" r="82" fill="url(#${uid}_sph)" stroke="#2563eb" stroke-width="2"/>
+            <ellipse cx="210" cy="112" rx="82" ry="19" fill="none" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="4 3"/>
+            <polygon points="210,30 142,156 278,156" fill="#fef3c7" fill-opacity="0.55" stroke="#d97706" stroke-width="2"/>
+            <ellipse cx="210" cy="156" rx="68" ry="14" fill="none" stroke="#d97706" stroke-width="1.7"/>
+            <line x1="210" y1="30" x2="210" y2="156" stroke="#334155" stroke-width="1.3" stroke-dasharray="4 3"/>
             <circle cx="210" cy="112" r="3" fill="#1d4ed8"/>
-            <circle cx="210" cy="32" r="3" fill="#d97706"/>
+            <circle cx="210" cy="30" r="3" fill="#d97706"/>
             <text x="216" y="111" font-size="11" font-style="italic" fill="#0f172a">I</text>
-            <text x="210" y="25" text-anchor="middle" font-size="11" font-style="italic" fill="#0f172a">S</text>
+            <text x="210" y="23" text-anchor="middle" font-size="11" font-style="italic" fill="#0f172a">S</text>
           ` + foot;
         }
         if (type === 'integral_area_volume') {
           return head + `
-            <line x1="45" y1="175" x2="385" y2="175" stroke="#0f172a" stroke-width="1.6"/>
-            <line x1="65" y1="22" x2="65" y2="192" stroke="#0f172a" stroke-width="1.6"/>
-            <path d="M 115 125 Q 205 32 305 110 L 305 148 Q 205 162 115 125 Z" fill="#bfdbfe" fill-opacity="0.72" stroke="none"/>
-            <path d="M 85 152 Q 205 24 345 128" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
-            <path d="M 85 108 Q 205 178 345 134" fill="none" stroke="#059669" stroke-width="2.2"/>
-            <line x1="115" y1="125" x2="115" y2="175" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
-            <line x1="305" y1="110" x2="305" y2="175" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
-            <text x="378" y="168" font-size="12" font-style="italic" fill="#0f172a">x</text>
-            <text x="72" y="28" font-size="12" font-style="italic" fill="#0f172a">y</text>
-            <text x="53" y="188" font-size="11" font-style="italic" fill="#0f172a">O</text>
+            <line x1="45" y1="176" x2="386" y2="176" stroke="#0f172a" stroke-width="1.7"/>
+            <polygon points="384,172 393,176 384,180" fill="#0f172a"/>
+            <line x1="65" y1="22" x2="65" y2="194" stroke="#0f172a" stroke-width="1.7"/>
+            <polygon points="61,24 65,15 69,24" fill="#0f172a"/>
+            <path d="M 115 125 Q 205 32 305 110 L 305 148 Q 205 162 115 125 Z" fill="#bfdbfe" fill-opacity="0.75"/>
+            <path d="M 85 152 Q 205 24 345 128" fill="none" stroke="#1d4ed8" stroke-width="2.6"/>
+            <path d="M 85 108 Q 205 178 345 134" fill="none" stroke="#059669" stroke-width="2.3"/>
+            <line x1="115" y1="125" x2="115" y2="176" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <line x1="305" y1="110" x2="305" y2="176" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <text x="380" y="166" font-size="12" font-style="italic" fill="#0f172a">x</text>
+            <text x="74" y="27" font-size="12" font-style="italic" fill="#0f172a">y</text>
+            <text x="53" y="189" font-size="11" font-style="italic" fill="#0f172a">O</text>
           ` + foot;
         }
         if (type === 'oxy_circle_line') {
           return head + `
-            <line x1="40" y1="180" x2="385" y2="180" stroke="#0f172a" stroke-width="1.6"/>
-            <line x1="65" y1="20" x2="65" y2="195" stroke="#0f172a" stroke-width="1.6"/>
-            <circle cx="195" cy="108" r="62" fill="#eff6ff" fill-opacity="0.65" stroke="#2563eb" stroke-width="2.2"/>
+            <line x1="40" y1="182" x2="386" y2="182" stroke="#0f172a" stroke-width="1.7"/>
+            <polygon points="384,178 393,182 384,186" fill="#0f172a"/>
+            <line x1="65" y1="20" x2="65" y2="196" stroke="#0f172a" stroke-width="1.7"/>
+            <polygon points="61,22 65,13 69,22" fill="#0f172a"/>
+            <circle cx="195" cy="108" r="62" fill="#eff6ff" fill-opacity="0.7" stroke="#2563eb" stroke-width="2.2"/>
             <line x1="130" y1="35" x2="355" y2="162" stroke="#059669" stroke-width="2.2"/>
             <line x1="195" y1="108" x2="226" y2="89" stroke="#334155" stroke-width="1.4" stroke-dasharray="4 2"/>
             <circle cx="195" cy="108" r="3.5" fill="#1d4ed8"/>
             <circle cx="226" cy="89" r="3.5" fill="#dc2626"/>
             <text x="180" y="122" font-size="11" font-style="italic" fill="#0f172a">I</text>
             <text x="234" y="86" font-size="11" font-style="italic" fill="#0f172a">H</text>
-            <text x="378" y="173" font-size="12" font-style="italic" fill="#0f172a">x</text>
-            <text x="72" y="28" font-size="12" font-style="italic" fill="#0f172a">y</text>
-            <text x="53" y="192" font-size="11" font-style="italic" fill="#0f172a">O</text>
+            <text x="380" y="172" font-size="12" font-style="italic" fill="#0f172a">x</text>
+            <text x="74" y="27" font-size="12" font-style="italic" fill="#0f172a">y</text>
+            <text x="53" y="194" font-size="11" font-style="italic" fill="#0f172a">O</text>
           ` + foot;
         }
         if (type === 'sequence_fractal') {
           return head + `
-            <rect x="130" y="28" width="160" height="160" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-            <polygon points="210,28 290,108 210,188 130,108" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
-            <rect x="170" y="68" width="80" height="80" fill="#bfdbfe" stroke="#0284c7" stroke-width="1.6"/>
-            <polygon points="210,68 250,108 210,148 170,108" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <rect x="130" y="30" width="160" height="160" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+            <polygon points="210,30 290,110 210,190 130,110" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+            <rect x="170" y="70" width="80" height="80" fill="#bfdbfe" stroke="#0284c7" stroke-width="1.6"/>
+            <polygon points="210,70 250,110 210,150 170,110" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <rect x="190" y="90" width="40" height="40" fill="#fde68a" stroke="#b45309" stroke-width="1.2"/>
+          ` + foot;
+        }
+        if (type === 'clock_angle') {
+          return head + `
+            <circle cx="210" cy="112" r="84" fill="#f8fafc" stroke="#1e293b" stroke-width="4"/>
+            <circle cx="210" cy="112" r="76" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+            <line x1="210" y1="36" x2="210" y2="44" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="210" y1="180" x2="210" y2="188" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="134" y1="112" x2="142" y2="112" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="278" y1="112" x2="286" y2="112" stroke="#0f172a" stroke-width="2.2"/>
+            <path d="M 210 112 L 210 88 A 24 24 0 0 1 230 125 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+            <line x1="210" y1="112" x2="210" y2="52" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/>
+            <line x1="210" y1="112" x2="255" y2="138" stroke="#dc2626" stroke-width="3.4" stroke-linecap="round"/>
+            <circle cx="210" cy="112" r="4.5" fill="#0f172a"/>
+            <text x="197" y="126" font-size="11" font-style="italic" fill="#0f172a">O</text>
+          ` + foot;
+        }
+        if (type === 'solar_roof') {
+          return head + `
+            <rect x="0" y="182" width="420" height="43" fill="#ecfdf5"/>
+            <rect x="85" y="112" width="160" height="70" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+            <polygon points="75,112 200,52 255,112" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+            <polygon points="105,98 188,58 212,68 129,108" fill="#1d4ed8" fill-opacity="0.85" stroke="#93c5fd" stroke-width="1.5"/>
+            <line x1="65" y1="112" x2="340" y2="112" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <path d="M 118 112 A 40 40 0 0 0 112 94" fill="none" stroke="#d97706" stroke-width="1.8"/>
+            <circle cx="335" cy="48" r="18" fill="#fde047" stroke="#eab308" stroke-width="1.5"/>
+            <line x1="312" y1="62" x2="225" y2="90" stroke="#eab308" stroke-width="1.5" stroke-dasharray="4 3"/>
+          ` + foot;
+        }
+        if (type === 'pill_capsule') {
+          return head + `
+            <defs>
+              <linearGradient id="${uid}_cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#dbeafe"/><stop offset="50%" stop-color="#eff6ff"/><stop offset="100%" stop-color="#93c5fd"/></linearGradient>
+            </defs>
+            <path d="M 125 68 L 295 68 A 44 44 0 0 1 295 156 L 125 156 A 44 44 0 0 1 125 68 Z" fill="url(#${uid}_cap)" stroke="#1d4ed8" stroke-width="2.2"/>
+            <ellipse cx="125" cy="112" rx="14" ry="44" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <ellipse cx="295" cy="112" rx="14" ry="44" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="81" y1="112" x2="339" y2="112" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <line x1="125" y1="112" x2="125" y2="68" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <circle cx="125" cy="112" r="3" fill="#0f172a"/>
+            <circle cx="295" cy="112" r="3" fill="#0f172a"/>
+          ` + foot;
+        }
+        if (type === 'unit_circle_trig') {
+          return head + `
+            <line x1="85" y1="112" x2="335" y2="112" stroke="#0f172a" stroke-width="1.6"/>
+            <polygon points="333,108 342,112 333,116" fill="#0f172a"/>
+            <line x1="210" y1="22" x2="210" y2="205" stroke="#0f172a" stroke-width="1.6"/>
+            <polygon points="206,24 210,15 214,24" fill="#0f172a"/>
+            <circle cx="210" cy="112" r="76" fill="#eff6ff" fill-opacity="0.55" stroke="#1d4ed8" stroke-width="2.2"/>
+            <line x1="210" y1="112" x2="264" y2="58" stroke="#dc2626" stroke-width="2.2"/>
+            <line x1="264" y1="58" x2="264" y2="112" stroke="#059669" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <line x1="264" y1="58" x2="210" y2="58" stroke="#059669" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <path d="M 234 112 A 24 24 0 0 0 227 95" fill="none" stroke="#d97706" stroke-width="1.8"/>
+            <circle cx="264" cy="58" r="3.8" fill="#dc2626"/>
+            <circle cx="286" cy="112" r="3" fill="#0f172a"/>
+            <text x="336" y="104" font-size="11" font-style="italic" fill="#0f172a">cos</text>
+            <text x="218" y="26" font-size="11" font-style="italic" fill="#0f172a">sin</text>
+            <text x="197" y="126" font-size="11" font-style="italic" fill="#0f172a">O</text>
+            <text x="292" y="126" font-size="11" font-style="italic" fill="#0f172a">A</text>
+            <text x="272" y="54" font-size="12" font-style="italic" font-weight="bold" fill="#dc2626">M</text>
+          ` + foot;
+        }
+        if (type === 'conic_hyperbola') {
+          return head + `
+            <line x1="35" y1="112" x2="385" y2="112" stroke="#0f172a" stroke-width="1.5"/>
+            <polygon points="383,108 392,112 383,116" fill="#0f172a"/>
+            <line x1="210" y1="20" x2="210" y2="205" stroke="#0f172a" stroke-width="1.5"/>
+            <polygon points="206,22 210,13 214,22" fill="#0f172a"/>
+            <rect x="145" y="65" width="130" height="94" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <line x1="70" y1="206" x2="350" y2="18" stroke="#059669" stroke-width="1.3" stroke-dasharray="5 3"/>
+            <line x1="70" y1="18" x2="350" y2="206" stroke="#059669" stroke-width="1.3" stroke-dasharray="5 3"/>
+            <path d="M 85 38 Q 145 112 85 186" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+            <path d="M 335 38 Q 275 112 335 186" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+            <circle cx="96" cy="112" r="3.5" fill="#dc2626"/>
+            <circle cx="324" cy="112" r="3.5" fill="#dc2626"/>
+            <text x="96" y="128" text-anchor="middle" font-size="11" font-style="italic" fill="#dc2626">F₁</text>
+            <text x="324" y="128" text-anchor="middle" font-size="11" font-style="italic" fill="#dc2626">F₂</text>
+            <text x="197" y="126" font-size="11" font-style="italic" fill="#0f172a">O</text>
+            <text x="380" y="104" font-size="12" font-style="italic" fill="#0f172a">x</text>
+            <text x="218" y="25" font-size="12" font-style="italic" fill="#0f172a">y</text>
+          ` + foot;
+        }
+        if (type === 'conic_parabola') {
+          return head + `
+            <line x1="45" y1="112" x2="385" y2="112" stroke="#0f172a" stroke-width="1.6"/>
+            <polygon points="383,108 392,112 383,116" fill="#0f172a"/>
+            <line x1="175" y1="20" x2="175" y2="205" stroke="#0f172a" stroke-width="1.6"/>
+            <polygon points="171,22 175,13 179,22" fill="#0f172a"/>
+            <line x1="125" y1="25" x2="125" y2="200" stroke="#059669" stroke-width="1.6" stroke-dasharray="5 3"/>
+            <path d="M 325 32 Q 25 112 325 192" fill="none" stroke="#1d4ed8" stroke-width="2.6"/>
+            <circle cx="225" cy="112" r="3.8" fill="#dc2626"/>
+            <circle cx="268" cy="54" r="3.5" fill="#1d4ed8"/>
+            <line x1="225" y1="112" x2="268" y2="54" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4 2"/>
+            <line x1="125" y1="54" x2="268" y2="54" stroke="#059669" stroke-width="1.3" stroke-dasharray="4 2"/>
+            <text x="225" y="128" text-anchor="middle" font-size="11" font-style="italic" fill="#dc2626">F</text>
+            <text x="112" y="36" font-size="11" font-style="italic" fill="#059669">Δ</text>
+            <text x="275" y="50" font-size="11" font-style="italic" fill="#0f172a">M</text>
+            <text x="163" y="126" font-size="11" font-style="italic" fill="#0f172a">O</text>
+            <text x="380" y="104" font-size="12" font-style="italic" fill="#0f172a">x</text>
+            <text x="183" y="25" font-size="12" font-style="italic" fill="#0f172a">y</text>
+          ` + foot;
+        }
+        if (type === 'skew_lines_dist') {
+          return head + `
+            <polygon points="55,182 285,182 355,126 125,126" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+            <polygon points="125,126 355,126 315,38 85,38" fill="#fef3c7" fill-opacity="0.65" stroke="#d97706" stroke-width="1.8"/>
+            <line x1="125" y1="126" x2="355" y2="126" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="225" y1="126" x2="265" y2="158" stroke="#dc2626" stroke-width="2"/>
+            <line x1="225" y1="126" x2="205" y2="68" stroke="#dc2626" stroke-width="2"/>
+            <path d="M 244 141 A 26 26 0 0 0 218 106" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+            <circle cx="225" cy="126" r="3.5" fill="#0f172a"/>
+            <text x="76" y="172" font-size="11" font-style="italic" fill="#1d4ed8">(P)</text>
+            <text x="102" y="56" font-size="11" font-style="italic" fill="#b45309">(Q)</text>
+            <text x="342" y="120" font-size="12" font-style="italic" fill="#0f172a">d</text>
+            <text x="213" y="138" font-size="11" font-style="italic" fill="#0f172a">O</text>
+          ` + foot;
+        }
+        if (type === 'bbt_cubic') {
+          return head + `
+            <rect x="28" y="34" width="364" height="156" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+            <line x1="28" y1="68" x2="392" y2="68" stroke="#334155" stroke-width="1.3"/>
+            <line x1="28" y1="104" x2="392" y2="104" stroke="#334155" stroke-width="1.3"/>
+            <line x1="92" y1="34" x2="92" y2="190" stroke="#334155" stroke-width="1.3"/>
+            <text x="60" y="56" text-anchor="middle" font-size="13" font-style="italic" fill="#0f172a">x</text>
+            <text x="60" y="91" text-anchor="middle" font-size="13" font-style="italic" fill="#0f172a">y'</text>
+            <text x="60" y="150" text-anchor="middle" font-size="13" font-style="italic" fill="#0f172a">y</text>
+            <text x="112" y="56" text-anchor="middle" font-size="12" fill="#0f172a">−∞</text>
+            <text x="190" y="56" text-anchor="middle" font-size="12" font-style="italic" fill="#0f172a">x₁</text>
+            <text x="290" y="56" text-anchor="middle" font-size="12" font-style="italic" fill="#0f172a">x₂</text>
+            <text x="372" y="56" text-anchor="middle" font-size="12" fill="#0f172a">+∞</text>
+            <text x="148" y="91" text-anchor="middle" font-size="13" font-weight="bold" fill="#059669">+</text>
+            <text x="190" y="91" text-anchor="middle" font-size="12" fill="#0f172a">0</text>
+            <text x="240" y="91" text-anchor="middle" font-size="14" font-weight="bold" fill="#dc2626">−</text>
+            <text x="290" y="91" text-anchor="middle" font-size="12" fill="#0f172a">0</text>
+            <text x="335" y="91" text-anchor="middle" font-size="13" font-weight="bold" fill="#059669">+</text>
+            <text x="112" y="176" text-anchor="middle" font-size="12" fill="#0f172a">−∞</text>
+            <text x="190" y="124" text-anchor="middle" font-size="12" font-style="italic" fill="#1d4ed8">y_CĐ</text>
+            <text x="290" y="176" text-anchor="middle" font-size="12" font-style="italic" fill="#dc2626">y_CT</text>
+            <text x="372" y="124" text-anchor="middle" font-size="12" fill="#0f172a">+∞</text>
+            <line x1="126" y1="168" x2="174" y2="128" stroke="#1d4ed8" stroke-width="1.8"/>
+            <polygon points="170,126 177,125 174,132" fill="#1d4ed8"/>
+            <line x1="206" y1="128" x2="274" y2="168" stroke="#dc2626" stroke-width="1.8"/>
+            <polygon points="274,163 277,170 270,169" fill="#dc2626"/>
+            <line x1="306" y1="168" x2="354" y2="128" stroke="#1d4ed8" stroke-width="1.8"/>
+            <polygon points="350,126 357,125 354,132" fill="#1d4ed8"/>
+          ` + foot;
+        }
+        if (type === 'bbt_rational') {
+          return head + `
+            <rect x="28" y="34" width="364" height="156" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+            <line x1="28" y1="68" x2="392" y2="68" stroke="#334155" stroke-width="1.3"/>
+            <line x1="28" y1="104" x2="392" y2="104" stroke="#334155" stroke-width="1.3"/>
+            <line x1="92" y1="34" x2="92" y2="190" stroke="#334155" stroke-width="1.3"/>
+            <line x1="238" y1="68" x2="238" y2="190" stroke="#dc2626" stroke-width="1.3"/>
+            <line x1="244" y1="68" x2="244" y2="190" stroke="#dc2626" stroke-width="1.3"/>
+            <text x="60" y="56" text-anchor="middle" font-size="13" font-style="italic" fill="#0f172a">x</text>
+            <text x="60" y="91" text-anchor="middle" font-size="13" font-style="italic" fill="#0f172a">y'</text>
+            <text x="60" y="150" text-anchor="middle" font-size="13" font-style="italic" fill="#0f172a">y</text>
+            <text x="115" y="56" text-anchor="middle" font-size="12" fill="#0f172a">−∞</text>
+            <text x="241" y="56" text-anchor="middle" font-size="12" font-style="italic" fill="#dc2626">x₀</text>
+            <text x="368" y="56" text-anchor="middle" font-size="12" fill="#0f172a">+∞</text>
+            <text x="165" y="91" text-anchor="middle" font-size="13" font-weight="bold" fill="#059669">+</text>
+            <text x="315" y="91" text-anchor="middle" font-size="13" font-weight="bold" fill="#059669">+</text>
+            <text x="118" y="176" text-anchor="middle" font-size="12" font-style="italic" fill="#0f172a">y₀</text>
+            <text x="220" y="124" text-anchor="middle" font-size="12" fill="#1d4ed8">+∞</text>
+            <text x="264" y="176" text-anchor="middle" font-size="12" fill="#1d4ed8">−∞</text>
+            <text x="368" y="124" text-anchor="middle" font-size="12" font-style="italic" fill="#0f172a">y₀</text>
+            <line x1="132" y1="168" x2="206" y2="128" stroke="#1d4ed8" stroke-width="1.8"/>
+            <polygon points="202,126 209,126 206,132" fill="#1d4ed8"/>
+            <line x1="278" y1="168" x2="352" y2="128" stroke="#1d4ed8" stroke-width="1.8"/>
+            <polygon points="348,126 355,126 352,132" fill="#1d4ed8"/>
+          ` + foot;
+        }
+        if (type === 'vec_oxyz_plane') {
+          return head + `
+            <polygon points="55,178 305,178 368,118 118,118" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+            <line x1="145" y1="148" x2="145" y2="55" stroke="#059669" stroke-width="2.4"/>
+            <polygon points="140,58 145,46 150,58" fill="#059669"/>
+            <line x1="255" y1="48" x2="255" y2="148" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <rect x="255" y="138" width="10" height="10" fill="none" stroke="#dc2626" stroke-width="1.2"/>
+            <circle cx="255" cy="48" r="3.8" fill="#dc2626"/>
+            <circle cx="255" cy="148" r="3.5" fill="#0f172a"/>
+            <text x="80" y="166" font-size="12" font-style="italic" fill="#1d4ed8">(P)</text>
+            <text x="154" y="60" font-size="12" font-style="italic" font-weight="bold" fill="#059669">n⃗</text>
+            <text x="263" y="48" font-size="12" font-style="italic" font-weight="bold" fill="#dc2626">M</text>
+            <text x="265" y="162" font-size="12" font-style="italic" fill="#0f172a">H</text>
+          ` + foot;
+        }
+        if (type === 'vec_oxyz_line_sphere') {
+          return head + `
+            <circle cx="210" cy="116" r="76" fill="#eff6ff" fill-opacity="0.6" stroke="#2563eb" stroke-width="2"/>
+            <ellipse cx="210" cy="116" rx="76" ry="18" fill="none" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="4 3"/>
+            <line x1="78" y1="62" x2="342" y2="108" stroke="#059669" stroke-width="2.2"/>
+            <line x1="210" y1="116" x2="215" y2="86" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 2"/>
+            <line x1="210" y1="116" x2="146" y2="74" stroke="#334155" stroke-width="1.4" stroke-dasharray="4 2"/>
+            <circle cx="210" cy="116" r="3.5" fill="#1d4ed8"/>
+            <circle cx="215" cy="86" r="3.2" fill="#dc2626"/>
+            <circle cx="146" cy="74" r="3.5" fill="#059669"/>
+            <circle cx="282" cy="98" r="3.5" fill="#059669"/>
+            <text x="206" y="132" font-size="11" font-style="italic" fill="#0f172a">I</text>
+            <text x="218" y="79" font-size="11" font-style="italic" fill="#dc2626">H</text>
+            <text x="138" y="64" font-size="11" font-style="italic" fill="#0f172a">A</text>
+            <text x="285" y="90" font-size="11" font-style="italic" fill="#0f172a">B</text>
+            <text x="346" y="114" font-size="11" font-style="italic" fill="#059669">Δ</text>
+          ` + foot;
+        }
+        if (type === 'box_whisker_stats') {
+          return head + `
+            <line x1="40" y1="168" x2="385" y2="168" stroke="#0f172a" stroke-width="1.6"/>
+            <polygon points="383,164 392,168 383,172" fill="#0f172a"/>
+            <line x1="75" y1="102" x2="140" y2="102" stroke="#334155" stroke-width="2"/>
+            <line x1="75" y1="86" x2="75" y2="118" stroke="#334155" stroke-width="2"/>
+            <rect x="140" y="70" width="145" height="64" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/>
+            <line x1="205" y1="70" x2="205" y2="134" stroke="#dc2626" stroke-width="2.6"/>
+            <line x1="285" y1="102" x2="348" y2="102" stroke="#334155" stroke-width="2"/>
+            <line x1="348" y1="86" x2="348" y2="118" stroke="#334155" stroke-width="2"/>
+            <text x="140" y="186" text-anchor="middle" font-size="12" font-style="italic" fill="#1d4ed8">Q₁</text>
+            <text x="205" y="186" text-anchor="middle" font-size="12" font-style="italic" fill="#dc2626">Q₂</text>
+            <text x="285" y="186" text-anchor="middle" font-size="12" font-style="italic" fill="#1d4ed8">Q₃</text>
+          ` + foot;
+        }
+        if (type === 'euler_hamilton_graph') {
+          return head + `
+            <polygon points="110,60 310,60 350,145 210,190 70,145" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+            <line x1="110" y1="60" x2="350" y2="145" stroke="#059669" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <line x1="310" y1="60" x2="70" y2="145" stroke="#059669" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <circle cx="110" cy="60" r="13" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/><text x="110" y="64" text-anchor="middle" font-size="11" font-weight="bold">A</text>
+            <circle cx="310" cy="60" r="13" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/><text x="310" y="64" text-anchor="middle" font-size="11" font-weight="bold">B</text>
+            <circle cx="350" cy="145" r="13" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/><text x="350" y="149" text-anchor="middle" font-size="11" font-weight="bold">C</text>
+            <circle cx="210" cy="190" r="13" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/><text x="210" y="194" text-anchor="middle" font-size="11" font-weight="bold">D</text>
+            <circle cx="70" cy="145" r="13" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/><text x="70" y="149" text-anchor="middle" font-size="11" font-weight="bold">E</text>
           ` + foot;
         }
         // bayes_tree
         return head + `
-          <circle cx="48" cy="110" r="5" fill="#1d4ed8"/>
-          <line x1="53" y1="110" x2="170" y2="58" stroke="#2563eb" stroke-width="2"/>
-          <line x1="53" y1="110" x2="170" y2="162" stroke="#64748b" stroke-width="2"/>
+          <circle cx="48" cy="112" r="5" fill="#1d4ed8"/>
+          <line x1="53" y1="112" x2="170" y2="58" stroke="#2563eb" stroke-width="2"/>
+          <line x1="53" y1="112" x2="170" y2="164" stroke="#64748b" stroke-width="2"/>
           <rect x="170" y="43" width="46" height="30" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
           <text x="193" y="62" text-anchor="middle" font-size="12" font-style="italic" font-weight="bold" fill="#1e40af">A</text>
-          <rect x="170" y="147" width="46" height="30" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
-          <text x="193" y="166" text-anchor="middle" font-size="12" font-style="italic" font-weight="bold" fill="#334155">Ā</text>
+          <rect x="170" y="149" width="46" height="30" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+          <text x="193" y="168" text-anchor="middle" font-size="12" font-style="italic" font-weight="bold" fill="#334155">Ā</text>
           <line x1="216" y1="58" x2="325" y2="34" stroke="#059669" stroke-width="1.8"/>
           <line x1="216" y1="58" x2="325" y2="84" stroke="#dc2626" stroke-width="1.8"/>
-          <line x1="216" y1="162" x2="325" y2="138" stroke="#059669" stroke-width="1.8"/>
-          <line x1="216" y1="162" x2="325" y2="188" stroke="#dc2626" stroke-width="1.8"/>
+          <line x1="216" y1="164" x2="325" y2="140" stroke="#059669" stroke-width="1.8"/>
+          <line x1="216" y1="164" x2="325" y2="190" stroke="#dc2626" stroke-width="1.8"/>
           <text x="335" y="38" font-size="12" font-style="italic" font-weight="bold" fill="#059669">B</text>
           <text x="335" y="88" font-size="12" font-style="italic" font-weight="bold" fill="#dc2626">B̄</text>
-          <text x="335" y="142" font-size="12" font-style="italic" font-weight="bold" fill="#059669">B</text>
-          <text x="335" y="192" font-size="12" font-style="italic" font-weight="bold" fill="#dc2626">B̄</text>
+          <text x="335" y="144" font-size="12" font-style="italic" font-weight="bold" fill="#059669">B</text>
+          <text x="335" y="194" font-size="12" font-style="italic" font-weight="bold" fill="#dc2626">B̄</text>
         ` + foot;
       }
 
