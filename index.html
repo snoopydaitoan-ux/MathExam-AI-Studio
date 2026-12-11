@@ -403,7 +403,7 @@
           </div>
           <div class="min-w-0">
             <div class="font-bold text-slate-900 text-sm sm:text-base truncate">MathExam AI Studio</div>
-            <div class="text-[11px] text-blue-700 font-semibold">Cổng Giáo Viên Toán</div>
+            <div class="text-[11px] text-blue-700 font-semibold flex items-center gap-1.5"><span>Giáo viên</span><button type="button" class="rt-sync-pill px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-blue-50 transition" title="Trạng thái đồng bộ thời gian thực giữa các máy">○ Lưu nội bộ</button></div>
           </div>
         </div>
 
@@ -657,12 +657,7 @@
             </h1>
             <p class="text-sm text-slate-500 mt-0.5">Chọn sách/chương theo chương trình Toán THPT 10–11–12 để AI tạo đề chuẩn 4 phần kèm công thức KaTeX &amp; hình vẽ SVG, hoặc tải file PDF/Word lên.</p>
           </div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <button id="btn-load-sample-12" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold transition">
-              <i data-lucide="wand-2" class="w-4 h-4"></i>
-              Nạp đề mẫu Toán 12 (4 phần)
-            </button>
-          </div>
+
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -1214,7 +1209,13 @@ Lời giải: $y'=3x^2-3=0 \Rightarrow x=1$. So sánh $y(0)=1, y(1)=-1, y(2)=3 \
             <h1 class="text-2xl font-bold text-slate-900">Thư viện Tài nguyên Tham khảo (0 tốn API)</h1>
             <p class="text-sm text-slate-500 mt-0.5">Đăng link Google Drive (PDF/Word/Slide), Video YouTube, GeoGebra hoặc viết phiếu công thức KaTeX cho học sinh ôn tập miễn phí.</p>
           </div>
-          <span id="res-kpi-badge" class="px-3.5 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold shrink-0">0 tài liệu</span>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" id="btn-sync-curated-thpt-docs" class="px-3.5 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-colors flex items-center gap-1.5">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              Cập nhật Tài liệu Toán THPT (2025–2026)
+            </button>
+            <span id="res-kpi-badge" class="px-3.5 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold">0 tài liệu</span>
+          </div>
         </div>
 
         <!-- Add Resource Form -->
@@ -1440,7 +1441,7 @@ Lời giải: $y'=3x^2-3=0 \Rightarrow x=1$. So sánh $y(0)=1, y(1)=-1, y(2)=3 \
           </div>
           <div class="min-w-0">
             <div class="font-bold text-slate-900 text-sm sm:text-base truncate">MathExam AI Studio</div>
-            <div class="text-[11px] text-emerald-600 font-semibold truncate">Học sinh: <span id="s-header-name">Nguyễn Minh Khôi</span> (<span id="s-header-class">12A1</span>)</div>
+            <div class="text-[11px] text-emerald-600 font-semibold truncate flex items-center gap-1.5"><span>HS: <span id="s-header-name">Nguyễn Minh Khôi</span> (<span id="s-header-class">12A1</span>)</span><button type="button" class="rt-sync-pill px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 shrink-0 transition" title="Đồng bộ thời gian thực">○ Nội bộ</button></div>
           </div>
         </div>
 
@@ -1480,12 +1481,12 @@ Lời giải: $y'=3x^2-3=0 \Rightarrow x=1$. So sánh $y(0)=1, y(1)=-1, y(2)=3 \
               Phòng thi Toán chuẩn GDPT 2018
             </div>
             <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Sẵn sàng chinh phục đề Toán 4 phần?</h1>
-            <p class="text-blue-100 text-sm mt-1.5">Nhập mã phòng thi (VD: <strong>MATH-12A</strong> hoặc <strong>MATH-12C</strong>) hoặc bấm thi thử trực tiếp bên dưới. Hỗ trợ bảng nháp vẽ tay, sổ tay công thức Toán THPT và lời giải chi tiết KaTeX.</p>
+            <p class="text-blue-100 text-sm mt-1.5">Nhập mã phòng thi do giáo viên cung cấp (VD: <strong>MATH-101</strong>) hoặc bấm thi thử trực tiếp bên dưới. Hỗ trợ bảng nháp vẽ tay, sổ tay công thức Toán THPT và lời giải chi tiết KaTeX.</p>
           </div>
           <div class="w-full md:w-80 bg-white/15 backdrop-blur p-4 rounded-2xl border border-white/20">
-            <label for="s-pin-input" class="block text-xs font-semibold text-blue-50 mb-1.5">Nhập mã phòng thi (VD: MATH-12A)</label>
+            <label for="s-pin-input" class="block text-xs font-semibold text-blue-50 mb-1.5">Nhập mã phòng thi (VD: MATH-101)</label>
             <div class="flex gap-2">
-              <input id="s-pin-input" type="text" placeholder="MATH-12A" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-white text-slate-900 font-mono font-bold text-sm uppercase outline-none focus:ring-2 focus:ring-amber-300" />
+              <input id="s-pin-input" type="text" placeholder="MATH-101" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-white text-slate-900 font-mono font-bold text-sm uppercase outline-none focus:ring-2 focus:ring-amber-300" />
               <button id="s-join-pin-btn" type="button" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-sm transition shrink-0">Vào thi</button>
             </div>
           </div>
@@ -2702,7 +2703,41 @@ Lời giải: $y'=3x^2-3=0 \Rightarrow x=1$. So sánh $y(0)=1, y(1)=-1, y(2)=3 \
         return s;
       }
 
-      function detectQuestionDiagramSpec(q) {
+      function classifyQuestionDiagramNeed(q) {
+        if (q && q.needsDiagram === false) {
+          return { needed: false, reason: 'Đánh dấu câu tính toán thuần túy (không cần vẽ hình)' };
+        }
+        if (q && q.needsDiagram === true) {
+          return { needed: true, reason: 'Đánh dấu câu hỏi cần hình minh họa' };
+        }
+        const text = String((q && q.text) || '');
+        const low = text.toLowerCase();
+
+        // Explicit visual cues always need a diagram
+        if (/(như hình vẽ|hình bên|hình dưới đây|đồ thị bên|đồ thị hàm số|bảng biến thiên|trên mặt phẳng tọa độ|diện tích hình phẳng|phần tô đậm|miền nghiệm|hình chóp|tứ diện|lăng trụ|hình hộp|lập phương|hình nón|hình trụ|mặt cầu|chóp cụt|nón cụt|tam giác abc|tam giác vuông|tam giác đều|tiếp tuyến.*đường tròn|đường tròn tâm|elip|hypebol|parabol|đường thẳng chéo nhau|đồ thị euler|đồ thị hamilton|biểu đồ hộp|vòng tròn lượng giác|cổng chào|máng nước|bồn chứa|lều trại|khinh khí cầu|radar|quấn dây|trải phẳng|góc nâng|giác kế|đo chiều cao|bờ sông|kéo dây|hợp lực|mái nhà|viên thuốc|đồng hồ)/.test(low)) {
+          return { needed: true, reason: 'Có yếu tố hình học, đồ thị hoặc mô hình thực tế trực quan' };
+        }
+
+        // Pure algebraic / formula calculations do NOT need a diagram
+        if (/(tập hợp|giao của|hợp của|số cách chọn|tổ hợp|chỉnh hợp|hoán vị|cấp số cộng|cấp số nhân(?!.*hình vuông)|nhị thức newton|mệnh đề phủ định|nghiệm của phương trình|tập nghiệm của bất phương trình|tìm nguyên hàm|họ nguyên hàm|tính đạo hàm|giá trị đạo hàm|tính giới hạn|\\lim_|đạo hàm của hàm số|tọa độ tâm|vectơ pháp tuyến|vectơ chỉ phương|phương trình mặt phẳng đi qua|tích vô hướng|gieo một con súc sắc|tung đồng xu|rút ngẫu nhiên)/.test(low)) {
+          return { needed: false, reason: 'Câu hỏi đại số, giải tích hoặc công thức thuần túy (không cần hình)' };
+        }
+
+        // Fallback: check if a concrete real-world / function-plot scenario applies
+        if (detectRealWorldMathScenario(text)) {
+          return { needed: true, reason: 'Nhận diện được mô hình Toán thực tế / biểu đồ trực quan' };
+        }
+        if (/(?:y|f\(x\)|g\(x\))\s*=\s*[^,;.$\n]+/i.test(text) && /(cực trị|tiệm cận|đồng biến|nghịch biến|tích phân|diện tích|thể tích|giao điểm|bảng biến thiên)/i.test(low)) {
+          return { needed: true, reason: 'Bài toán khảo sát đồ thị hoặc tích phân hình phẳng' };
+        }
+        return { needed: false, reason: 'Không có yêu cầu trực quan hóa hình học hay đồ thị' };
+      }
+
+      function detectQuestionDiagramSpec(q, opts = {}) {
+        if (!opts.force) {
+          const cls = classifyQuestionDiagramNeed(q);
+          if (!cls.needed) return null;
+        }
         const text = String((q && q.text) || '');
         const full = text + ' ' + String((q && q.explanation) || '');
         const low = full.toLowerCase();
@@ -2767,8 +2802,8 @@ Lời giải: $y'=3x^2-3=0 \Rightarrow x=1$. So sánh $y(0)=1, y(1)=-1, y(2)=3 \
         return null;
       }
 
-      function autoDrawDiagramForQuestion(q) {
-        const spec = detectQuestionDiagramSpec(q);
+      function autoDrawDiagramForQuestion(q, opts = {}) {
+        const spec = detectQuestionDiagramSpec(q, opts);
         if (!spec) return '';
         if (spec.tab === 'realworld') return buildRealWorldMathSvg(spec.rw.type, spec.rw);
         if (spec.tab === 'solid') return buildSolid3DSvg({ solid: spec.solid, yaw: 35, showDiagonals: true, showAxes: !!spec.showAxes });
@@ -3194,199 +3229,8 @@ Yêu cầu bắt buộc:
         }
       ];
 
-      const DEFAULT_EXAMS = [
-        {
-          id: 'math-12-hk2',
-          pin: 'MATH-12A',
-          title: 'Đề Ôn tập Học kì II Toán 12 — Chuẩn 4 phần GDPT 2018',
-          grade: 'Toán 12',
-          duration: 45,
-          passScore: 6.5,
-          isOpen: true,
-          allowFormulas: true,
-          createdAt: '2026-12-02',
-          shuffleConfig: { shuffleQuestions: true, shuffleOptions: true, variantCount: 4 },
-          questions: [
-            {
-              id: 'm1', part: 'p1', topic: 'Nguyên hàm - Tích phân', level: 'Nhận biết',
-              text: 'Họ tất cả các nguyên hàm của hàm số $f(x) = 3x^2 - 2x + 5$ là:',
-              options: ['$x^3 - x^2 + 5x + C$', '$6x - 2 + C$', '$x^3 - 2x^2 + 5x + C$', '$3x^3 - x^2 + 5x + C$'],
-              answerIndex: 0,
-              explanation: 'Áp dụng bảng nguyên hàm cơ bản (Bài 11, Toán 12 Tập 2): $\\int (3x^2 - 2x + 5)dx = 3\\cdot\\frac{x^3}{3} - 2\\cdot\\frac{x^2}{2} + 5x + C = x^3 - x^2 + 5x + C$.'
-            },
-            {
-              id: 'm2', part: 'p1', topic: 'Nguyên hàm - Tích phân', level: 'Thông hiểu',
-              text: 'Cho $\\int_1^3 f(x)dx = 6$ và $\\int_1^3 g(x)dx = -2$. Giá trị của $\\int_1^3 [2f(x) - g(x)]dx$ bằng:',
-              options: ['$10$', '$14$', '$8$', '$12$'],
-              answerIndex: 1,
-              explanation: 'Theo tính chất tuyến tính của tích phân (Bài 12): $\\int_1^3 [2f(x) - g(x)]dx = 2\\cdot 6 - (-2) = 14$. Bẫy hay sai: quên đổi dấu trừ trước $(-2)$ nên chọn nhầm $10$.'
-            },
-            {
-              id: 'm3', part: 'p1', topic: 'Phương pháp tọa độ Oxyz', level: 'Nhận biết',
-              text: 'Trong không gian $Oxyz$, một vectơ pháp tuyến của mặt phẳng $(P): 2x - 3y + z - 7 = 0$ là:',
-              options: ['$\\vec{n} = (2; -3; 0)$', '$\\vec{n} = (2; 3; 1)$', '$\\vec{n} = (2; -3; 1)$', '$\\vec{n} = (2; -3; -7)$'],
-              answerIndex: 2,
-              explanation: 'Mặt phẳng $Ax + By + Cz + D = 0$ có vectơ pháp tuyến $\\vec{n} = (A; B; C) = (2; -3; 1)$ (Bài 14, Toán 12 Tập 2).'
-            },
-            {
-              id: 'm4', part: 'p1', topic: 'Phương pháp tọa độ Oxyz', level: 'Thông hiểu',
-              text: 'Trong không gian $Oxyz$, mặt cầu $(S): (x - 1)^2 + (y + 2)^2 + (z - 3)^2 = 16$ có tâm $I$ và bán kính $R$ là:',
-              options: ['$I(1; -2; 3),\\ R = 4$', '$I(-1; 2; -3),\\ R = 4$', '$I(1; -2; 3),\\ R = 16$', '$I(-1; 2; -3),\\ R = 16$'],
-              answerIndex: 0,
-              explanation: 'Từ $(x-a)^2+(y-b)^2+(z-c)^2 = R^2$ suy ra tâm $I(1; -2; 3)$ và bán kính $R = \\sqrt{16} = 4$ (Bài 17).'
-            },
-            {
-              id: 'm5', part: 'p1', topic: 'Xác suất có điều kiện & Bayes', level: 'Thông hiểu',
-              text: 'Cho hai biến cố $A$ và $B$ với $P(B) = 0{,}5$ và $P(AB) = 0{,}2$. Xác suất có điều kiện $P(A|B)$ bằng:',
-              options: ['$0{,}1$', '$0{,}25$', '$0{,}4$', '$0{,}7$'],
-              answerIndex: 2,
-              explanation: 'Áp dụng công thức xác suất có điều kiện (Bài 18): $P(A|B) = \\frac{P(AB)}{P(B)} = \\frac{0{,}2}{0{,}5} = 0{,}4$.'
-            },
-            {
-              id: 'm6', part: 'p1', topic: 'Phương pháp tọa độ Oxyz', level: 'Thông hiểu',
-              text: 'Khoảng cách từ điểm $M(1; -2; 2)$ đến mặt phẳng $(P): 2x - y + 2z - 5 = 0$ bằng:',
-              options: ['$1$', '$3$', '$\\frac{1}{3}$', '$2$'],
-              answerIndex: 0,
-              explanation: '$d(M, (P)) = \\frac{|2(1) - (-2) + 2(2) - 5|}{\\sqrt{2^2 + (-1)^2 + 2^2}} = \\frac{|2 + 2 + 4 - 5|}{3} = \\frac{3}{3} = 1$.'
-            },
-            {
-              id: 'm7', part: 'p2', topic: 'Nguyên hàm - Tích phân', level: 'Vận dụng',
-              svg: SVG_PARABOLA_AREA,
-              text: 'Cho hàm số $f(x) = -x^2 + 4x$ có đồ thị là parabol như hình vẽ bên dưới. Gọi $(H)$ là hình phẳng giới hạn bởi đồ thị $y = f(x)$ và trục hoành $Ox$. Xét tính Đúng/Sai của các khẳng định sau:',
-              statements: [
-                { text: 'Đồ thị hàm số $y = f(x)$ cắt trục hoành tại hai điểm có hoành độ $x = 0$ và $x = 4$.', isTrue: true },
-                { text: 'Nguyên hàm $F(x)$ của $f(x)$ thỏa mãn $F(0) = 1$ là $F(x) = -\\frac{x^3}{3} + 2x^2 + 1$.', isTrue: true },
-                { text: 'Diện tích hình phẳng $(H)$ bằng $\\frac{16}{3}$.', isTrue: false },
-                { text: 'Thể tích khối tròn xoay khi quay $(H)$ quanh trục $Ox$ là $V = \\pi \\int_0^4 (-x^2 + 4x)^2 dx$.', isTrue: true }
-              ],
-              explanation: '(a) Đúng vì $-x^2+4x=0 \\Leftrightarrow x=0$ hoặc $x=4$. (b) Đúng vì $F\'(x) = -x^2+4x$ và $F(0)=1$. (c) Sai vì $S = \\int_0^4 (-x^2+4x)dx = \\left[-\\frac{x^3}{3}+2x^2\\right]_0^4 = \\frac{32}{3} \\ne \\frac{16}{3}$. (d) Đúng theo công thức $V = \\pi \\int_a^b f^2(x)dx$ (Bài 13).'
-            },
-            {
-              id: 'm8', part: 'p2', topic: 'Phương pháp tọa độ Oxyz', level: 'Vận dụng',
-              text: 'Trong không gian $Oxyz$, cho đường thẳng $d: \\frac{x-1}{2} = \\frac{y+1}{-1} = \\frac{z}{2}$ và mặt phẳng $(P): 2x - y + 2z - 3 = 0$. Xét tính Đúng/Sai:',
-              statements: [
-                { text: 'Đường thẳng $d$ đi qua điểm $A(1; -1; 0)$ và có vectơ chỉ phương $\\vec{u} = (2; -1; 2)$.', isTrue: true },
-                { text: 'Đường thẳng $d$ vuông góc với mặt phẳng $(P)$.', isTrue: true },
-                { text: 'Điểm $A(1; -1; 0)$ nằm trên mặt phẳng $(P)$.', isTrue: true },
-                { text: 'Góc giữa đường thẳng $d$ và mặt phẳng $(P)$ bằng $45^\\circ$.', isTrue: false }
-              ],
-              explanation: '(a) Đúng đọc trực tiếp từ phương trình chính tắc. (b) Đúng vì $\\vec{u} = \\vec{n}_{(P)} = (2;-1;2)$ nên $d \\perp (P)$. (c) Đúng vì $2(1)-(-1)+2(0)-3 = 0$. (d) Sai vì $d \\perp (P)$ nên góc giữa $d$ và $(P)$ bằng $90^\\circ$.'
-            },
-            {
-              id: 'm9', part: 'p3', topic: 'Nguyên hàm - Tích phân', level: 'Vận dụng',
-              text: 'Một vật chuyển động với vận tốc $v(t) = 3t^2 + 2t$ (m/s). Tính quãng đường (mét) vật đi được trong khoảng thời gian từ $t = 0$ đến $t = 3$ giây.',
-              shortAnswer: '36',
-              tolerance: 0.01,
-              explanation: 'Quãng đường $s = \\int_0^3 (3t^2 + 2t)dt = \\left[t^3 + t^2\\right]_0^3 = 27 + 9 = 36\\text{ (m)}$.'
-            },
-            {
-              id: 'm10', part: 'p3', topic: 'Xác suất có điều kiện & Bayes', level: 'Vận dụng',
-              text: 'Một nhà máy có hai dây chuyền I và II sản xuất lần lượt $60\\%$ và $40\\%$ tổng sản phẩm. Tỉ lệ phế phẩm của dây chuyền I là $2\\%$ và của dây chuyền II là $3\\%$. Chọn ngẫu nhiên một sản phẩm, tính xác suất để sản phẩm đó là phế phẩm (viết dạng số thập phân, ví dụ 0,024).',
-              shortAnswer: '0.024',
-              tolerance: 0.001,
-              explanation: 'Áp dụng công thức xác suất toàn phần (Bài 19): $P(B) = 0{,}6 \\cdot 0{,}02 + 0{,}4 \\cdot 0{,}03 = 0{,}012 + 0{,}012 = 0{,}024$.'
-            },
-            {
-              id: 'm11', part: 'p4', topic: 'Phương pháp tọa độ Oxyz', level: 'Vận dụng',
-              text: 'Trong không gian $Oxyz$, viết phương trình mặt phẳng $(Q)$ đi qua điểm $M(1; 2; -1)$ và song song với mặt phẳng $(P): 2x - y + 2z - 5 = 0$. Tính khoảng cách giữa hai mặt phẳng $(P)$ và $(Q)$.',
-              options: [], statements: [], shortAnswer: '',
-              explanation: 'Vì $(Q) \\parallel (P)$ nên $(Q)$ có dạng $2x - y + 2z + D = 0$. Do $M(1;2;-1) \\in (Q) \\Rightarrow 2(1) - 2 + 2(-1) + D = 0 \\Rightarrow D = 2$. Vậy $(Q): 2x - y + 2z + 2 = 0$ và $d((P),(Q)) = \\frac{|2 - (-5)|}{\\sqrt{4+1+4}} = \\frac{7}{3}$.'
-            }
-          ]
-        },
-        {
-          id: 'math-12-cd',
-          pin: 'MATH-12C',
-          title: 'Kiểm tra Chuyên đề Toán 12 — Nhị thức, Tối ưu & Tài chính',
-          grade: 'Toán 12',
-          duration: 30,
-          passScore: 6.5,
-          isOpen: true,
-          allowFormulas: true,
-          createdAt: '2026-12-02',
-          shuffleConfig: { shuffleQuestions: true, shuffleOptions: true, variantCount: 2 },
-          questions: [
-            {
-              id: 'c1', part: 'p1', topic: 'Phân bố nhị thức', level: 'Nhận biết',
-              text: 'Cho biến ngẫu nhiên $X \\sim B(20; 0{,}3)$. Kì vọng $E(X)$ và phương sai $V(X)$ của $X$ lần lượt là:',
-              options: ['$E(X)=6,\\ V(X)=4{,}2$', '$E(X)=6,\\ V(X)=14$', '$E(X)=14,\\ V(X)=4{,}2$', '$E(X)=6,\\ V(X)=2{,}05$'],
-              answerIndex: 0,
-              explanation: 'Với $X \\sim B(n, p)$ (Chuyên đề 1, Bài 2): $E(X) = np = 20\\cdot 0{,}3 = 6$; $V(X) = np(1-p) = 6\\cdot 0{,}7 = 4{,}2$.'
-            },
-            {
-              id: 'c2', part: 'p1', topic: 'Tài chính - Lãi suất', level: 'Thông hiểu',
-              text: 'Bác An gửi tiết kiệm $100$ triệu đồng theo thể thức lãi kép kì hạn $1$ năm với lãi suất $8\\%$/năm. Sau $2$ năm, tổng số tiền (triệu đồng) bác An nhận được là:',
-              options: ['$116$', '$116{,}64$', '$118$', '$108{,}64$'],
-              answerIndex: 1,
-              explanation: 'Công thức lãi kép (Chuyên đề 3, Bài 5): $A = P(1+r)^t = 100(1+0{,}08)^2 = 116{,}64$ triệu đồng.'
-            },
-            {
-              id: 'c3', part: 'p2', topic: 'Quy hoạch tuyến tính', level: 'Vận dụng',
-              svg: SVG_LP_REGION,
-              text: 'Xét bài toán quy hoạch tuyến tính tìm giá trị lớn nhất của hàm mục tiêu $F(x; y) = 40x + 30y$ trên miền tứ giác $OABC$ (như hình vẽ) với các đỉnh $O(0;0)$, $A(0;40)$, $B(20;40)$, $C(40;0)$. Xét tính Đúng/Sai:',
-              statements: [
-                { text: 'Giá trị hàm mục tiêu tại đỉnh $A(0; 40)$ là $1200$.', isTrue: true },
-                { text: 'Giá trị hàm mục tiêu tại đỉnh $B(20; 40)$ là $2000$.', isTrue: true },
-                { text: 'Phương án tối ưu để $F(x; y)$ đạt giá trị lớn nhất là $C(40; 0)$.', isTrue: false },
-                { text: 'Miền chấp nhận được $OABC$ là miền đa giác nên bài toán luôn có phương án tối ưu tại một điểm cực biên.', isTrue: true }
-              ],
-              explanation: '$F(0;0)=0$, $F(0;40)=1200$, $F(20;40)=40(20)+30(40)=2000$, $F(40;0)=1600$. Do đó GTLN bằng $2000$ đạt tại $B(20;40)$, nên (c) Sai.'
-            },
-            {
-              id: 'c4', part: 'p3', topic: 'Tài chính - Lãi suất', level: 'Vận dụng',
-              text: 'Một người gửi tiết kiệm với lãi suất danh nghĩa $9\\%$/năm, biết tỉ lệ lạm phát năm đó là $4\\%$. Tính lãi suất thực (tính theo phần trăm, làm tròn đến 1 chữ số thập phân, ví dụ 4,8).',
-              shortAnswer: '4.8',
-              tolerance: 0.05,
-              explanation: 'Công thức lãi suất thực (Chuyên đề 3, Bài 5): $r_{\\text{thực}} = \\frac{r - g}{1 + g} = \\frac{0{,}09 - 0{,}04}{1 + 0{,}04} \\approx 0{,}04807 = 4{,}8\\%$.'
-            }
-          ]
-        }
-      ];
-
-      const DEFAULT_SUBMISSIONS = [
-        {
-          id: 'sub-m1',
-          examId: 'math-12-hk2',
-          examTitle: DEFAULT_EXAMS[0].title,
-          studentName: 'Trần Ngọc Bảo Hân',
-          studentClass: '12A1',
-          variantCode: '101',
-          score: 9.2,
-          partSummary: 'P1: 6/6 • P2: 1.5/2 • P3: 2/2',
-          submittedAt: '2026-12-02 18:10',
-          passed: true,
-          topicStats: { 'Nguyên hàm - Tích phân': [2.5, 2.5], 'Phương pháp tọa độ Oxyz': [1.25, 1.75], 'Xác suất có điều kiện & Bayes': [0.75, 0.75] },
-          details: []
-        },
-        {
-          id: 'sub-m2',
-          examId: 'math-12-hk2',
-          examTitle: DEFAULT_EXAMS[0].title,
-          studentName: 'Lê Hoàng Gia Bảo',
-          studentClass: '12A1',
-          variantCode: '102',
-          score: 7.8,
-          partSummary: 'P1: 5/6 • P2: 1.25/2 • P3: 1/2',
-          submittedAt: '2026-12-02 18:35',
-          passed: true,
-          topicStats: { 'Nguyên hàm - Tích phân': [2.0, 2.5], 'Phương pháp tọa độ Oxyz': [1.5, 1.75], 'Xác suất có điều kiện & Bayes': [0.25, 0.75] },
-          details: []
-        },
-        {
-          id: 'sub-m3',
-          examId: 'math-12-hk2',
-          examTitle: DEFAULT_EXAMS[0].title,
-          studentName: 'Võ Thành Đạt',
-          studentClass: '12A2',
-          variantCode: '103',
-          score: 5.5,
-          partSummary: 'P1: 4/6 • P2: 0.75/2 • P3: 1/2',
-          submittedAt: '2026-12-02 19:00',
-          passed: false,
-          topicStats: { 'Nguyên hàm - Tích phân': [1.5, 2.5], 'Phương pháp tọa độ Oxyz': [1.0, 1.75], 'Xác suất có điều kiện & Bayes': [0.25, 0.75] },
-          details: []
-        }
-      ];
+      const DEFAULT_EXAMS = [];
+      const DEFAULT_SUBMISSIONS = [];
 
       function loadState() {
         try {
@@ -3394,35 +3238,70 @@ Yêu cầu bắt buộc:
           return raw ? JSON.parse(raw) : null;
         } catch (e) { return null; }
       }
-      function saveState() {
+
+      let rtChannel = null;
+      try {
+        if (typeof BroadcastChannel !== 'undefined') {
+          rtChannel = new BroadcastChannel('mathexam_realtime_sync');
+        }
+      } catch (e) {}
+
+      let _pushSyncTimer = null;
+      function scheduleRealtimePush() {
+        if (typeof getSheetsUrl !== 'function' || !getSheetsUrl()) return;
+        clearTimeout(_pushSyncTimer);
+        _pushSyncTimer = setTimeout(() => {
+          if (typeof pushAllToSheets === 'function') pushAllToSheets(true);
+        }, 650);
+      }
+
+      function saveState(skipRemotePush = false) {
+        const snapshot = {
+          exams: state.exams,
+          submissions: state.submissions,
+          settings: state.settings,
+          teacherAccounts: state.teacherAccounts,
+          students: state.students,
+          resources: state.resources,
+          mistakes: state.mistakes,
+          questionBank: state.questionBank
+        };
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            exams: state.exams,
-            submissions: state.submissions,
-            settings: state.settings,
-            teacherAccounts: state.teacherAccounts,
-            students: state.students,
-            resources: state.resources,
-            mistakes: state.mistakes,
-            questionBank: state.questionBank
-          }));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
         } catch (e) {}
+        if (rtChannel) {
+          try { rtChannel.postMessage({ type: 'state_sync', ts: Date.now(), snapshot }); } catch (e) {}
+        }
+        if (!skipRemotePush) scheduleRealtimePush();
       }
 
       const stored = loadState();
+      // Purge legacy sample exams/submissions once from existing localStorage
+      let initialExams = stored && Array.isArray(stored.exams) ? stored.exams : [];
+      let initialSubs = stored && Array.isArray(stored.submissions) ? stored.submissions : [];
+      let initialQb = stored && Array.isArray(stored.questionBank) ? stored.questionBank : [];
+      try {
+        if (!localStorage.getItem('mathexam_purged_samples_v1')) {
+          initialExams = initialExams.filter((ex) => ex && ex.id !== 'math-12-hk2' && ex.id !== 'math-12-cd');
+          initialSubs = initialSubs.filter((sb) => sb && sb.id !== 'sub-m1' && sb.id !== 'sub-m2' && sb.id !== 'sub-m3');
+          initialQb = initialQb.filter((q) => q && !String(q.id || '').startsWith('qb-seed-'));
+          localStorage.setItem('mathexam_purged_samples_v1', '1');
+        }
+      } catch (e) {}
+
       const state = {
         user: null,
         loginRole: 'teacher',
         teacherTab: 'dashboard',
         studentView: 'lobby',
-        exams: stored && Array.isArray(stored.exams) && stored.exams.length ? stored.exams : DEFAULT_EXAMS,
-        submissions: stored && Array.isArray(stored.submissions) ? stored.submissions : DEFAULT_SUBMISSIONS,
+        exams: initialExams,
+        submissions: initialSubs,
         settings: stored && stored.settings ? { ...DEFAULT_SETTINGS, ...stored.settings } : { ...DEFAULT_SETTINGS },
         teacherAccounts: stored && Array.isArray(stored.teacherAccounts) && stored.teacherAccounts.length ? stored.teacherAccounts : DEFAULT_TEACHER_ACCOUNTS,
         students: stored && Array.isArray(stored.students) && stored.students.length ? stored.students : DEFAULT_STUDENTS,
         resources: stored && Array.isArray(stored.resources) && stored.resources.length ? stored.resources : DEFAULT_RESOURCES,
         mistakes: stored && Array.isArray(stored.mistakes) ? stored.mistakes : [],
-        questionBank: stored && Array.isArray(stored.questionBank) && stored.questionBank.length ? stored.questionBank : DEFAULT_EXAMS[0].questions.slice(0, 6).map((q, i) => ({ ...q, id: 'qb-seed-' + i })),
+        questionBank: initialQb,
         draftQuestions: [],
         activeAttempt: null,
         activeResult: null,
@@ -3430,6 +3309,18 @@ Yêu cầu bắt buộc:
         timerId: null,
         charts: { scoreDist: null, topicMastery: null, classStats: null, partStats: null, studentProgress: null }
       };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          exams: state.exams,
+          submissions: state.submissions,
+          settings: state.settings,
+          teacherAccounts: state.teacherAccounts,
+          students: state.students,
+          resources: state.resources,
+          mistakes: state.mistakes,
+          questionBank: state.questionBank
+        }));
+      } catch (e) {}
 
       // ---------- UTILITIES & KATEX ----------
       function escapeHtml(str) {
@@ -3661,6 +3552,34 @@ function jsonOut(o) {
 }`;
 
       function getSheetsUrl() { return (state.settings.sheetsWebAppUrl || '').trim(); }
+      let _lastSyncDigest = '';
+      let _isSyncingNow = false;
+
+      function updateRealtimeSyncPills(statusText, isConnected) {
+        document.querySelectorAll('.rt-sync-pill').forEach((el) => {
+          el.textContent = statusText;
+          el.className = 'rt-sync-pill px-1.5 py-0.5 rounded-full text-[10px] font-bold shrink-0 transition ' +
+            (isConnected ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200' : 'bg-slate-100 text-slate-600 hover:bg-blue-50');
+        });
+      }
+
+      function refreshActiveViewAfterSync() {
+        if (state.user?.role === 'teacher') {
+          if (state.teacherTab === 'analytics') renderTeacherAnalytics();
+          else if (state.teacherTab === 'exams') renderTeacherExamBank();
+          else if (state.teacherTab === 'students') renderStudentsManager();
+          else if (state.teacherTab === 'resources') renderTeacherResources();
+          else if (state.teacherTab === 'dashboard') renderTeacherDashboard();
+        } else if (state.user?.role === 'student') {
+          if (state.studentView === 'lobby') renderStudentLobby();
+          else if (state.studentView === 'resources') renderStudentResources();
+          else if (state.studentView === 'arena' && typeof renderStudentArena === 'function') renderStudentArena();
+          else if (state.studentView === 'history') renderStudentHistory();
+        } else if (state.user?.role === 'admin') {
+          renderAdminPortal();
+        }
+      }
+
       function pushAllToSheets(silent = true) {
         return postToSheets({
           action: 'push_all',
@@ -3671,14 +3590,20 @@ function jsonOut(o) {
           teachers: state.teacherAccounts
         }, silent);
       }
+
       async function postToSheets(payload, silent = true) {
         const url = getSheetsUrl();
-        if (!url || !url.startsWith('https://')) return false;
+        if (!url || !url.startsWith('https://')) {
+          updateRealtimeSyncPills('○ Lưu nội bộ', false);
+          return false;
+        }
         try {
           const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
           if (r.ok) {
+            _lastSyncDigest = JSON.stringify({ exams: state.exams, submissions: state.submissions, students: state.students, resources: state.resources, teachers: state.teacherAccounts });
+            updateRealtimeSyncPills('● Live 5s', true);
             const log = $('sheets-sync-log');
-            if (log) log.textContent = `✓ Đã đồng bộ 5 bảng (Đề thi, Bảng điểm, Lớp & HS, Tài nguyên, Giáo viên) lên Google Sheets lúc ${new Date().toLocaleTimeString('vi-VN')}.`;
+            if (log) log.textContent = `✓ Đã đồng bộ thời gian thực (5 bảng) lúc ${new Date().toLocaleTimeString('vi-VN')}.`;
             if (!silent) showToast('Đã đồng bộ toàn bộ 5 bảng dữ liệu lên Google Sheets!', 'success');
             return true;
           }
@@ -3688,37 +3613,87 @@ function jsonOut(o) {
           return false;
         }
       }
+
       async function pullFromSheets(silent = false) {
         const url = getSheetsUrl();
-        if (!url) { if (!silent) showToast('Chưa cấu hình URL Google Sheets trong tab Cài đặt & Sheet.', 'warning'); return; }
+        if (!url) {
+          updateRealtimeSyncPills('○ Lưu nội bộ', false);
+          if (!silent) showToast('Chưa cấu hình URL Google Sheets trong tab Cài đặt & Sheet.', 'warning');
+          return;
+        }
+        if (_isSyncingNow) return;
+        _isSyncingNow = true;
         try {
-          const r = await fetch(`${url}${url.includes('?') ? '&' : '?'}action=pull_all`);
+          const r = await fetch(`${url}${url.includes('?') ? '&' : '?'}action=pull_all&_t=${Date.now()}`);
           const d = await r.json();
           if (d && d.ok) {
-            if (Array.isArray(d.exams) && d.exams.length) state.exams = d.exams;
-            if (Array.isArray(d.submissions) && d.submissions.length) state.submissions = d.submissions.slice().reverse();
-            if (Array.isArray(d.students) && d.students.length) state.students = d.students;
-            if (Array.isArray(d.resources) && d.resources.length) state.resources = d.resources;
-            if (Array.isArray(d.teachers) && d.teachers.length) state.teacherAccounts = d.teachers;
-            saveState();
-            const log = $('sheets-sync-log');
-            if (log) log.textContent = `✓ Đã tải ${state.exams.length} đề thi, ${state.submissions.length} bài nộp, ${state.students.length} HS & ${state.resources.length} tài nguyên từ Google Sheets lúc ${new Date().toLocaleTimeString('vi-VN')}.`;
-            if (!silent) showToast('Đã đồng bộ dữ liệu mới nhất từ Google Sheets!', 'success');
-            if (state.user?.role === 'teacher') {
-              if (state.teacherTab === 'analytics') renderTeacherAnalytics();
-              else if (state.teacherTab === 'exams') renderTeacherExamBank();
-              else if (state.teacherTab === 'students') renderStudentsManager();
-              else if (state.teacherTab === 'resources') renderTeacherResources();
-              else if (state.teacherTab === 'dashboard') renderTeacherDashboard();
-            } else if (state.user?.role === 'student') {
-              if (state.studentView === 'lobby') renderStudentLobby();
-              else if (state.studentView === 'resources') renderStudentResources();
-            } else if (state.user?.role === 'admin') {
-              renderAdminPortal();
+            const nextExams = Array.isArray(d.exams) ? d.exams : state.exams;
+            const nextSubs = Array.isArray(d.submissions) ? d.submissions.slice().reverse() : state.submissions;
+            const nextStudents = Array.isArray(d.students) && d.students.length ? d.students : state.students;
+            const nextRes = Array.isArray(d.resources) && d.resources.length ? d.resources : state.resources;
+            const nextTeachers = Array.isArray(d.teachers) && d.teachers.length ? d.teachers : state.teacherAccounts;
+            const digest = JSON.stringify({ exams: nextExams, submissions: nextSubs, students: nextStudents, resources: nextRes, teachers: nextTeachers });
+            if (digest !== _lastSyncDigest) {
+              _lastSyncDigest = digest;
+              state.exams = nextExams;
+              state.submissions = nextSubs;
+              state.students = nextStudents;
+              state.resources = nextRes;
+              state.teacherAccounts = nextTeachers;
+              saveState(true);
+              refreshActiveViewAfterSync();
             }
+            updateRealtimeSyncPills('● Live 5s', true);
+            const log = $('sheets-sync-log');
+            if (log) log.textContent = `✓ Đồng bộ thời gian thực: ${state.exams.length} đề, ${state.submissions.length} bài nộp, ${state.students.length} HS (${new Date().toLocaleTimeString('vi-VN')}).`;
+            if (!silent) showToast('Đã đồng bộ dữ liệu mới nhất giữa các máy!', 'success');
           }
-        } catch (e) { if (!silent) showToast('Lỗi tải dữ liệu từ Google Sheets.', 'error'); }
+        } catch (e) {
+          if (!silent) showToast('Lỗi tải dữ liệu từ Google Sheets.', 'error');
+        } finally {
+          _isSyncingNow = false;
+        }
       }
+
+      // Cross-tab instant sync + 5s Cross-device real-time sync loop
+      if (rtChannel) {
+        rtChannel.onmessage = (ev) => {
+          const msg = ev && ev.data;
+          if (!msg || msg.type !== 'state_sync' || !msg.snapshot) return;
+          const snap = msg.snapshot;
+          if (Array.isArray(snap.exams)) state.exams = snap.exams;
+          if (Array.isArray(snap.submissions)) state.submissions = snap.submissions;
+          if (Array.isArray(snap.students)) state.students = snap.students;
+          if (Array.isArray(snap.resources)) state.resources = snap.resources;
+          if (Array.isArray(snap.teacherAccounts)) state.teacherAccounts = snap.teacherAccounts;
+          if (snap.settings) state.settings = { ...DEFAULT_SETTINGS, ...snap.settings };
+          refreshActiveViewAfterSync();
+        };
+      }
+      window.addEventListener('storage', (ev) => {
+        if (ev.key === STORAGE_KEY && ev.newValue) {
+          try {
+            const snap = JSON.parse(ev.newValue);
+            if (Array.isArray(snap.exams)) state.exams = snap.exams;
+            if (Array.isArray(snap.submissions)) state.submissions = snap.submissions;
+            if (Array.isArray(snap.students)) state.students = snap.students;
+            if (Array.isArray(snap.resources)) state.resources = snap.resources;
+            if (Array.isArray(snap.teacherAccounts)) state.teacherAccounts = snap.teacherAccounts;
+            refreshActiveViewAfterSync();
+          } catch (e) {}
+        }
+      });
+      setInterval(() => {
+        if (!document.hidden && getSheetsUrl() && !state.activeAttempt) {
+          pullFromSheets(true);
+        }
+      }, 5000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && getSheetsUrl() && !state.activeAttempt) pullFromSheets(true);
+      });
+      window.addEventListener('online', () => {
+        if (getSheetsUrl()) pullFromSheets(true);
+      });
 
       // ---------- AUTH & ROLE ROUTING ----------
       function updateLoginRoleUI(role) {
@@ -4189,7 +4164,17 @@ function jsonOut(o) {
         { part: 'p3', gradeNum: '12', topic: 'Vectơ & Tổng hợp lực (Lớp 12)', text: 'Một vật chịu tác dụng của hai lực $\\vec{F}_1, \\vec{F}_2$ cùng có độ lớn $60\\text{ N}$ và hợp với nhau một góc $60^\\circ$. Tính độ lớn hợp lực $\\vec{F} = \\vec{F}_1 + \\vec{F}_2$ (làm tròn đến hàng phần chục N).', shortAnswer: '103.9', tolerance: 0.2, explanation: '$F = \\sqrt{F_1^2 + F_2^2 + 2F_1 F_2 \\cos 60^\\circ} = 60\\sqrt{3} \\approx 103{,}9\\text{ N}$.' },
         { part: 'p3', gradeNum: '12', topic: 'Kỹ thuật trải phẳng thực tế (Lớp 12)', text: 'Một cột trụ hình trụ có chiều cao $h = 4\\text{ m}$ và chu vi đáy $C = 3\\text{ m}$. Người ta quấn một dây đèn trang trí đúng $1$ vòng từ chân cột tại $A$ lên đỉnh cột tại $B$ thẳng đứng phía trên $A$. Độ dài ngắn nhất của dây đèn bằng bao nhiêu mét?', shortAnswer: '5', tolerance: 0.01, explanation: 'Trải phẳng mặt xung quanh hình trụ thành hình chữ nhật có hai cạnh $C = 3\\text{ m}$ và $h = 4\\text{ m}$, khi đó độ dài ngắn nhất là đường chéo $AB = \\sqrt{3^2 + 4^2} = 5\\text{ m}$.' },
         { part: 'p1', gradeNum: '12', topic: 'Đường tiệm cận thực tế (Lớp 12)', text: 'Một xưởng in sách có chi phí cố định ban đầu là $7$ triệu đồng và chi phí in mỗi cuốn sách là $50$ nghìn đồng. Gọi $\\overline{C}(x) = \\frac{50x + 7000}{x}$ (nghìn đồng) là chi phí trung bình mỗi cuốn khi in $x$ cuốn ($x \\ge 1$). Khi số lượng sách in rất lớn, chi phí trung bình tiến dần về đường tiệm cận ngang nào?', options: ['$y = 50$ nghìn đồng', '$y = 70$ nghìn đồng', '$y = 7$ nghìn đồng', '$y = 57$ nghìn đồng'], answerIndex: 0, explanation: '$\\lim_{x \\to +\\infty} \\frac{50x + 7000}{x} = 50$, nên tiệm cận ngang là $y = 50$ (nghìn đồng).' },
-        { part: 'p3', gradeNum: '11', topic: 'Cấp số nhân hình học (Lớp 11)', text: 'Cho hình vuông $C_1$ có cạnh bằng $4\\text{ cm}$. Nối trung điểm các cạnh của $C_1$ được hình vuông $C_2$; tiếp tục quá trình đó vô hạn lần thu được dãy hình vuông $C_1, C_2, C_3, \\dots$. Tính tổng diện tích tất cả các hình vuông (đơn vị $\\text{cm}^2$).', shortAnswer: '32', tolerance: 0.01, explanation: 'Diện tích $S_1 = 16$, công bội $q = \\frac{1}{2}$, nên tổng $S = \\frac{16}{1 - 1/2} = 32\\text{ cm}^2$.' }
+        { part: 'p3', gradeNum: '11', topic: 'Cấp số nhân hình học (Lớp 11)', needsDiagram: true, text: 'Cho hình vuông $C_1$ có cạnh bằng $4\\text{ cm}$. Nối trung điểm các cạnh của $C_1$ được hình vuông $C_2$; tiếp tục quá trình đó vô hạn lần thu được dãy hình vuông $C_1, C_2, C_3, \\dots$. Tính tổng diện tích tất cả các hình vuông (đơn vị $\\text{cm}^2$).', shortAnswer: '32', tolerance: 0.01, explanation: 'Diện tích $S_1 = 16$, công bội $q = \\frac{1}{2}$, nên tổng $S = \\frac{16}{1 - 1/2} = 32\\text{ cm}^2$.' },
+        { part: 'p1', gradeNum: '12', topic: 'Nguyên hàm & Tích phân (Lớp 12)', needsDiagram: false, text: 'Họ nguyên hàm của hàm số $f(x) = 3x^2 + \\sin x$ là:', options: ['$x^3 - \\cos x + C$', '$x^3 + \\cos x + C$', '$6x - \\cos x + C$', '$x^3 - \\sin x + C$'], answerIndex: 0, explanation: '$\\int (3x^2 + \\sin x)\\,dx = x^3 - \\cos x + C$.' },
+        { part: 'p1', gradeNum: '12', topic: 'Phương pháp tọa độ Oxyz (Lớp 12)', needsDiagram: false, text: 'Trong không gian $Oxyz$, mặt phẳng $(P): 2x - y + 3z - 5 = 0$ có một vectơ pháp tuyến là:', options: ['$\\vec{n} = (2; -1; 3)$', '$\\vec{n} = (2; 1; 3)$', '$\\vec{n} = (-1; 3; -5)$', '$\\vec{n} = (2; -1; -5)$'], answerIndex: 0, explanation: 'Mặt phẳng $Ax+By+Cz+D=0$ có vectơ pháp tuyến $\\vec{n} = (A; B; C) = (2; -1; 3)$.' },
+        { part: 'p1', gradeNum: '12', topic: 'Thống kê mẫu ghép nhóm (Lớp 12)', needsDiagram: true, text: 'Cho mẫu số liệu ghép nhóm về chiều cao (cm) của $40$ học sinh lớp 12 như biểu đồ tần số ghép nhóm bên. Khoảng biến thiên của mẫu số liệu ghép nhóm từ $[150; 155)$ đến $[175; 180)$ bằng:', options: ['$30\\text{ cm}$', '$25\\text{ cm}$', '$35\\text{ cm}$', '$20\\text{ cm}$'], answerIndex: 0, explanation: 'Khoảng biến thiên $R = u_{k+1} - u_1 = 180 - 150 = 30\\text{ cm}$.' },
+        { part: 'p1', gradeNum: '10', topic: 'Ba đường Conic thực tế (Lớp 10)', needsDiagram: true, text: 'Một sân vận động có đường chạy bao quanh dạng hình elip với độ dài trục lớn $2a = 120\\text{ m}$ và độ dài trục nhỏ $2b = 80\\text{ m}$. Tiêu cự $2c$ của elip này bằng bao nhiêu mét?', options: ['$40\\sqrt{5}\\text{ m}$', '$20\\sqrt{5}\\text{ m}$', '$40\\sqrt{13}\\text{ m}$', '$80\\text{ m}$'], answerIndex: 0, explanation: '$a = 60, b = 40 \\Rightarrow c = \\sqrt{a^2 - b^2} = \\sqrt{3600 - 1600} = 20\\sqrt{5} \\Rightarrow 2c = 40\\sqrt{5}\\text{ m}$.' },
+        { part: 'p2', gradeNum: '12', topic: 'Ứng dụng Đạo hàm tối ưu (Lớp 12)', needsDiagram: true, text: 'Từ một tấm bìa hình vuông cạnh $12\\text{ cm}$, người ta cắt bỏ bốn hình vuông nhỏ cạnh $x$ (cm) ở bốn góc rồi gấp lại thành một chiếc hộp không nắp.', statements: [{ text: 'Điều kiện của $x$ là $0 < x < 6$.', isTrue: true }, { text: 'Thể tích khối hộp được tính bởi $V(x) = x(12 - 2x)^2$.', isTrue: true }, { text: 'Thể tích lớn nhất của hộp đạt được khi $x = 3\\text{ cm}$.', isTrue: false }, { text: 'Thể tích lớn nhất của chiếc hộp bằng $128\\text{ cm}^3$.', isTrue: true }], explanation: '$V\'(x) = 12(x-2)(x-6) = 0 \\Rightarrow x = 2\\text{ cm} \\Rightarrow V_{\\max} = 2\\cdot 8^2 = 128\\text{ cm}^3$.' },
+        { part: 'p2', gradeNum: '11', topic: 'Hình học không gian S.ABCD (Lớp 11)', needsDiagram: true, text: 'Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, cạnh bên $SA \\perp (ABCD)$ và $SA = a\\sqrt{3}$.', statements: [{ text: '$SA \\perp BC$.', isTrue: true }, { text: 'Mặt phẳng $(SAB)$ vuông góc với mặt phẳng $(ABCD)$.', isTrue: true }, { text: 'Góc giữa đường thẳng $SC$ và mặt phẳng $(ABCD)$ bằng $60^\\circ$.', isTrue: false }, { text: 'Thể tích khối chóp $S.ABCD$ bằng $\\frac{a^3\\sqrt{3}}{3}$.', isTrue: true }], explanation: '$AC = a\\sqrt{2} \\Rightarrow \\tan\\widehat{SCA} = \\frac{SA}{AC} = \\frac{\\sqrt{3}}{\\sqrt{2}} \\ne \\sqrt{3}$. Thể tích $V = \\frac{1}{3}a^2 \\cdot a\\sqrt{3} = \\frac{a^3\\sqrt{3}}{3}$.' },
+        { part: 'p3', gradeNum: '12', topic: 'Bài toán tài chính - Lãi kép (Lớp 12)', needsDiagram: false, text: 'Một người gửi tiết kiệm $100$ triệu đồng vào ngân hàng với lãi suất $6\%$/năm theo thể thức lãi kép kì hạn $1$ năm. Hỏi sau đúng $5$ năm, tổng số tiền cả vốn lẫn lãi người đó nhận được là bao nhiêu triệu đồng (làm tròn đến hàng phần chục)?', shortAnswer: '133.8', tolerance: 0.2, explanation: '$T = 100(1 + 0{,}06)^5 \\approx 133{,}8$ triệu đồng.' },
+        { part: 'p3', gradeNum: '12', topic: 'Xác suất có điều kiện - Tin nhắn quảng cáo (Lớp 12)', needsDiagram: false, text: 'Một hệ thống lọc thư rác ghi nhận $30\%$ tin nhắn nhận được là tin nhắn quảng cáo. Trong số các tin nhắn quảng cáo có $80\%$ chứa từ khóa "khuyến mãi"; trong số các tin nhắn không phải quảng cáo chỉ có $5\%$ chứa từ khóa này. Chọn ngẫu nhiên một tin nhắn có chứa từ khóa "khuyến mãi", tính xác suất đó là tin nhắn quảng cáo (làm tròn đến hàng phần trăm).', shortAnswer: '0.87', tolerance: 0.02, explanation: '$P(A|K) = \\frac{0{,}3 \\cdot 0{,}8}{0{,}3 \\cdot 0{,}8 + 0{,}7 \\cdot 0{,}05} = \\frac{0{,}24}{0{,}275} \\approx 0{,}87$.' },
+        { part: 'p4', gradeNum: '12', topic: 'Ứng dụng Tích phân - Thể tích vật thể (Lớp 12)', needsDiagram: true, text: 'Một chiếc bồn chứa xăng có dạng hình trụ nằm ngang kết hợp hai chỏm cầu, hoặc tính thể tích khối tròn xoay tạo thành khi quay hình phẳng giới hạn bởi $y = \\sqrt{x}$, trục $Ox$, $x = 0$, $x = 4$ quanh trục $Ox$. Hãy trình bày lời giải tự luận chi tiết.', options: [], statements: [], shortAnswer: '', explanation: '$V = \\pi \\int_0^4 (\\sqrt{x})^2\\,dx = \\pi \\left[\\frac{x^2}{2}\\right]_0^4 = 8\\pi$.' },
+        { part: 'p4', gradeNum: '10', topic: 'Quy hoạch tuyến tính thực tế (Lớp 10)', needsDiagram: true, text: 'Một chiến dịch gây quỹ từ thiện sản xuất hai loại bánh $A$ và $B$. Mỗi hộp bánh $A$ cần $200\\text{ g}$ bột, $100\\text{ g}$ đường và cho lãi $40$ nghìn đồng; mỗi hộp bánh $B$ cần $100\\text{ g}$ bột, $200\\text{ g}$ đường và cho lãi $50$ nghìn đồng. Với tối đa $12\\text{ kg}$ bột và $12\\text{ kg}$ đường, hãy lập hệ bất phương trình, vẽ miền nghiệm và tìm phương án lãi cao nhất.', options: [], statements: [], shortAnswer: '', explanation: 'Đỉnh tối ưu $(40; 40)$ cho tổng lợi nhuận lớn nhất $L = 40\\cdot 40 + 50\\cdot 40 = 3600$ nghìn đồng.' }
       ];
 
       async function generateMathExamAI() {
@@ -4238,26 +4223,33 @@ Hãy tạo một mảng JSON duy nhất cho đề thi tổng hợp gồm CHÍNH 
 - ${c3} câu Phần III Trả lời ngắn (part: "p3", shortAnswer: chuỗi số thập phân VD "36" hoặc "0.25", tolerance: 0.01)
 - ${c4} câu Phần IV Tự luận (part: "p4", options: [], statements: [], shortAnswer: "")
 3. PHÂN BỔ MỨC ĐỘ NHẬN THỨC: khoảng ${nNB} câu "Nhận biết", ${nTH} câu "Thông hiểu", ${nVD} câu "Vận dụng".
-4. TỰ NHẬN DẠNG VẼ HÌNH MINH HỌA THỰC TẾ: Với MỖI câu hỏi, hãy tự đánh giá xem câu đó có cần hình vẽ thực tế minh họa trực quan hay không. Nếu có, trả về kèm khóa "diagram": {"type": "<một trong: parabol_gate | box_optimize | trapezoid_canal | height_angle | ellipse_stadium | optimal_path | motion_vt | bayes_tree | tank_cylinder_cone | oxyz_radar | exp_growth | tent_prism | trig_wave | linear_prog | force_equilibrium | stats_histogram | venn_diagram | graph_network | unfold_shortest_path | rational_asymptote | cone_cylinder_sphere | integral_area_volume | oxy_circle_line | sequence_fractal>", "a": "<số liệu/nhãn chính thứ 1 từ đề>", "b": "<số liệu/nhãn thứ 2>", "c": "<góc/nhãn phụ>"}. Nếu là câu đại số thuần túy không cần hình minh họa thực tế, đặt "diagram": {"type": "none"}.
-Mọi công thức viết bằng LaTeX chuẩn trong $...$ (tự kiểm tra tính toán chính xác 100%). Mỗi object gồm: "part", "topic", "level" ("Nhận biết"|"Thông hiểu"|"Vận dụng"), "text", "options", "answerIndex", "statements", "shortAnswer", "tolerance", "explanation", "diagram". Chỉ trả về mảng JSON thuần.`;
+4. PHÂN BIỆT RÕ CÂU CẦN VẼ HÌNH & KHÔNG CẦN VẼ HÌNH:
+- Với MỖI câu hỏi, bắt buộc trả về khóa "needsDiagram": true hoặc false.
+- Đặt "needsDiagram": false và "diagram": {"type": "none"} cho các câu tính toán thuần túy (giải phương trình/bất phương trình, tìm nguyên hàm, tính đạo hàm/giới hạn, công thức tổ hợp/xác suất thuần số, tọa độ vectơ pháp tuyến/tâm mặt cầu thuần công thức).
+- Đặt "needsDiagram": true cho các câu hình học 2D/3D, đồ thị/BBT, tích phân hình phẳng, quy hoạch tuyến tính hoặc bài toán thực tế trực quan, kèm khóa "diagram": {"type": "<một trong: triangle | circle_tangent | parabol_gate | arch_bridge | box_optimize | trapezoid_canal | height_angle | ellipse_stadium | optimal_path | motion_vt | tank_cylinder_cone | oxyz_radar | exp_growth | tent_prism | trig_wave | linear_prog | force_equilibrium | stats_histogram | venn_diagram | graph_network | unfold_shortest_path | rational_asymptote | cone_cylinder_sphere | integral_area_volume | oxy_circle_line | sequence_fractal | clock_angle | solar_roof | pill_capsule | unit_circle_trig | conic_hyperbola | conic_parabola | skew_lines_dist | bbt_cubic | bbt_rational | vec_oxyz_plane | vec_oxyz_line_sphere | box_whisker_stats | euler_hamilton_graph>", "a": "<số liệu/nhãn chính thứ 1 từ đề>", "b": "<số liệu/nhãn thứ 2>", "c": "<góc/nhãn phụ>"}.
+Mọi công thức viết bằng LaTeX chuẩn trong $...$ (tự kiểm tra tính toán chính xác 100%). Mỗi object gồm: "part", "topic", "level" ("Nhận biết"|"Thông hiểu"|"Vận dụng"), "needsDiagram", "text", "options", "answerIndex", "statements", "shortAnswer", "tolerance", "explanation", "diagram". Chỉ trả về mảng JSON thuần.`;
           const resGen = await callGeminiMathModels(apiKey, [{ text: prompt }], true);
           if (resGen.ok) {
             usedModelTag = ` [${resGen.model}]`;
             generated = resGen.items.map((q, i) => {
               const qText = q.text || '';
               const qExp = q.explanation || '';
+              const needsDiagram = q.needsDiagram === false ? false : (q.needsDiagram === true ? true : undefined);
               let autoSvg = '';
-              if (q.diagram && q.diagram.type && q.diagram.type !== 'none') {
-                autoSvg = buildRealWorldMathSvg(q.diagram.type, q.diagram);
-              }
-              if (!autoSvg) {
-                autoSvg = autoDrawDiagramForQuestion({ text: qText, explanation: qExp });
+              if (needsDiagram !== false) {
+                if (q.diagram && q.diagram.type && q.diagram.type !== 'none') {
+                  autoSvg = buildRealWorldMathSvg(q.diagram.type, q.diagram);
+                }
+                if (!autoSvg) {
+                  autoSvg = autoDrawDiagramForQuestion({ text: qText, explanation: qExp, needsDiagram });
+                }
               }
               return {
                 id: 'ai-' + Date.now() + '-' + i,
                 part: ['p1', 'p2', 'p3', 'p4'].includes(q.part) ? q.part : 'p1',
                 topic: q.topic || chosenChaps[i % chosenChaps.length].title,
                 level: q.level || levelQueue[i % levelQueue.length] || 'Thông hiểu',
+                needsDiagram,
                 text: qText,
                 options: q.part === 'p1' ? (Array.isArray(q.options) && q.options.length === 4 ? q.options : ['A', 'B', 'C', 'D']) : [],
                 answerIndex: Number(q.answerIndex) || 0,
@@ -4272,7 +4264,7 @@ Mọi công thức viết bằng LaTeX chuẩn trong $...$ (tự kiểm tra tín
         }
 
         if (!generated) {
-          const allSeed = [...DEFAULT_EXAMS[0].questions, ...DEFAULT_EXAMS[1].questions, ...EXTRA_MULTI_GRADE_POOL];
+          const allSeed = [...EXTRA_MULTI_GRADE_POOL];
           let globalIdx = 0;
           const pick = (part, n) => {
             const pool = allSeed.filter((q) => q.part === part);
@@ -4324,17 +4316,7 @@ Mọi công thức viết bằng LaTeX chuẩn trong $...$ (tự kiểm tra tín
       }
       $('btn-gemini-generate-exam').addEventListener('click', generateMathExamAI);
 
-      $('btn-load-sample-12').addEventListener('click', () => {
-        state.draftQuestions = DEFAULT_EXAMS[0].questions.map((q, i) => ({
-          ...q, id: 'smp-' + Date.now() + '-' + i,
-          options: q.options ? q.options.slice() : [],
-          statements: q.statements ? q.statements.map((st) => ({ ...st })) : []
-        }));
-        $('cfg-title').value = 'Đề Kiểm tra Toán 12 — Chuẩn 4 phần GDPT 2018 (Bản mới)';
-        $('cfg-pin').value = 'MATH-' + Math.floor(200 + Math.random() * 799);
-        renderDraftQuestions();
-        showToast('Đã nạp 11 câu hỏi Toán 12 đầy đủ 4 phần (P1–P2–P3–P4) kèm hình vẽ SVG!', 'success');
-      });
+
 
       // ---------- ENHANCED MATH PARSER + OMML WORD + STRUCTURED PDF + AI CLONE ----------
       const MATH_UNICODE_TO_LATEX = {
@@ -5390,12 +5372,15 @@ Mọi công thức viết bằng LaTeX chuẩn trong $...$ (tự kiểm tra tín
           const part = ['p1', 'p2', 'p3', 'p4'].includes(q.part) ? q.part : 'p1';
           const text = String(q.text || '').trim();
           const explanation = String(q.explanation || '').trim();
+          const needsDiagram = q.needsDiagram === false ? false : (q.needsDiagram === true ? true : undefined);
           let svg = '';
-          if (q.diagram && q.diagram.type && q.diagram.type !== 'none') {
-            svg = buildRealWorldMathSvg(q.diagram.type, q.diagram);
-          }
-          if (!svg) {
-            svg = autoDrawDiagramForQuestion({ text, explanation });
+          if (needsDiagram !== false) {
+            if (q.diagram && q.diagram.type && q.diagram.type !== 'none') {
+              svg = buildRealWorldMathSvg(q.diagram.type, q.diagram);
+            }
+            if (!svg) {
+              svg = autoDrawDiagramForQuestion({ text, explanation, needsDiagram });
+            }
           }
           return {
             id: `${prefix}-${Date.now()}-${i}`,
@@ -5798,7 +5783,16 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
             </div>
             <textarea rows="2" class="dq-text w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-mono text-slate-800">${escapeHtml(q.text)}</textarea>
             <div class="p-2.5 rounded-lg bg-white border border-blue-100 text-xs text-slate-800 space-y-2">
-              <div class="text-[10px] font-bold uppercase text-blue-600">Xem trước KaTeX &amp; Hình minh họa:</div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-[10px] font-bold uppercase text-blue-600">Xem trước KaTeX &amp; Hình minh họa:</div>
+                ${(() => {
+                  const hasFig = !!(q.svg || q.imgDataUrl);
+                  const cls = classifyQuestionDiagramNeed(q);
+                  return (hasFig || cls.needed)
+                    ? `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold" title="${escapeHtml(cls.reason)}">🖼️ Cần vẽ hình</span>`
+                    : `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 text-[10px] font-semibold" title="${escapeHtml(cls.reason)}">📝 Không cần hình</span>`;
+                })()}
+              </div>
               <div class="dq-preview">${escapeHtml(q.text)}</div>
               <div class="dq-svg-wrap">${q.svg || ''}${q.imgDataUrl ? `<img src="${q.imgDataUrl}" alt="Hình minh họa" class="max-h-44 mx-auto rounded-lg border border-slate-200"/>` : ''}</div>
               <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-1.5">
@@ -5878,7 +5872,7 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
           card.querySelector('.dq-studio-btn').addEventListener('click', () => openMathDrawingStudio(idx));
           const rwBtn = card.querySelector('.dq-auto-rw');
           if (rwBtn) rwBtn.addEventListener('click', () => {
-            const svg = autoDrawDiagramForQuestion(q);
+            const svg = autoDrawDiagramForQuestion(q, { force: true });
             if (svg) {
               q.svg = svg; q.imgDataUrl = '';
               renderDraftQuestions();
@@ -6428,6 +6422,10 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
       });
 
       function renderTeacherExamBank() {
+        if (!state.exams.length) {
+          $('t-exams-grid').innerHTML = '<div class="col-span-full bg-white p-8 rounded-2xl border border-dashed border-slate-300 text-center text-sm text-slate-500">Chưa có đề thi nào trong ngân hàng. Thầy hãy vào mục <strong>Soạn đề 4 phần AI</strong> để tạo đề mới hoặc bấm <strong>Đồng bộ từ Sheet</strong>.</div>';
+          return;
+        }
         $('t-exams-grid').innerHTML = state.exams.map((ex) => {
           const p1 = ex.questions.filter((q) => q.part === 'p1').length;
           const p2 = ex.questions.filter((q) => q.part === 'p2').length;
@@ -6786,6 +6784,81 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
         showToast('Đã thêm tài liệu vào Thư viện Tham khảo (0 tốn API)!', 'success');
       });
 
+      const CURATED_THPT_2025_2026_DOCS = [
+        {
+          title: '24 Mã đề thi chính thức Toán TN THPT 2025 (Chuẩn GDPT 2018: 12-4-6)',
+          grade: '12',
+          type: 'drive_pdf',
+          url: 'https://vnexpress.net/24-ma-de-thi-toan-tot-nghiep-thpt-2025-4906252.html',
+          note: 'Tổng hợp 24 mã đề thi chính thức môn Toán kỳ thi TN THPT 2025 theo cấu trúc 3 phần mới (12 câu MCQ, 4 câu Đúng/Sai thực tế, 6 câu Trả lời ngắn).'
+        },
+        {
+          title: 'Phân tích Ma trận & Câu hỏi phân hóa Toán TN THPT 2025 (tỉ lệ 4:3:3)',
+          grade: '12',
+          type: 'formula',
+          url: 'https://giaoducthoidai.vn/de-mon-toan-ky-thi-tot-nghiep-thpt-nam-2025-co-tinh-phan-loai-cao-o-nhom-cau-cuoi-post737368.html',
+          note: 'Phân tích chuyên sâu nhóm câu hỏi thực tiễn Phần II & III: bài toán tin nhắn quảng cáo (Bayes), gây quỹ từ thiện, lợi nhuận doanh nghiệp, Oxyz & tích phân.'
+        },
+        {
+          title: 'Đề thi Toán TN THPT 2025 - 24 Mã đề kèm đáp án chi tiết',
+          grade: '12',
+          type: 'drive_pdf',
+          url: 'https://www.studocu.vn/vn/document/dai-hoc-kinh-te-quoc-dan/danh-gia-nang-luc/de-thi-toan-tot-nghiep-thpt-2025-24-ma-de-va-dap-an/163332098',
+          note: 'Nguồn luyện tập đầy đủ 24 mã đề và đáp án tham khảo phục vụ trích xuất câu hỏi vào ngân hàng đề.'
+        },
+        {
+          title: 'Chinh phục 11 chủ đề & 34 dạng Toán thực tế THPT trọng tâm',
+          grade: 'all',
+          type: 'formula',
+          url: 'https://unimap.vn/chinh-phuc-toan-thuc-te-voi-11-chu-de-34-dang-trong-tam/',
+          note: 'Hệ thống 34 dạng Toán thực tế hay gặp trong đề thi GDPT 2018 (cổng parabol, tối ưu hình hộp, lãi kép, xác suất có điều kiện, góc nâng, Oxyz).'
+        },
+        {
+          title: 'Bộ đề Toán 10 Kết nối tri thức (Cấu trúc 4 phần 3-2-2-3 năm 2026)',
+          grade: '10',
+          type: 'drive_pdf',
+          url: 'https://www.tailieugiaovien.com/2026/11/de-thi-giua-ki-1-toan-10.html',
+          note: 'Đề kiểm tra Toán 10 KNTT theo ma trận 3-2-2-3: Tập hợp, Bất phương trình bậc nhất hai ẩn (Quy hoạch tuyến tính), Hệ thức lượng tam giác.'
+        },
+        {
+          title: 'Bộ đề Toán 11 Kết nối tri thức (Hàm lượng giác, CSC-CSN, Quan hệ vuông góc)',
+          grade: '11',
+          type: 'drive_pdf',
+          url: 'https://ila.edu.vn/de-thi-giua-ki-1-toan-11',
+          note: 'Tuyển tập đề kiểm tra Toán 11 KNTT có câu hỏi thực tế thủy triều lượng giác, hình chóp S.ABCD và thống kê mẫu ghép nhóm.'
+        }
+      ];
+
+      $('btn-sync-curated-thpt-docs')?.addEventListener('click', () => {
+        const existingUrls = new Set(state.resources.map((r) => (r.url || '').trim()).filter(Boolean));
+        let addedCount = 0;
+        const today = new Date().toISOString().slice(0, 10);
+        CURATED_THPT_2025_2026_DOCS.forEach((doc, idx) => {
+          if (!existingUrls.has(doc.url)) {
+            state.resources.unshift({
+              id: 'res-curated-' + Date.now() + '-' + idx,
+              title: doc.title,
+              grade: doc.grade,
+              type: doc.type,
+              url: doc.url,
+              note: doc.note,
+              isPublic: true,
+              createdAt: today
+            });
+            addedCount++;
+          }
+        });
+        if (addedCount > 0) {
+          saveState();
+          postToSheets({ action: 'push_all', exams: state.exams, submissions: state.submissions, resources: state.resources }, true);
+          renderTeacherResources();
+          renderStudentResources();
+          showToast(`Đã cập nhật ${addedCount} tài liệu Toán THPT (2025–2026) mới nhất!`, 'success');
+        } else {
+          showToast('Thư viện đã có đầy đủ bộ tài liệu Toán THPT (2025–2026) mới nhất!', 'info');
+        }
+      });
+
       function renderStudentResources() {
         const gf = $('s-res-grade-filter').value || 'all';
         const kw = ($('s-res-search').value || '').trim().toLowerCase();
@@ -7082,6 +7155,10 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
       }
 
       function renderStudentLobby() {
+        if (!state.exams.length) {
+          $('s-open-exams-grid').innerHTML = '<div class="col-span-full bg-white p-8 rounded-2xl border border-dashed border-slate-300 text-center text-sm text-slate-500">Hiện chưa có phòng thi nào đang mở. Khi giáo viên phát đề hoặc đồng bộ từ Sheet, phòng thi sẽ tự động hiển thị sau 5 giây.</div>';
+          return;
+        }
         $('s-open-exams-grid').innerHTML = state.exams.map((ex) => {
           const p1 = ex.questions.filter((q) => q.part === 'p1').length;
           const p2 = ex.questions.filter((q) => q.part === 'p2').length;
@@ -7663,6 +7740,141 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
         $('cert-teacher-sign').textContent = state.settings.teacherName;
       }
 
+      function getKnowledgeTargetByTopic(topic, text) {
+        const src = ((topic || '') + ' ' + (text || '')).toLowerCase();
+        if (/(bayes|xác suất có điều kiện|xác suất toàn phần)/.test(src)) {
+          return {
+            target: 'Vận dụng sơ đồ cây xác suất, công thức xác suất toàn phần $P(B)=P(A)P(B|A)+P(\\overline{A})P(B|\\overline{A})$ và công thức Bayes $P(A|B)=\\frac{P(A)P(B|A)}{P(B)}$.',
+            tip: 'Đọc kỹ dữ kiện điều kiện ("biết rằng...", "trong số...") để tránh đảo ngược $P(A|B)$ với $P(B|A)$.'
+          };
+        }
+        if (/(tổ hợp|chỉnh hợp|hoán vị|xác suất)/.test(src)) {
+          return {
+            target: 'Phân biệt chính xác quy tắc cộng, quy tắc nhân, tổ hợp $C_n^k$ (không thứ tự) với chỉnh hợp $A_n^k$ (có thứ tự) và xác định đúng không gian mẫu $n(\\Omega)$.',
+            tip: 'Luôn kiểm tra xem việc chọn phần tử có sắp xếp thứ tự hay không trước khi chọn công thức.'
+          };
+        }
+        if (/(nguyên hàm|tích phân|tròn xoay|diện tích hình phẳng)/.test(src)) {
+          return {
+            target: 'Nắm vững bảng nguyên hàm cơ bản, phương pháp đổi biến/từng phần và công thức tính diện tích $S=\\int_a^b |f(x)-g(x)|dx$, thể tích $V=\\pi\\int_a^b f^2(x)dx$.',
+            tip: 'Chú ý dấu giá trị tuyệt đối khi tính diện tích và hệ số $\\pi$ cùng bình phương hàm số khi tính thể tích khối tròn xoay.'
+          };
+        }
+        if (/(tiệm cận|đạo hàm|cực trị|đơn điệu|tối ưu|khảo sát)/.test(src)) {
+          return {
+            target: 'Tính đúng đạo hàm $f\'(x)$, lập bảng xét dấu/bảng biến thiên trên đúng tập xác định và tìm giới hạn để kết luận tiệm cận, giá trị lớn nhất/nhỏ nhất.',
+            tip: 'Với bài toán tối ưu thực tế, luôn đặt điều kiện miền biến $x$ (ví dụ $0 < x < \\dots$) và thử lại các đầu mút.'
+          };
+        }
+        if (/(oxyz|vectơ|mặt cầu|mặt phẳng|radar|đường thẳng)/.test(src)) {
+          return {
+            target: 'Xác định chuẩn xác tọa độ điểm, vectơ pháp tuyến $(A;B;C)$, vectơ chỉ phương, tâm và bán kính mặt cầu $R=\\sqrt{a^2+b^2+c^2-d}$ cùng công thức khoảng cách.',
+            tip: 'Kiểm tra dấu trừ trong phương trình mặt cầu $(x-a)^2+(y-b)^2+(z-c)^2=R^2$ và đổi đơn vị thực tế nếu có.'
+          };
+        }
+        if (/(hình chóp|tứ diện|lăng trụ|hình nón|hình trụ|chóp cụt|nón cụt|góc giữa|khoảng cách)/.test(src)) {
+          return {
+            target: 'Xác định đúng đường cao hạ xuống đáy, góc giữa đường thẳng và mặt phẳng (hoặc góc nhị diện), và công thức thể tích $V=\\frac{1}{3}B\\cdot h$ (chóp/nón) hay $V=B\\cdot h$ (lăng trụ/trụ).',
+            tip: 'Vẽ phác thảo đáy riêng ra nháp để nhìn rõ các tam giác vuông và hệ thức lượng.'
+          };
+        }
+        if (/(mũ|lôgarit|lãi kép)/.test(src)) {
+          return {
+            target: 'Nắm chắc điều kiện xác định của biểu thức lôgarit ($a>0, a\\ne 1, b>0$), tính chất đồng biến/nghịch biến theo cơ số và công thức lãi kép $T=A(1+r)^n$.',
+            tip: 'Chú ý đổi chiều bất phương trình khi cơ số $0 < a < 1$ và kiểm tra lại điều kiện nghiệm.'
+          };
+        }
+        if (/(lượng giác|hệ thức lượng|góc nâng)/.test(src)) {
+          return {
+            target: 'Vận dụng định lí sin, định lí côsin trong tam giác và tính chất tuần hoàn, giá trị lớn nhất/nhỏ nhất ($-1 \\le \\sin u, \\cos u \\le 1$) của hàm lượng giác.',
+            tip: 'Kiểm tra đơn vị góc (độ hay radian) trên máy tính cầm tay trước khi bấm kết quả.'
+          };
+        }
+        if (/(quy hoạch|bất phương trình|miền nghiệm)/.test(src)) {
+          return {
+            target: 'Biểu diễn chính xác miền nghiệm của hệ bất phương trình bậc nhất hai ẩn và tính giá trị hàm mục tiêu $F=ax+by$ tại các đỉnh của đa giác miền nghiệm.',
+            tip: 'Nhớ kiểm tra điều kiện nguyên $x, y \\in \\mathbb{N}$ nếu bài toán đếm số sản phẩm thực tế.'
+          };
+        }
+        if (/(conic|elip|parabol|hypebol)/.test(src)) {
+          return {
+            target: 'Phân biệt phương trình chính tắc của Elip ($a^2=b^2+c^2$), Hypebol ($c^2=a^2+b^2$) và Parabol ($y^2=2px$), xác định đúng trục lớn $2a$, trục nhỏ $2b$ và tiêu cự $2c$.',
+            tip: 'Vẽ nhanh trục tọa độ và đối chiếu hệ số $a, b$ (tránh nhầm giữa bán trục $a$ và độ dài trục $2a$).'
+          };
+        }
+        if (/(thống kê|mẫu số liệu|ghép nhóm|tứ phân vị)/.test(src)) {
+          return {
+            target: 'Tính đúng các số đặc trưng đo xu thế trung tâm và độ phân tán (khoảng biến thiên $R$, khoảng tứ phân vị $\\Delta_Q$, phương sai $s^2$, độ lệch chuẩn $s$) của mẫu ghép nhóm.',
+            tip: 'Chú ý lấy giá trị đại diện $c_i = \\frac{a_i+a_{i+1}}{2}$ và xác định đúng nhóm chứa tứ phân vị $Q_1, Q_3$.'
+          };
+        }
+        if (/(cấp số cộng|cấp số nhân|tập hợp|mệnh đề)/.test(src)) {
+          return {
+            target: 'Ghi nhớ công thức số hạng tổng quát và tổng $n$ số hạng đầu của CSC ($u_n=u_1+(n-1)d$), CSN ($u_n=u_1 q^{n-1}$) hoặc phép toán giao/hợp/hiệu trên tập hợp.',
+            tip: 'Với tập hợp, biểu diễn trên trục số thực giúp tránh sai sót dấu ngoặc tròn $($ hay ngoặc vuông $[$.'
+          };
+        }
+        return {
+          target: `Nắm vững khái niệm trọng tâm, điều kiện áp dụng công thức và quy trình biến đổi chuẩn trong chuyên đề ${topic || 'Toán THPT (GDPT 2018)'}.`,
+          tip: 'Đối chiếu từng bước biến đổi với lời giải chuẩn để phát hiện điểm cần củng cố.'
+        };
+      }
+
+      function buildPerQuestionAIFeedback(d) {
+        const know = getKnowledgeTargetByTopic(d.topic, d.text);
+        let comment = '';
+        let actionTip = know.tip;
+
+        if (d.fullCredit) {
+          if (d.part === 'p1') {
+            comment = 'Làm tốt! Em đã nhận diện nhanh bản chất bài toán và chọn đúng đáp án chuẩn xác, không bị nhiễu bởi các phương án bẫy.';
+          } else if (d.part === 'p2') {
+            comment = 'Xuất sắc! Em phân tích chính xác cả 4 mệnh đề Đúng/Sai, kiểm soát tốt điều kiện biên và các chi tiết dễ nhầm lẫn.';
+          } else if (d.part === 'p3') {
+            comment = 'Chính xác tuyệt đối! Em thiết lập đúng mô hình tính toán và thực hiện làm tròn số chuẩn theo yêu cầu đề.';
+          } else {
+            comment = 'Bài làm tự luận rất tốt, lập luận chặt chẽ và đầy đủ các bước trọng tâm.';
+          }
+          actionTip = 'Tiếp tục duy trì tốc độ và độ chính xác này; em có thể thử các câu vận dụng cao cùng chuyên đề để tối ưu thời gian làm bài.';
+        } else if (d.part === 'p1') {
+          if (d.chosen === undefined || d.chosen === null || d.chosen < 0) {
+            comment = `Em đã bỏ trống câu này (đáp án đúng là <strong>${LETTERS[d.answerIndex]}</strong>). Đừng bỏ lỡ điểm ở các câu trắc nghiệm cơ bản.`;
+          } else {
+            comment = `Em chọn <strong>${LETTERS[d.chosen]}</strong> nhưng đáp án đúng là <strong>${LETTERS[d.answerIndex]}</strong>. Nhiều khả năng em đã nhầm dấu, quên điều kiện xác định hoặc rơi vào phương án nhiễu thường gặp.`;
+          }
+        } else if (d.part === 'p2') {
+          const wrongLetters = (d.statements || []).map((st, si) => ((d.chosenMap || {})[si] === st.isTrue ? null : TF_LETTERS[si])).filter(Boolean);
+          const skippedCount = (d.statements || []).filter((_, si) => (d.chosenMap || {})[si] === undefined).length;
+          if (skippedCount === 4) {
+            comment = 'Em chưa chọn Đúng/Sai cho bất kỳ ý nào trong câu này. Câu Đúng/Sai chiếm tới 1,0 điểm/câu theo thang lũy tiến (0,1 – 0,25 – 0,5 – 1,0đ).';
+          } else if (wrongLetters.length) {
+            comment = `Em đạt <strong>${d.pts.toFixed(2)}/${d.maxPts.toFixed(2)}đ</strong> — làm tốt các ý còn lại nhưng bị mất điểm ở <strong>ý ${wrongLetters.join(', ')}</strong>. Hãy rà soát lại giả thiết hoặc phép biến đổi tại ${wrongLetters.length > 1 ? 'các ý này' : 'ý này'}.`;
+          } else {
+            comment = `Em đạt ${d.pts.toFixed(2)}/${d.maxPts.toFixed(2)}đ. Hãy xem lại các ý chưa chọn đủ để tối ưu điểm câu Đúng/Sai.`;
+          }
+        } else if (d.part === 'p3') {
+          const stuRaw = String(d.studentAnswer || '').trim().replace(',', '.');
+          const ansRaw = String(d.shortAnswer || '').trim().replace(',', '.');
+          const stuNum = Number(stuRaw);
+          const ansNum = Number(ansRaw);
+          if (!stuRaw) {
+            comment = `Em chưa nhập đáp số (đáp án đúng là <strong>${escapeHtml(d.shortAnswer)}</strong>). Hãy thử tóm tắt dữ kiện ra nháp để tìm công thức liên hệ.`;
+          } else if (Number.isFinite(stuNum) && Number.isFinite(ansNum) && Math.abs(stuNum + ansNum) <= 0.05 && ansNum !== 0) {
+            comment = `Em nhập <strong>${escapeHtml(d.studentAnswer)}</strong>, ngược dấu với đáp số đúng <strong>${escapeHtml(d.shortAnswer)}</strong>! Cần kiểm tra lại dấu âm/dương khi chuyển vế hoặc kết luận.`;
+          } else if (Number.isFinite(stuNum) && Number.isFinite(ansNum) && Math.abs(stuNum - ansNum) <= Math.max(0.5, Math.abs(ansNum) * 0.05)) {
+            comment = `Kết quả <strong>${escapeHtml(d.studentAnswer)}</strong> của em rất sát đáp số đúng <strong>${escapeHtml(d.shortAnswer)}</strong>! Có thể em bị lệch ở bước làm tròn số thập phân hoặc đổi đơn vị.`;
+          } else {
+            comment = `Đáp số em nhập là <strong>${escapeHtml(d.studentAnswer)}</strong> (chưa khớp đáp số đúng <strong>${escapeHtml(d.shortAnswer)}</strong>). Em cần kiểm tra lại công thức thiết lập mô hình và thứ tự phép tính.`;
+          }
+        } else {
+          comment = d.studentText || d.studentImg
+            ? 'Đã ghi nhận bài làm tự luận của em. Hãy bấm "AI Vision Chấm chi tiết từng bước" hoặc đối chiếu từng ý với lời giải chuẩn để tự kiểm tra trình bày.'
+            : 'Em chưa nộp bài làm cho câu tự luận này. Hãy thử lập dàn ý các bước giải trước khi xem đáp án.';
+        }
+
+        return { comment, target: know.target, actionTip };
+      }
+
       function renderResultView(sub) {
         const rank = getRankInfo(sub.score);
         $('res-score').textContent = sub.score.toFixed(1);
@@ -7670,11 +7882,26 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
         $('res-meta-sub').textContent = `${sub.partSummary} • Mã đề ${sub.variantCode}`;
         $('res-exam-title-sub').textContent = sub.examTitle;
 
+        const strongTopics = Object.entries(sub.topicStats || {}).filter(([, [e, m]]) => m > 0 && e / m >= 0.8).map(([k]) => k);
         const weakTopics = Object.entries(sub.topicStats || {}).filter(([, [e, m]]) => m > 0 && e / m < 0.75).map(([k]) => k);
+        const wrongCount = (sub.details || []).filter((d) => !d.fullCredit).length;
         $('res-ai-feedback').innerHTML = `
-          <p class="font-semibold text-slate-900">Kết quả quy đổi: <strong>${sub.score.toFixed(1)}/10</strong> (${sub.partSummary}).</p>
-          <p class="text-xs sm:text-sm text-blue-900">${weakTopics.length ? `Mạch kiến thức cần ưu tiên củng cố: <strong>${escapeHtml(weakTopics.join(', '))}</strong>. Em hãy xem kỹ lời giải KaTeX từng câu chưa trọn điểm bên dưới, đặc biệt chú ý các mệnh đề bẫy ở Phần II (Đúng/Sai) và bước làm tròn ở Phần III.` : 'Phong độ rất vững ở cả 4 phần! Em đã nắm chắc công thức và tránh được các bẫy thường gặp trong đề GDPT 2018.'}</p>
+          <div class="font-semibold text-slate-900">Kết quả quy đổi: <strong>${sub.score.toFixed(1)}/10</strong> (${sub.partSummary}) — ${rank.label}.</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200 text-emerald-950">
+              <div class="font-bold text-emerald-800 mb-0.5">✓ Điểm mạnh &amp; Kiến thức đã đạt</div>
+              <div>${strongTopics.length ? `Em làm chắc các chuyên đề: <strong>${escapeHtml(strongTopics.join(', '))}</strong>.` : 'Em đã hoàn thành bài thi nghiêm túc.'} ${wrongCount === 0 ? 'Đạt điểm tối đa tất cả các câu!' : ''}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200 text-amber-950">
+              <div class="font-bold text-amber-800 mb-0.5">🎯 Kiến thức trọng tâm cần củng cố</div>
+              <div>${weakTopics.length ? `Ưu tiên ôn lại: <strong>${escapeHtml(weakTopics.join(', '))}</strong>. Xem nhận xét &amp; định hướng chi tiết ở từng câu bên dưới.` : 'Không có lỗ hổng lớn; em hãy rà soát lại các lỗi nhỏ (nếu có) để bứt phá điểm 9–10.'}</div>
+            </div>
+          </div>
+          <div class="text-xs text-blue-900 bg-blue-50/70 border border-blue-100 rounded-xl px-3 py-2">
+            <strong>Định hướng học tiếp theo:</strong> ${wrongCount > 0 ? `Lọc mục <em>"Chỉ câu sai"</em> (${wrongCount} câu), đọc kỹ phần <strong>Nhận xét bài làm</strong> &amp; <strong>Kiến thức cần đạt</strong> từng câu, sau đó thử làm lại 1 lượt trên Đấu trường 5 phút.` : 'Thử sức với bộ đề mức độ Vận dụng cao hoặc Đấu trường 5 phút để giữ phong độ!'}
+          </div>
         `;
+        renderMath($('res-ai-feedback'));
 
         $('res-topic-bars').innerHTML = Object.entries(sub.topicStats || {}).map(([tp, [e, m]]) => {
           const pct = m > 0 ? Math.round((e / m) * 100) : 0;
@@ -7761,11 +7988,63 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
             <div class="text-sm font-semibold text-slate-900">${escapeHtml(d.text)}</div>
             ${d.svg || ''}
             ${detailHtml}
-            <div class="p-3 rounded-xl bg-white border border-blue-100 text-xs text-slate-700 leading-relaxed"><strong class="text-blue-700">Lời giải AI:</strong> ${escapeHtml(d.explanation || 'Áp dụng công thức trong chương trình Toán THPT.')}</div>
+            ${(() => {
+              const fb = buildPerQuestionAIFeedback(d);
+              return `
+                <div class="p-3 rounded-xl ${d.fullCredit ? 'bg-emerald-50/60 border-emerald-200' : 'bg-amber-50/70 border-amber-200'} border text-xs space-y-1.5 leading-relaxed">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-bold ${d.fullCredit ? 'text-emerald-800' : 'text-amber-900'}">🤖 AI Nhận xét bài làm &amp; Định hướng kiến thức</span>
+                    <button type="button" data-ai-q-idx="${d.num - 1}" class="btn-ai-q-deep px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold transition-colors">AI Phân tích sâu câu này</button>
+                  </div>
+                  <div class="text-slate-800"><strong>Nhận xét:</strong> ${fb.comment}</div>
+                  <div class="text-indigo-950"><strong>Kiến thức cần đạt (GDPT 2018):</strong> ${escapeHtml(fb.target)}</div>
+                  <div class="text-slate-700"><strong>Định hướng khắc phục:</strong> ${escapeHtml(fb.actionTip)}</div>
+                  <div id="q-ai-deep-${d.num - 1}" class="hidden mt-1.5 p-2.5 rounded-lg bg-white border border-indigo-200 text-indigo-950 whitespace-pre-wrap leading-relaxed"></div>
+                </div>
+              `;
+            })()}
+            <div class="p-3 rounded-xl bg-white border border-blue-100 text-xs text-slate-700 leading-relaxed"><strong class="text-blue-700">Lời giải chi tiết:</strong> ${escapeHtml(d.explanation || 'Áp dụng công thức trong chương trình Toán THPT.')}</div>
           </div>`;
         }).join('') || '<div class="text-center py-6 text-xs text-slate-400">Không có câu hỏi nào thuộc bộ lọc này.</div>';
 
         renderMath(list);
+        list.querySelectorAll('.btn-ai-q-deep').forEach((btn) => btn.addEventListener('click', async () => {
+          const i = Number(btn.dataset.aiQIdx), item = sub.details[i], out = $('q-ai-deep-' + i);
+          if (!item || !out) return;
+          out.classList.remove('hidden');
+          out.textContent = 'AI đang phân tích sâu bài làm & định hướng kiến thức chuẩn GDPT 2018...';
+          let apiKey = '';
+          try { apiKey = localStorage.getItem(LOCAL_GEMINI_KEY) || ''; } catch (e) {}
+          const studentAnsSummary = item.part === 'p1'
+            ? (item.chosen !== undefined && item.chosen >= 0 ? `Chọn ${LETTERS[item.chosen]} (${(item.options || [])[item.chosen] || ''}) | Đáp án đúng: ${LETTERS[item.answerIndex]}` : `Bỏ trống | Đáp án đúng: ${LETTERS[item.answerIndex]}`)
+            : item.part === 'p2'
+              ? (item.statements || []).map((st, si) => `${TF_LETTERS[si]}) HS chọn ${(item.chosenMap || {})[si] === undefined ? 'Trống' : ((item.chosenMap || {})[si] ? 'Đ' : 'S')} (Đáp án: ${st.isTrue ? 'Đ' : 'S'})`).join('; ')
+              : item.part === 'p3'
+                ? `HS nhập: "${item.studentAnswer || 'Trống'}" | Đáp số: "${item.shortAnswer}"`
+                : `Bài tự luận HS: ${item.studentText || '(Ảnh/Trống)'}`;
+          if (apiKey) {
+            const prompt = `Bạn là giáo viên Toán THPT tâm huyết (chuẩn GDPT 2018). Hãy nhận xét riêng cho học sinh về câu hỏi sau thật hay, súc tích, truyền cảm hứng và định hướng rõ kiến thức cần đạt:
+- Chuyên đề: ${item.topic}
+- Đề bài: ${item.text}
+- Bài làm của HS: ${studentAnsSummary} (Điểm: ${item.pts.toFixed(2)}/${item.maxPts.toFixed(2)})
+- Lời giải chuẩn: ${item.explanation}
+
+Hãy trả lời đúng 3 mục ngắn gọn (dùng LaTeX $...$ chuẩn):
+1. Nhận xét bài làm của em (chỉ ra điểm làm tốt hoặc chỗ dễ vấp/bẫy cụ thể trong câu này).
+2. Kiến thức cốt lõi cần đạt (chuẩn GDPT 2018).
+3. Mẹo ghi nhớ & 1 bước thực hành tiếp theo.`;
+            const aiRes = await callGeminiMathModels(apiKey, [{ text: prompt }], false);
+            if (aiRes.ok && aiRes.text) {
+              out.textContent = `[AI Giáo viên Toán — ${aiRes.model}]
+${aiRes.text}`;
+              renderMath(out);
+              return;
+            }
+          }
+          const fb = buildPerQuestionAIFeedback(item);
+          out.innerHTML = `<strong>Phân tích chuyên sâu (Chế độ cục bộ):</strong><br/>• <em>Tình trạng:</em> ${item.fullCredit ? 'Đạt trọn điểm' : 'Chưa trọn điểm'} (${escapeHtml(studentAnsSummary)}).<br/>• <em>Kiến thức cần đạt:</em> ${escapeHtml(fb.target)}<br/>• <em>Mẹo ôn luyện:</em> ${escapeHtml(fb.actionTip)}<br/><span class="text-[11px] text-slate-500">(Nhập Gemini API Key ở Cổng Giáo viên để AI phân tích cá nhân hóa theo từng phép biến đổi riêng của câu này.)</span>`;
+          renderMath(out);
+        }));
         list.querySelectorAll('.btn-vision-grade').forEach((btn) => btn.addEventListener('click', async () => {
           const i = Number(btn.dataset.visIdx), item = sub.details[i], out = $('vis-out-' + i);
           if (!item || !out) return;
@@ -8263,6 +8542,17 @@ Câu gốc: ${JSON.stringify(q)}`;
           if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
           else document.exitFullscreen?.().catch(() => {});
         }));
+        document.querySelectorAll('.rt-sync-pill').forEach((el) => el.addEventListener('click', () => {
+          if (getSheetsUrl()) {
+            pullFromSheets(false);
+          } else if (state.user?.role === 'teacher') {
+            switchTeacherTab('settings');
+            showToast('Hãy dán URL Google Apps Script để bật đồng bộ thời gian thực giữa các máy!', 'info');
+          } else {
+            showToast('Hỏi giáo viên gửi Link đồng bộ (?sheet=...) để tự động kết nối máy chủ!', 'info');
+          }
+        }));
+        updateRealtimeSyncPills(getSheetsUrl() ? '● Live 5s' : '○ Lưu nội bộ', !!getSheetsUrl());
         if (window.lucide) lucide.createIcons();
       });
 
@@ -9274,7 +9564,14 @@ Trả về JSON mảng 3 chuỗi: ["Bước 1...", "Bước 2...", "Bước 3...
             <strong>Đánh giá chuyên môn:</strong> ${weakTopics.length ? `Cần củng cố thêm các chuyên đề: <strong>${escapeHtml(weakTopics.join(', '))}</strong>.` : 'Nắm chắc kiến thức trọng tâm ở cả 4 phần thi.'}
           </div>
           <div style="font-weight:bold;margin-bottom:6px;">Các câu cần rút kinh nghiệm (${wrongItems.length} câu):</div>
-          ${wrongItems.length ? wrongItems.slice(0, 12).map((w, i) => `<div class="wrong-item"><strong>${i + 1}. [${escapeHtml(w.topic)}]</strong> ${escapeHtml((w.text || '').slice(0, 180))}</div>`).join('') : '<div class="box">Xuất sắc! Học sinh làm đúng toàn bộ các câu hỏi.</div>'}
+          ${wrongItems.length ? wrongItems.slice(0, 12).map((w, i) => {
+            const fb = buildPerQuestionAIFeedback(w);
+            return `<div class="wrong-item">
+              <div><strong>${i + 1}. [${escapeHtml(w.topic)}]</strong> ${escapeHtml((w.text || '').slice(0, 180))}</div>
+              <div style="margin-top:3px;color:#334155;"><em>Nhận xét:</em> ${fb.comment}</div>
+              <div style="margin-top:2px;color:#1e3a8a;"><em>Kiến thức cần đạt:</em> ${escapeHtml(fb.target)}</div>
+            </div>`;
+          }).join('') : '<div class="box">Xuất sắc! Học sinh làm đúng toàn bộ các câu hỏi.</div>'}
           <div style="margin-top:24px;display:flex;justify-content:space-between;font-size:13px;">
             <div><em>Ý kiến của phụ huynh:</em> ...........................................</div>
             <div style="text-align:center;"><strong>Giáo viên bộ môn</strong><br/><br/><br/>${escapeHtml(state.settings.teacherName || 'Thầy Trần Đại Toàn')}</div>
