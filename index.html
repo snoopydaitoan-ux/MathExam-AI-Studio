@@ -273,6 +273,39 @@
     </div>
   </div>
 
+  <!-- Full-Screen Formula Sheet Viewer (Optimized for Phone & Tablet) -->
+  <div id="formula-fs-overlay" class="fixed inset-0 z-[80] hidden bg-slate-950 flex flex-col w-screen h-[100dvh] overflow-hidden select-none">
+    <div class="shrink-0 bg-slate-900/95 border-b border-slate-800 px-3 py-2 flex items-center justify-between gap-2 text-white">
+      <div class="min-w-0 flex-1">
+        <div id="ffs-sub" class="text-[10px] font-bold uppercase tracking-wider text-blue-300 truncate">PHIẾU CÔNG THỨC</div>
+        <h3 id="ffs-title" class="text-xs sm:text-sm font-extrabold truncate">Công thức Toán</h3>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" id="ffs-zoom-out" title="Thu nhỏ" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm flex items-center justify-center">−</button>
+        <span id="ffs-zoom-label" class="px-1.5 text-[11px] font-mono font-bold text-slate-200 min-w-[44px] text-center">100%</span>
+        <button type="button" id="ffs-zoom-in" title="Phóng to" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm flex items-center justify-center">+</button>
+        <button type="button" id="ffs-rotate" title="Xoay ngang 90° cho điện thoại" class="px-2.5 h-8 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-[11px] flex items-center gap-1">↻ Xoay</button>
+        <button type="button" id="ffs-close" title="Đóng" class="w-8 h-8 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-base flex items-center justify-center ml-0.5">✕</button>
+      </div>
+    </div>
+    <div id="ffs-stage" class="flex-1 overflow-auto bg-slate-950 p-1.5 sm:p-4 flex items-center justify-center touch-pan-x touch-pan-y">
+      <div id="ffs-img-wrap" class="relative flex items-center justify-center transition-transform duration-150">
+        <img id="ffs-img" src="" alt="Phiếu công thức" class="block shrink-0 rounded-xl shadow-2xl bg-white max-w-none" />
+      </div>
+    </div>
+    <div class="shrink-0 bg-slate-900/95 border-t border-slate-800 px-3 py-2 flex items-center justify-between gap-2 flex-wrap text-white">
+      <div class="flex items-center gap-1.5">
+        <button type="button" id="ffs-prev" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold">◀ Trước</button>
+        <button type="button" id="ffs-next" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold">Sau ▶</button>
+        <button type="button" id="ffs-fit" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 text-[11px] font-bold">Vừa khung</button>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button type="button" id="ffs-dl-one" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold">📥 Tải PNG</button>
+        <button type="button" id="ffs-dl-all" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold">🖼️ Trọn bộ</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== VIEW 1: LOGIN SCREEN ==================== -->
   <div id="view-login" class="min-h-screen relative flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-[#f5f8ff] via-white to-[#eefaf6] overflow-hidden">
     <!-- Subtle Precision Math Grid & Soft Luminous Glows -->
@@ -9433,6 +9466,121 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
         }
       })();
 
+
+      function openFullscreenFormulaViewer(sheet) {
+        const overlay = $('formula-fs-overlay');
+        const imgEl = $('ffs-img');
+        const stage = $('ffs-stage');
+        const imgWrap = $('ffs-img-wrap');
+        if (!overlay || !imgEl || !stage) return false;
+
+        const imgSrc = ALL_FORMULA_IMAGES[sheet.id];
+        if (!imgSrc) return false;
+
+        const sheetGradeNum = String(sheet.grade || '').includes('10') ? '10' : (String(sheet.grade || '').includes('11') ? '11' : '12');
+        const gradeSheets = sheetGradeNum === '10' ? GRADE10_FORMULA_SHEETS : (sheetGradeNum === '11' ? GRADE11_FORMULA_SHEETS : GRADE12_FORMULA_SHEETS);
+        let curIdx = Math.max(0, gradeSheets.findIndex((s) => s.id === sheet.id));
+        let zoomPct = 100;
+        let rotated = false;
+
+        function computeBaseWidth() {
+          const sw = Math.max(280, stage.clientWidth - 12);
+          const sh = Math.max(280, stage.clientHeight - 12);
+          const natW = imgEl.naturalWidth || 1500;
+          const natH = imgEl.naturalHeight || 850;
+          if (!rotated) {
+            const fitScale = Math.min(sw / natW, sh / natH);
+            // On narrow phones (< 640px), default to comfortable readable width (fill width or slightly zoomable)
+            return window.innerWidth < 640 ? Math.max(sw, Math.min(natW, sw * 1.15)) : Math.min(natW, fitScale * natW);
+          } else {
+            // Rotated 90deg: image width maps to screen height, image height maps to screen width
+            const fitScale = Math.min(sh / natW, sw / natH);
+            return fitScale * natW;
+          }
+        }
+
+        function applyTransform() {
+          const baseW = computeBaseWidth();
+          const finalW = Math.round(baseW * (zoomPct / 100));
+          const natW = imgEl.naturalWidth || 1500;
+          const natH = imgEl.naturalHeight || 850;
+          const finalH = Math.round(finalW * (natH / natW));
+
+          imgEl.style.width = finalW + 'px';
+          imgEl.style.height = finalH + 'px';
+          if (rotated) {
+            imgWrap.style.width = finalH + 'px';
+            imgWrap.style.height = finalW + 'px';
+            imgEl.style.transform = 'rotate(90deg)';
+          } else {
+            imgWrap.style.width = finalW + 'px';
+            imgWrap.style.height = finalH + 'px';
+            imgEl.style.transform = 'none';
+          }
+
+          // Align stage cleanly when zoomed bigger than viewport
+          const overflowX = imgWrap.offsetWidth > stage.clientWidth;
+          const overflowY = imgWrap.offsetHeight > stage.clientHeight;
+          stage.classList.toggle('justify-center', !overflowX);
+          stage.classList.toggle('justify-start', overflowX);
+          stage.classList.toggle('items-center', !overflowY);
+          stage.classList.toggle('items-start', overflowY);
+
+          $('ffs-zoom-label').textContent = `${zoomPct}%`;
+        }
+
+        function showSheetAt(idx) {
+          curIdx = (idx + gradeSheets.length) % gradeSheets.length;
+          const cur = gradeSheets[curIdx];
+          $('ffs-sub').textContent = `TOÁN ${sheetGradeNum} (KNTT) • ${cur.chapter || ''}`;
+          $('ffs-title').textContent = cur.title;
+          $('ffs-dl-all').textContent = sheetGradeNum === '10' ? '🖼️ Trọn bộ 27 bài' : (sheetGradeNum === '11' ? '🖼️ Trọn bộ 33 bài' : '🖼️ Trọn bộ 19 bài');
+          imgEl.onload = () => {
+            // On mobile portrait, auto-rotate landscape formula cards for crisp full-screen reading if user hasn't toggled
+            applyTransform();
+          };
+          imgEl.src = ALL_FORMULA_IMAGES[cur.id];
+          if (imgEl.complete) applyTransform();
+        }
+
+        // Default on narrow portrait phone: auto-rotate 90° so wide formula card fills entire phone screen!
+        if (window.innerWidth < 640 && window.innerHeight > window.innerWidth) {
+          rotated = true;
+          zoomPct = 100;
+        } else {
+          rotated = false;
+          zoomPct = 100;
+        }
+        $('ffs-rotate').textContent = rotated ? '↺ Dọc' : '↻ Xoay';
+        $('ffs-rotate').classList.toggle('bg-amber-500', rotated);
+        $('ffs-rotate').classList.toggle('bg-amber-600', !rotated);
+
+        overlay.classList.remove('hidden');
+        showSheetAt(curIdx);
+
+        $('ffs-close').onclick = () => overlay.classList.add('hidden');
+        $('ffs-zoom-in').onclick = () => { zoomPct = Math.min(300, zoomPct + 25); applyTransform(); };
+        $('ffs-zoom-out').onclick = () => { zoomPct = Math.max(60, zoomPct - 25); applyTransform(); };
+        $('ffs-fit').onclick = () => { zoomPct = 100; applyTransform(); stage.scrollTo({ top: 0, left: 0 }); };
+        $('ffs-rotate').onclick = () => {
+          rotated = !rotated;
+          zoomPct = 100;
+          $('ffs-rotate').textContent = rotated ? '↺ Dọc' : '↻ Xoay';
+          applyTransform();
+        };
+        $('ffs-prev').onclick = () => showSheetAt(curIdx - 1);
+        $('ffs-next').onclick = () => showSheetAt(curIdx + 1);
+        $('ffs-dl-one').onclick = () => downloadSingleFormulaSheetPng(gradeSheets[curIdx]);
+        $('ffs-dl-all').onclick = () => downloadGradeFormulaPoster(sheetGradeNum);
+
+        // Double-tap / double-click to toggle zoom 100% <-> 175%
+        imgEl.ondblclick = () => {
+          zoomPct = zoomPct > 110 ? 100 : 175;
+          applyTransform();
+        };
+        return true;
+      }
+
       async function openResourceViewerModal(res) {
         const matchedSim = ALL_GEOGEBRA_SIMS.find((s) => s.id === res.id || (res.simKey && s.simKey === res.simKey));
         const embVid = res.embeddedVideoKey && EMBEDDED_LECTURE_VIDEOS[res.embeddedVideoKey];
@@ -9490,6 +9638,7 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
         }
         const meta = RES_TYPE_META[res.type] || RES_TYPE_META.drive;
         const matchedSheet = ALL_FORMULA_SHEETS.find((s) => s.id === res.sheetId || s.id === res.id);
+        if (matchedSheet && openFullscreenFormulaViewer(matchedSheet)) return;
         const sheetGradeNum = matchedSheet
           ? (String(matchedSheet.grade || '').includes('10') ? '10' : (String(matchedSheet.grade || '').includes('11') ? '11' : '12'))
           : '12';
