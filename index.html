@@ -3450,20 +3450,126 @@ Yêu cầu bắt buộc:
         return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
 
-      function renderMath(targetEl) {
-        if (!targetEl || typeof window.renderMathInElement !== 'function') return;
-        try {
-          window.renderMathInElement(targetEl, {
-            delimiters: [
-              { left: '$$', right: '$$', display: true },
-              { left: '$', right: '$', display: false },
-              { left: '\\(', right: '\\)', display: false },
-              { left: '\\[', right: '\\]', display: true }
-            ],
-            throwOnError: false
-          });
-        } catch (e) {}
+      function texExprToEquationHtml(expr) {
+        let s = String(expr || '').trim();
+        const rep = [
+          [/\\dots|\\ldots|\\cdots/g, '…'],
+          [/\\le(?![a-zA-Z])|\\leq(?![a-zA-Z])/g, '≤'],
+          [/\\ge(?![a-zA-Z])|\\geq(?![a-zA-Z])/g, '≥'],
+          [/\\ne(?![a-zA-Z])|\\neq(?![a-zA-Z])/g, '≠'],
+          [/\\approx/g, '≈'],
+          [/\\pm/g, '±'],
+          [/\\mp/g, '∓'],
+          [/\\times/g, '×'],
+          [/\\cdot/g, '·'],
+          [/\\div/g, '÷'],
+          [/\\infty/g, '∞'],
+          [/\\in(?![a-zA-Z])/g, '∈'],
+          [/\\notin/g, '∉'],
+          [/\\subset/g, '⊂'],
+          [/\\cup/g, '∪'],
+          [/\\cap/g, '∩'],
+          [/\\emptyset|\\varnothing/g, '∅'],
+          [/\\forall/g, '∀'],
+          [/\\exists/g, '∃'],
+          [/\\Rightarrow/g, '⇒'],
+          [/\\Leftrightarrow/g, '⇔'],
+          [/\\rightarrow|\\to(?![a-zA-Z])/g, '→'],
+          [/\\perp/g, '⊥'],
+          [/\\parallel/g, '∥'],
+          [/\\angle/g, '∠'],
+          [/\\triangle/g, '△'],
+          [/\\alpha/g, 'α'],
+          [/\\beta/g, 'β'],
+          [/\\gamma/g, 'γ'],
+          [/\\Delta/g, 'Δ'],
+          [/\\delta/g, 'δ'],
+          [/\\theta/g, 'θ'],
+          [/\\varphi|\\phi/g, 'φ'],
+          [/\\pi/g, 'π'],
+          [/\\sigma/g, 'σ'],
+          [/\\omega/g, 'ω'],
+          [/\\sum/g, '∑'],
+          [/\\int/g, '∫'],
+          [/\\mathbb\{R\}/g, 'ℝ'],
+          [/\\mathbb\{N\}/g, 'ℕ'],
+          [/\\mathbb\{Z\}/g, 'ℤ'],
+          [/\\mathbb\{Q\}/g, 'ℚ'],
+          [/\\left\(/g, '('], [/\\right\)/g, ')'],
+          [/\\left\[/g, '['], [/\\right\]/g, ']'],
+          [/\\left\\\{/g, '{'], [/\\right\\\}/g, '}'],
+          [/\\left\|/g, '|'], [/\\right\|/g, '|'],
+          [/\\text\{([^}]*)\}/g, '$1'],
+          [/\\mathrm\{([^}]*)\}/g, '$1'],
+          [/\\overline\{([^}]*)\}/g, '<span style="text-decoration:overline">$1</span>'],
+          [/\\overrightarrow\{([^}]*)\}/g, '<span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1"><span style="font-size:0.65em;margin-bottom:-0.25em">→</span><span>$1</span></span>'],
+          [/\\vec\{([^}]*)\}/g, '<span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1"><span style="font-size:0.65em;margin-bottom:-0.25em">→</span><span>$1</span></span>'],
+          [/\\sqrt\{([^}]*)\}/g, '√<span style="border-top:1px solid currentColor;padding:0 2px">$1</span>'],
+          [/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '<span style="display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:0.88em;line-height:1.1;margin:0 2px"><span style="border-bottom:1px solid currentColor;padding:0 3px">$1</span><span style="padding:0 3px">$2</span></span>']
+        ];
+        rep.forEach(([re, v]) => { s = s.replace(re, v); });
+        // Subscripts & superscripts
+        s = s.replace(/\_\{([^{}]+)\}/g, '<sub>$1</sub>').replace(/\_([A-Za-z0-9]+)/g, '<sub>$1</sub>');
+        s = s.replace(/\^\{([^{}]+)\}/g, '<sup>$1</sup>').replace(/\^([A-Za-z0-9\*]+)/g, '<sup>$1</sup>');
+        s = s.replace(/\\,|\\;|\\:|\\!/g, ' ');
+        return `<span style="font-family:'Cambria Math','Times New Roman',serif;font-style:italic;letter-spacing:0.01em">${s}</span>`;
       }
+
+      function applyEquationFallback(targetEl) {
+        if (!targetEl) return;
+        const walker = document.createTreeWalker(targetEl, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        let n;
+        while ((n = walker.nextNode())) {
+          if (n.parentElement && ['SCRIPT', 'STYLE', 'TEXTAREA', 'CODE', 'PRE'].includes(n.parentElement.tagName)) continue;
+          if (/(\$\$[\s\S]+?\$\$|\$[^$]+\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\])/.test(n.nodeValue || '')) nodes.push(n);
+        }
+        nodes.forEach((txtNode) => {
+          const raw = txtNode.nodeValue || '';
+          const parts = raw.split(/(\$\$[\s\S]+?\$\$|\$[^$]+\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\])/g);
+          if (parts.length <= 1) return;
+          const frag = document.createDocumentFragment();
+          parts.forEach((part) => {
+            if (!part) return;
+            const mDisplay = part.match(/^\$\$([\s\S]+)\$\$$/) || part.match(/^\\\[([\s\S]+)\\\]$/);
+            const mInline = part.match(/^\$([^$]+)\$$/) || part.match(/^\\\(([\s\S]+)\\\)$/);
+            if (mDisplay) {
+              const div = document.createElement('div');
+              div.style.cssText = 'text-align:center;margin:6px 0;font-size:1.05em;';
+              div.innerHTML = texExprToEquationHtml(mDisplay[1]);
+              frag.appendChild(div);
+            } else if (mInline) {
+              const sp = document.createElement('span');
+              sp.innerHTML = texExprToEquationHtml(mInline[1]);
+              frag.appendChild(sp);
+            } else {
+              frag.appendChild(document.createTextNode(part));
+            }
+          });
+          txtNode.parentNode?.replaceChild(frag, txtNode);
+        });
+      }
+
+      function renderMath(targetEl) {
+        if (!targetEl) return;
+        if (typeof window.renderMathInElement === 'function') {
+          try {
+            window.renderMathInElement(targetEl, {
+              delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '$', right: '$', display: false },
+                { left: '\\(', right: '\\)', display: false },
+                { left: '\\[', right: '\\]', display: true }
+              ],
+              throwOnError: false,
+              strict: false
+            });
+            return;
+          } catch (e) {}
+        }
+        applyEquationFallback(targetEl);
+      }
+      function renderMath(targetEl) { return renderMath(targetEl); }
 
       function showToast(msg, type = 'info') {
         const colors = { success: 'bg-emerald-600 text-white', error: 'bg-rose-600 text-white', warning: 'bg-amber-500 text-white', info: 'bg-slate-900 text-white' };
@@ -5809,7 +5915,7 @@ Mọi công thức viết bằng LaTeX chuẩn trong $...$ (tự kiểm tra tín
           const isHeader = /^(?:PHẦN\s*[IVX1-4]|Câu\s*\d+|Bài\s*\d+)/i.test(t);
           return `<div class="${isHeader ? 'font-semibold text-blue-900' : 'text-slate-700'}">${escapeHtml(t)}</div>`;
         }).join('');
-        renderMathInEl(box);
+        renderMath(box);
       }
 
       if ($('btn-preview-raw-katex')) {
@@ -12211,7 +12317,7 @@ Câu gốc: ${JSON.stringify(q)}`;
               <button type="button" data-proj-idx="${idx}" class="dash-proj-q text-left text-[11px] font-bold text-blue-700 hover:underline">Chiếu câu này trên bảng →</button>
             </div>
           `).join('');
-          renderMathInEl(list);
+          renderMath(list);
           list.querySelectorAll('.dash-proj-q').forEach((b) => b.addEventListener('click', () => openClassroomProjector(exam, Number(b.dataset.projIdx) || 0)));
           return;
         }
@@ -12231,7 +12337,7 @@ Câu gốc: ${JSON.stringify(q)}`;
             </div>
           `;
         }).join('');
-        renderMathInEl(list);
+        renderMath(list);
         list.querySelectorAll('.dash-proj-q').forEach((b) => b.addEventListener('click', () => openClassroomProjector(exam, Number(b.dataset.projIdx) || 0)));
       }
 
@@ -12312,7 +12418,7 @@ Câu gốc: ${JSON.stringify(q)}`;
         }
         bodyHtml += '</div>';
         $('proj-body').innerHTML = bodyHtml;
-        renderMathInEl($('proj-body'));
+        renderMath($('proj-body'));
 
         $('proj-dots').innerHTML = exam.questions.map((_, i) => `
           <button type="button" data-pdot="${i}" class="w-7 h-7 rounded-lg text-[11px] font-bold transition ${i === idx ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-400 hover:bg-slate-700'}">${i + 1}</button>
@@ -12844,7 +12950,7 @@ Trả về DUY NHẤT JSON: [{"p1":[...], "p2":[...], "p3":[...]}]`;
             <div id="arena-feedback" class="hidden p-3.5 rounded-xl text-xs space-y-1.5"></div>
           </div>
         `;
-        renderMathInEl(stage);
+        renderMath(stage);
 
         const handleAnswer = (isCorrect, correctLabel) => {
           const fb = $('arena-feedback');
@@ -12863,7 +12969,7 @@ Trả về DUY NHẤT JSON: [{"p1":[...], "p2":[...], "p3":[...]}]`;
             fb.className = 'p-3.5 rounded-xl text-xs space-y-1.5 bg-rose-50 border border-rose-200 text-rose-900';
             fb.innerHTML = `<div class="font-extrabold">✕ Chưa chính xác — Đáp án đúng: ${escapeHtml(correctLabel)}</div><div>${escapeHtml(q.explanation || '')}</div><button id="btn-arena-next" type="button" class="mt-2 px-4 py-1.5 rounded-lg bg-slate-800 text-white font-bold">Câu tiếp theo →</button>`;
           }
-          renderMathInEl(fb);
+          renderMath(fb);
           $('btn-arena-next').addEventListener('click', () => { activeSprint.idx++; renderActiveSprintQuestion(); });
         };
 
