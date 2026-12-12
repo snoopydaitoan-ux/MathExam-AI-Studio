@@ -3569,7 +3569,13 @@ Yêu cầu bắt buộc:
         }
         applyEquationFallback(targetEl);
       }
-      function renderMath(targetEl) { return renderMath(targetEl); }
+      window.addEventListener('load', () => {
+        if (typeof window.renderMathInElement === 'function') {
+          document.querySelectorAll('#proj-body, #take-questions-container, #draft-questions-list, #modal-body').forEach((el) => {
+            if (el && !el.closest('.hidden')) renderMath(el);
+          });
+        }
+      });
 
       function showToast(msg, type = 'info') {
         const colors = { success: 'bg-emerald-600 text-white', error: 'bg-rose-600 text-white', warning: 'bg-amber-500 text-white', info: 'bg-slate-900 text-white' };
