@@ -1885,7 +1885,7 @@ Lời giải: $y'=3x^2-3=0 \Rightarrow x=1$. So sánh $y(0)=1, y(1)=-1, y(2)=3 \
               Ghi nhớ công thức Toán THPT 10–11–12 • 0 tốn API
             </div>
             <h1 class="text-2xl font-extrabold">Thẻ ghi nhớ công thức Toán (Flashcards)</h1>
-            <p class="text-xs sm:text-sm text-indigo-100 mt-1">Bấm vào thẻ để lật xem công thức chuẩn KaTeX, điều kiện áp dụng và ví dụ nhanh. Tự động ưu tiên chuyên đề hay sai!</p>
+            <p class="text-xs sm:text-sm text-indigo-100 mt-1">Bấm vào thẻ để lật xem ảnh phiếu công thức chuẩn SGK Kết nối tri thức (không lỗi ký hiệu Toán) — đủ 79 bài Toán 10–11–12!</p>
           </div>
           <div class="bg-white/15 backdrop-blur rounded-2xl px-4 py-2.5 text-center border border-white/25 shrink-0">
             <div class="text-[10px] uppercase font-bold text-indigo-100">Đã thuộc</div>
@@ -1897,10 +1897,10 @@ Lời giải: $y'=3x^2-3=0 \Rightarrow x=1$. So sánh $y(0)=1, y(1)=-1, y(2)=3 \
           <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
             <div class="flex items-center gap-2 flex-wrap">
               <select id="fc-grade-filter" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 outline-none">
-                <option value="ALL">Tất cả khối (10–11–12)</option>
-                <option value="12">Toán Lớp 12</option>
-                <option value="11">Toán Lớp 11</option>
-                <option value="10">Toán Lớp 10</option>
+                <option value="ALL">Tất cả khối (79 bài)</option>
+                <option value="12">Toán Lớp 12 (19 bài)</option>
+                <option value="11">Toán Lớp 11 (33 bài)</option>
+                <option value="10">Toán Lớp 10 (27 bài)</option>
               </select>
               <select id="fc-mode-filter" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 outline-none">
                 <option value="all">Tất cả thẻ</option>
@@ -1908,10 +1908,21 @@ Lời giải: $y'=3x^2-3=0 \Rightarrow x=1$. So sánh $y(0)=1, y(1)=-1, y(2)=3 \
                 <option value="unmastered">Thẻ chưa thuộc</option>
               </select>
             </div>
-            <div id="fc-index-label" class="text-xs font-bold text-slate-500">Thẻ 1 / 1</div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <div class="inline-flex items-center gap-1 bg-slate-100 border border-slate-200 rounded-xl p-1">
+                <button id="fc-zoom-out" type="button" title="Thu nhỏ thẻ" class="w-7 h-7 rounded-lg bg-white hover:bg-slate-200 text-slate-700 font-extrabold text-sm flex items-center justify-center shadow-sm transition">−</button>
+                <span id="fc-zoom-label" class="px-1.5 text-[11px] font-mono font-bold text-slate-700 min-w-[42px] text-center">100%</span>
+                <button id="fc-zoom-in" type="button" title="Phóng to thẻ" class="w-7 h-7 rounded-lg bg-white hover:bg-slate-200 text-slate-700 font-extrabold text-sm flex items-center justify-center shadow-sm transition">+</button>
+                <button id="fc-zoom-reset" type="button" title="Đặt lại 100%" class="px-2 h-7 rounded-lg bg-white hover:bg-slate-200 text-slate-600 font-bold text-[11px] shadow-sm transition">100%</button>
+                <button id="fc-fullscreen-btn" type="button" title="Mở rộng toàn màn hình" class="px-2.5 h-7 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[11px] shadow-sm transition">⛶ Phóng rộng</button>
+              </div>
+              <div id="fc-index-label" class="text-xs font-bold text-slate-500">Thẻ 1 / 1</div>
+            </div>
           </div>
 
-          <div id="fc-card-stage" class="max-w-2xl mx-auto"></div>
+          <div id="fc-card-viewport" class="w-full overflow-x-auto py-1">
+            <div id="fc-card-stage" class="max-w-2xl mx-auto transition-all duration-200"></div>
+          </div>
 
           <div class="max-w-2xl mx-auto flex items-center justify-between gap-3 flex-wrap pt-2">
             <button id="fc-prev-btn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">← Thẻ trước</button>
@@ -3484,7 +3495,7 @@ Yêu cầu bắt buộc:
         }
         if (window.lucide) lucide.createIcons();
       }
-      function closeModal() { if (window._ggbRafId) { cancelAnimationFrame(window._ggbRafId); window._ggbRafId = null; } if (window._ggbRecorder && window._ggbRecorder.state === 'recording') { try { window._ggbRecorder.stop(); } catch (e) {} } if (window._ggbRecTimer) { clearInterval(window._ggbRecTimer); window._ggbRecTimer = null; } const mv = $('modal-body')?.querySelector('video'); if (mv) { try { mv.pause(); } catch (e) {} } $('modal-overlay').classList.add('hidden'); }
+      function closeModal() { if (typeof fcState !== 'undefined') fcState.fullscreen = false; if (window._ggbRafId) { cancelAnimationFrame(window._ggbRafId); window._ggbRafId = null; } if (window._ggbRecorder && window._ggbRecorder.state === 'recording') { try { window._ggbRecorder.stop(); } catch (e) {} } if (window._ggbRecTimer) { clearInterval(window._ggbRecTimer); window._ggbRecTimer = null; } const mv = $('modal-body')?.querySelector('video'); if (mv) { try { mv.pause(); } catch (e) {} } $('modal-overlay').classList.add('hidden'); }
       $('modal-close-btn').addEventListener('click', closeModal);
       $('modal-overlay').addEventListener('click', (e) => { if (e.target === $('modal-overlay')) closeModal(); });
 
@@ -12546,26 +12557,24 @@ Trả về DUY NHẤT JSON: [{"p1":[...], "p2":[...], "p3":[...]}]`;
       }
       if ($('an-progress-target')) $('an-progress-target').addEventListener('change', renderAnalyticsProgressChart);
 
-      // --- 2. MATH FORMULA FLASHCARDS (0 API) ---
-      const MATH_FLASHCARDS = [
-        { id: 'fc1', grade: '12', topic: 'Ứng dụng đạo hàm', title: 'Điều kiện đơn điệu trên khoảng K', formula: '$f\'(x) \\ge 0\\; \\forall x \\in K$ (dấu $=$ chỉ xảy ra tại hữu hạn điểm) $\\Rightarrow$ hàm số đồng biến trên $K$.', note: 'Với hàm phân thức bậc nhất $y=\\frac{ax+b}{cx+d}$, đồng biến trên từng khoảng xác định khi $ad-bc > 0$.' },
-        { id: 'fc2', grade: '12', topic: 'Ứng dụng đạo hàm', title: 'Tiệm cận ngang & Tiệm cận đứng', formula: '$\\lim_{x\\to \\pm\\infty} f(x) = y_0 \\Rightarrow y=y_0$ là TCN. $\\lim_{x\\to x_0^\\pm} f(x) = \\pm\\infty \\Rightarrow x=x_0$ là TCĐ.', note: 'Tiệm cận xiên $y=ax+b$: $a=\\lim_{x\\to\\pm\\infty}\\frac{f(x)}{x}$, $b=\\lim_{x\\to\\pm\\infty}[f(x)-ax]$.' },
-        { id: 'fc3', grade: '12', topic: 'Nguyên hàm - Tích phân', title: 'Bảng nguyên hàm cơ bản hay thi', formula: '$\\int x^\\alpha dx = \\frac{x^{\\alpha+1}}{\\alpha+1}+C\\;(\\alpha\\ne -1)$; $\\int \\frac{dx}{x} = \\ln|x|+C$; $\\int e^{ax+b}dx = \\frac{1}{a}e^{ax+b}+C$.', note: 'Đừng quên trị tuyệt đối trong $\\ln|x|$ và hệ số $\\frac{1}{a}$ khi đổi biến tuyến tính.' },
-        { id: 'fc4', grade: '12', topic: 'Nguyên hàm - Tích phân', title: 'Diện tích hình phẳng & Thể tích tròn xoay', formula: '$S = \\int_a^b |f(x)-g(x)|dx$; $V_{Ox} = \\pi\\int_a^b [f(x)]^2 dx$.', note: 'Thể tích tròn xoay luôn có nhân tử $\\pi$ và bình phương hàm số!' },
-        { id: 'fc5', grade: '12', topic: 'Phương pháp tọa độ Oxyz', title: 'Khoảng cách từ điểm đến mặt phẳng', formula: '$d(M_0,(P)) = \\frac{|Ax_0+By_0+Cz_0+D|}{\\sqrt{A^2+B^2+C^2}}$ với $(P): Ax+By+Cz+D=0$.', note: 'Vectơ pháp tuyến của $(P)$ là $\\vec{n}=(A;B;C)$.' },
-        { id: 'fc6', grade: '12', topic: 'Phương pháp tọa độ Oxyz', title: 'Phương trình mặt cầu tâm I(a;b;c)', formula: '$(x-a)^2+(y-b)^2+(z-c)^2 = R^2$ hoặc $x^2+y^2+z^2-2ax-2by-2cz+d=0$.', note: 'Bán kính $R = \\sqrt{a^2+b^2+c^2-d}$ với điều kiện $a^2+b^2+c^2-d > 0$.' },
-        { id: 'fc7', grade: '12', topic: 'Xác suất & Thống kê', title: 'Xác suất có điều kiện & Công thức Bayes', formula: '$P(A|B) = \\frac{P(A\\cap B)}{P(B)}$; $P(A|B) = \\frac{P(A)P(B|A)}{P(A)P(B|A)+P(\\overline{A})P(B|\\overline{A})}$.', note: 'Dùng công thức xác suất toàn phần ở mẫu số khi phân hoạch theo $A$ và $\\overline{A}$.' },
-        { id: 'fc8', grade: '12', topic: 'Xác suất & Thống kê', title: 'Phương sai & Độ lệch chuẩn mẫu ghép nhóm', formula: '$s^2 = \\frac{1}{n}\\sum n_i(c_i - \\overline{x})^2$, độ lệch chuẩn $s = \\sqrt{s^2}$.', note: '$c_i = \\frac{a_i+b_i}{2}$ là giá trị đại diện của nhóm $[a_i;b_i)$.' },
-        { id: 'fc9', grade: '11', topic: 'Hàm số mũ & Lôgarit', title: 'Quy tắc biến đổi Lôgarit', formula: '$\\log_a(bc)=\\log_a b+\\log_a c$; $\\log_a(b^\\alpha)=\\alpha\\log_a b$; $\\log_{a^\\beta} b = \\frac{1}{\\beta}\\log_a b$.', note: 'Điều kiện xác định: cơ số $0<a\\ne 1$, biểu thức dưới dấu log phải dương ($b>0$).' },
-        { id: 'fc10', grade: '11', topic: 'Hàm số & Phương trình lượng giác', title: 'Công thức nhân đôi & Hạ bậc', formula: '$\\sin 2x = 2\\sin x\\cos x$; $\\cos 2x = \\cos^2 x - \\sin^2 x = 2\\cos^2 x - 1 = 1 - 2\\sin^2 x$.', note: 'Hạ bậc: $\\cos^2 x = \\frac{1+\\cos 2x}{2}$, $\\sin^2 x = \\frac{1-\\cos 2x}{2}$.' },
-        { id: 'fc11', grade: '11', topic: 'Dãy số & Giới hạn', title: 'Cấp số cộng & Cấp số nhân', formula: 'CSC: $u_n = u_1+(n-1)d$, $S_n = \\frac{n(u_1+u_n)}{2}$. CSN: $u_n = u_1 q^{n-1}$, $S_n = u_1\\frac{1-q^n}{1-q}$.', note: 'Tổng CSN lùi vô hạn ($|q|<1$): $S = \\frac{u_1}{1-q}$.' },
-        { id: 'fc12', grade: '11', topic: 'Hình học không gian', title: 'Thể tích khối chóp & Khối lăng trụ', formula: '$V_{\\text{chóp}} = \\frac{1}{3}B\\cdot h$; $V_{\\text{lăng trụ}} = B\\cdot h$; $V_{\\text{chóp cụt}} = \\frac{h}{3}(B+B\'+\\sqrt{BB\'})$.', note: 'Nhớ hệ số $\\frac{1}{3}$ cho khối chóp và khối nón!' },
-        { id: 'fc13', grade: '10', topic: 'Đại số & Hình học phẳng', title: 'Định lí Côsin & Định lí Sin trong tam giác', formula: '$a^2 = b^2+c^2-2bc\\cos A$; $\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C}=2R$.', note: 'Diện tích tam giác: $S = \\frac{1}{2}bc\\sin A = \\frac{abc}{4R} = pr = \\sqrt{p(p-a)(p-b)(p-c)}$.' },
-        { id: 'fc14', grade: '10', topic: 'Đại số & Hình học phẳng', title: 'Dấu tam thức bậc hai $f(x)=ax^2+bx+c$', formula: 'Nếu $\\Delta < 0$: $f(x)$ luôn cùng dấu với $a$ ($\\forall x\\in\\mathbb{R}$). Nếu $\\Delta > 0$: trong trái ngoài cùng.', note: 'Điều kiện $ax^2+bx+c > 0\\;\\forall x\\in\\mathbb{R}$ là $a>0$ và $\\Delta < 0$.' }
-      ];
+      // --- 2. MATH FORMULA FLASHCARDS (79 BÀI CHUẨN ẢNH SGK KNTT — 0 API) ---
+      const MATH_FLASHCARDS = ALL_FORMULA_SHEETS.map((sh) => {
+        const gStr = String(sh.grade || 'Toán 12');
+        const gNum = gStr.includes('10') ? '10' : (gStr.includes('11') ? '11' : '12');
+        return {
+          id: sh.id,
+          grade: gNum,
+          gradeLabel: gStr,
+          lesson: sh.lesson,
+          topic: sh.chapter,
+          title: sh.title,
+          tip: sh.tip,
+          sheet: sh
+        };
+      });
 
       if (!state.flashcardMastery) state.flashcardMastery = {};
-      let fcState = { idx: 0, flipped: false, list: MATH_FLASHCARDS.slice() };
+      let fcState = { idx: 0, flipped: false, zoom: 100, fullscreen: false, list: MATH_FLASHCARDS.slice() };
 
       if ($('s-nav-flashcards')) {
         $('s-nav-flashcards').addEventListener('click', () => {
@@ -12586,6 +12595,46 @@ Trả về DUY NHẤT JSON: [{"p1":[...], "p2":[...], "p3":[...]}]`;
         });
       }
 
+      function buildFlashcardMarkup(card, zScale, isFullscreen) {
+        const isKnown = !!state.flashcardMastery[card.id];
+        const imgSrc = ALL_FORMULA_IMAGES[card.id] || '';
+        const padPx = Math.round((isFullscreen ? 24 : 20) * Math.min(1.25, zScale));
+        const minH = Math.round((isFullscreen ? 320 : 240) * Math.min(1.2, zScale));
+        const titleSize = (1.30 * Math.min(1.35, zScale)).toFixed(2);
+        const dlBtnId = isFullscreen ? 'fc-fs-dl-img' : 'fc-dl-img';
+        const badgeTone = card.grade === '12'
+          ? 'bg-blue-100 text-blue-800'
+          : (card.grade === '11' ? 'bg-indigo-100 text-indigo-800' : 'bg-teal-100 text-teal-800');
+
+        return `
+          <div id="${isFullscreen ? 'fc-fs-flip-box' : 'fc-flip-box'}" style="padding:${padPx}px; min-height:${minH}px;" class="cursor-pointer select-none rounded-3xl border-2 ${fcState.flipped ? 'border-indigo-400 bg-gradient-to-br from-slate-50 via-white to-indigo-50/40' : 'border-slate-200 bg-white hover:border-blue-300'} shadow-md flex flex-col justify-between transition-all gap-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="px-2.5 py-1 rounded-lg ${badgeTone} text-[11px] font-bold">Toán ${card.grade} • ${escapeHtml(card.topic)}</span>
+              <div class="flex items-center gap-2">
+                ${fcState.flipped && imgSrc ? `<button type="button" id="${dlBtnId}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-sm transition">📥 Tải ảnh (.PNG)</button>` : ''}
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isKnown ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">${isKnown ? '✓ Đã thuộc' : 'Đang ôn'}</span>
+              </div>
+            </div>
+            ${!fcState.flipped ? `
+              <div class="my-8 text-center space-y-3 px-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Mặt trước — Nhẩm lại công thức trọng tâm</div>
+                <div style="font-size:${titleSize}rem; line-height:1.35;" class="font-extrabold text-slate-900">${escapeHtml(card.title)}</div>
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-semibold">SGK Kết nối tri thức với cuộc sống (GDPT 2018)</div>
+              </div>
+            ` : `
+              <div class="space-y-2">
+                <div class="text-center text-[11px] font-bold uppercase tracking-wider text-indigo-600">Mặt sau — Phiếu công thức chuẩn SGK</div>
+                ${imgSrc
+                  ? `<div class="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm"><img src="${imgSrc}" alt="${escapeHtml(card.title)}" class="w-full h-auto block" /></div>`
+                  : `<div class="p-4 text-sm text-slate-600 text-center">${escapeHtml(card.title)}</div>`
+                }
+              </div>
+            `}
+            <div class="text-center text-[11px] font-semibold text-blue-600">Bấm vào thẻ để lật ${fcState.flipped ? 'về mặt trước' : 'xem ảnh phiếu công thức'} ↻</div>
+          </div>
+        `;
+      }
+
       function renderStudentFlashcards() {
         fcState.list = getFilteredFlashcards();
         if (!fcState.list.length) fcState.list = MATH_FLASHCARDS.slice();
@@ -12594,34 +12643,79 @@ Trả về DUY NHẤT JSON: [{"p1":[...], "p2":[...], "p3":[...]}]`;
         const masteredCnt = MATH_FLASHCARDS.filter((c) => state.flashcardMastery[c.id]).length;
         if ($('fc-mastered-count')) $('fc-mastered-count').textContent = `${masteredCnt} / ${MATH_FLASHCARDS.length}`;
         if ($('fc-index-label')) $('fc-index-label').textContent = `Thẻ ${fcState.idx + 1} / ${fcState.list.length}`;
+        if ($('fc-zoom-label')) $('fc-zoom-label').textContent = `${fcState.zoom}%`;
 
         const card = fcState.list[fcState.idx];
         const stage = $('fc-card-stage');
         if (!stage || !card) return;
-        const isKnown = !!state.flashcardMastery[card.id];
 
-        stage.innerHTML = `
-          <div id="fc-flip-box" class="cursor-pointer select-none rounded-3xl border-2 ${fcState.flipped ? 'border-indigo-400 bg-gradient-to-br from-indigo-50 via-white to-blue-50' : 'border-slate-200 bg-white hover:border-blue-300'} p-8 min-h-[240px] shadow-md flex flex-col justify-between transition-all">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800 text-[11px] font-bold">Toán ${card.grade} • ${escapeHtml(card.topic)}</span>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isKnown ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">${isKnown ? '✓ Đã thuộc' : 'Đang ôn'}</span>
+        const zScale = fcState.zoom / 100;
+        const maxW = Math.round(780 * Math.max(0.75, zScale));
+        stage.style.maxWidth = maxW + 'px';
+        stage.innerHTML = buildFlashcardMarkup(card, zScale, false);
+        if ($('fc-dl-img')) {
+          $('fc-dl-img').addEventListener('click', (e) => {
+            e.stopPropagation();
+            downloadSingleFormulaSheetPng({ ...card.sheet, grade: card.gradeLabel });
+          });
+        }
+        if ($('fc-flip-box')) {
+          $('fc-flip-box').addEventListener('click', () => { fcState.flipped = !fcState.flipped; renderStudentFlashcards(); });
+        }
+
+        if (fcState.fullscreen) {
+          renderFullscreenFlashcardModal();
+        }
+      }
+
+      function renderFullscreenFlashcardModal() {
+        const card = fcState.list[fcState.idx];
+        if (!card) return;
+        const zScale = Math.max(1.0, fcState.zoom / 100);
+        const bodyHtml = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap pb-2 border-b border-slate-200">
+              <div class="inline-flex items-center gap-1 bg-slate-100 border border-slate-200 rounded-xl p-1">
+                <button id="fc-fs-zoom-out" type="button" class="w-8 h-8 rounded-lg bg-white hover:bg-slate-200 text-slate-700 font-extrabold text-sm flex items-center justify-center shadow-sm">−</button>
+                <span id="fc-fs-zoom-label" class="px-2 text-xs font-mono font-bold text-slate-700 min-w-[48px] text-center">${fcState.zoom}%</span>
+                <button id="fc-fs-zoom-in" type="button" class="w-8 h-8 rounded-lg bg-white hover:bg-slate-200 text-slate-700 font-extrabold text-sm flex items-center justify-center shadow-sm">+</button>
+                <button id="fc-fs-zoom-reset" type="button" class="px-2.5 h-8 rounded-lg bg-white hover:bg-slate-200 text-slate-600 font-bold text-xs shadow-sm">100%</button>
+              </div>
+              <span class="text-xs font-bold text-slate-500">Thẻ ${fcState.idx + 1} / ${fcState.list.length}</span>
             </div>
-            <div class="my-6 text-center space-y-3">
-              ${!fcState.flipped ? `
-                <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Mặt trước — Nhẩm lại công thức</div>
-                <div class="text-xl sm:text-2xl font-extrabold text-slate-900">${escapeHtml(card.title)}</div>
-              ` : `
-                <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">Mặt sau — Công thức &amp; Lưu ý</div>
-                <div class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">${escapeHtml(card.formula)}</div>
-                <div class="text-xs text-slate-600 bg-white/80 p-3 rounded-xl border border-indigo-100">${escapeHtml(card.note)}</div>
-              `}
+            <div id="fc-fs-stage" class="w-full overflow-auto max-h-[68vh]">
+              ${buildFlashcardMarkup(card, zScale, true)}
             </div>
-            <div class="text-center text-[11px] font-semibold text-blue-600">Bấm vào thẻ để lật ${fcState.flipped ? 'về mặt trước' : 'xem công thức'} ↻</div>
+            <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
+              <button id="fc-fs-prev" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">← Thẻ trước</button>
+              <button id="fc-fs-known" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">✓ Đã thuộc thẻ này</button>
+              <button id="fc-fs-next" type="button" class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold">Thẻ tiếp →</button>
+            </div>
           </div>
         `;
-        renderMathInEl(stage);
-        $('fc-flip-box').addEventListener('click', () => { fcState.flipped = !fcState.flipped; renderStudentFlashcards(); });
+        openModal('Thẻ công thức Toán (Chế độ phóng rộng)', bodyHtml, [{ label: 'Thu về khung chính', variant: 'secondary', onClick: () => { fcState.fullscreen = false; closeModal(); renderStudentFlashcards(); } }]);
+        if ($('fc-fs-dl-img')) {
+          $('fc-fs-dl-img').onclick = (e) => {
+            e.stopPropagation();
+            downloadSingleFormulaSheetPng({ ...card.sheet, grade: card.gradeLabel });
+          };
+        }
+        if ($('fc-fs-flip-box')) $('fc-fs-flip-box').onclick = () => { fcState.flipped = !fcState.flipped; renderStudentFlashcards(); };
+        if ($('fc-fs-zoom-in')) $('fc-fs-zoom-in').onclick = () => { fcState.zoom = Math.min(190, fcState.zoom + 15); renderStudentFlashcards(); };
+        if ($('fc-fs-zoom-out')) $('fc-fs-zoom-out').onclick = () => { fcState.zoom = Math.max(70, fcState.zoom - 15); renderStudentFlashcards(); };
+        if ($('fc-fs-zoom-reset')) $('fc-fs-zoom-reset').onclick = () => { fcState.zoom = 100; renderStudentFlashcards(); };
+        if ($('fc-fs-prev')) $('fc-fs-prev').onclick = () => { fcState.idx = (fcState.idx - 1 + fcState.list.length) % fcState.list.length; fcState.flipped = false; renderStudentFlashcards(); };
+        if ($('fc-fs-next')) $('fc-fs-next').onclick = () => { fcState.idx = (fcState.idx + 1) % fcState.list.length; fcState.flipped = false; renderStudentFlashcards(); };
+        if ($('fc-fs-known')) $('fc-fs-known').onclick = () => {
+          const c = fcState.list[fcState.idx];
+          if (c) { state.flashcardMastery[c.id] = true; saveState(); fcState.idx = (fcState.idx + 1) % fcState.list.length; fcState.flipped = false; renderStudentFlashcards(); }
+        };
       }
+
+      if ($('fc-zoom-in')) $('fc-zoom-in').addEventListener('click', () => { fcState.zoom = Math.min(190, fcState.zoom + 15); renderStudentFlashcards(); });
+      if ($('fc-zoom-out')) $('fc-zoom-out').addEventListener('click', () => { fcState.zoom = Math.max(70, fcState.zoom - 15); renderStudentFlashcards(); });
+      if ($('fc-zoom-reset')) $('fc-zoom-reset').addEventListener('click', () => { fcState.zoom = 100; renderStudentFlashcards(); });
+      if ($('fc-fullscreen-btn')) $('fc-fullscreen-btn').addEventListener('click', () => { fcState.fullscreen = true; renderFullscreenFlashcardModal(); });
 
       if ($('fc-grade-filter')) $('fc-grade-filter').addEventListener('change', () => { fcState.idx = 0; fcState.flipped = false; renderStudentFlashcards(); });
       if ($('fc-mode-filter')) $('fc-mode-filter').addEventListener('change', () => { fcState.idx = 0; fcState.flipped = false; renderStudentFlashcards(); });
