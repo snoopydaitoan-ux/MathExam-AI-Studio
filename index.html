@@ -361,7 +361,7 @@
 
       <!-- Login Form -->
       <form id="login-form" class="space-y-2.5 sm:space-y-4">
-        <div>
+        <div id="login-username-wrap">
           <label for="login-username" id="login-user-label" class="block text-[11px] sm:text-xs font-bold text-slate-700 mb-1 sm:mb-1.5">Tài khoản giáo viên</label>
           <div class="relative">
             <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -369,18 +369,23 @@
           </div>
         </div>
 
-        <div id="login-student-extra" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="login-fullname" class="block text-xs font-bold text-slate-700 mb-1.5">Họ và tên</label>
-            <input id="login-fullname" type="text" value="Nguyễn Minh Khôi" placeholder="VD: Nguyễn Minh Khôi" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100/70 border border-transparent focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15 outline-none text-sm transition" />
+        <div id="login-student-extra" class="hidden space-y-2.5">
+          <div class="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-800">
+            ✓ Học sinh chỉ cần nhập <strong>Họ và tên</strong> + <strong>Lớp</strong> để vào thi ngay (không cần mật khẩu).
           </div>
-          <div>
-            <label for="login-class" class="block text-xs font-bold text-slate-700 mb-1.5">Lớp</label>
-            <input id="login-class" type="text" value="12A1" placeholder="VD: 12A1" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100/70 border border-transparent focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15 outline-none text-sm transition" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="login-fullname" class="block text-xs font-bold text-slate-700 mb-1.5">Tên học sinh *</label>
+              <input id="login-fullname" type="text" value="Nguyễn Minh Khôi" placeholder="VD: Nguyễn Minh Khôi" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100/70 border border-transparent focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15 outline-none text-sm font-medium transition" />
+            </div>
+            <div>
+              <label for="login-class" class="block text-xs font-bold text-slate-700 mb-1.5">Lớp *</label>
+              <input id="login-class" type="text" value="12A1" placeholder="VD: 12A1" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100/70 border border-transparent focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15 outline-none text-sm font-semibold uppercase transition" />
+            </div>
           </div>
         </div>
 
-        <div>
+        <div id="login-password-wrap">
           <label for="login-password" class="block text-[11px] sm:text-xs font-bold text-slate-700 mb-1 sm:mb-1.5">Mật khẩu</label>
           <div class="relative">
             <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -1205,11 +1210,9 @@ Lời giải: $y'=3x^2-3=0 \Rightarrow x=1$. So sánh $y(0)=1, y(1)=-1, y(2)=3 \
             <span id="stu-kpi-summary" class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold">0 lớp • 0 học sinh</span>
           </div>
           <form id="form-add-student" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-            <input id="stu-in-class" type="text" required placeholder="Lớp (VD: 12A1) *" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-200 focus:border-blue-500 text-xs font-semibold uppercase outline-none" />
+            <input id="stu-in-class" type="text" required placeholder="Lớp (VD: 12A1) *" class="sm:col-span-3 px-3 py-2 rounded-xl border border-slate-200 focus:border-blue-500 text-xs font-semibold uppercase outline-none" />
             <input id="stu-in-code" type="text" placeholder="Mã HS (tự sinh)" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-200 focus:border-blue-500 text-xs font-mono outline-none" />
-            <input id="stu-in-name" type="text" required placeholder="Họ và tên học sinh *" class="sm:col-span-3 px-3 py-2 rounded-xl border border-slate-200 focus:border-blue-500 text-xs font-medium outline-none" />
-            <input id="stu-in-user" type="text" placeholder="Tài khoản (tự sinh)" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-200 focus:border-blue-500 text-xs font-mono outline-none" />
-            <input id="stu-in-pass" type="text" value="123456" placeholder="Mật khẩu" class="sm:col-span-1 px-2.5 py-2 rounded-xl border border-slate-200 focus:border-blue-500 text-xs font-mono outline-none" />
+            <input id="stu-in-name" type="text" required placeholder="Họ và tên học sinh *" class="sm:col-span-5 px-3 py-2 rounded-xl border border-slate-200 focus:border-blue-500 text-xs font-medium outline-none" />
             <button type="submit" class="sm:col-span-2 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">+ Thêm học sinh</button>
           </form>
         </div>
@@ -1225,6 +1228,11 @@ Lời giải: $y'=3x^2-3=0 \Rightarrow x=1$. So sánh $y(0)=1, y(1)=-1, y(2)=3 \
               <span id="stu-filter-count" class="text-xs font-semibold text-slate-500">0 học sinh</span>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
+              <span id="stu-save-status" class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">✓ Đã lưu</span>
+              <button id="btn-save-students-list" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold shadow-sm transition">
+                <i data-lucide="save" class="w-3.5 h-3.5"></i>
+                Lưu danh sách
+              </button>
               <button id="btn-export-stu-xlsx" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
                 <i data-lucide="download" class="w-3.5 h-3.5"></i>
                 Xuất Excel (.xlsx)
@@ -1248,7 +1256,7 @@ Lời giải: $y'=3x^2-3=0 \Rightarrow x=1$. So sánh $y(0)=1, y(1)=-1, y(2)=3 \
                   <th class="px-4 py-3 font-semibold">Mã HS</th>
                   <th class="px-4 py-3 font-semibold">Họ và tên</th>
                   <th class="px-4 py-3 font-semibold">Lớp</th>
-                  <th class="px-4 py-3 font-semibold">Tài khoản / Mật khẩu</th>
+                  <th class="px-4 py-3 font-semibold">Quyền vào thi</th>
                   <th class="px-4 py-3 font-semibold text-right">Thao tác</th>
                 </tr>
               </thead>
@@ -3385,6 +3393,7 @@ Yêu cầu bắt buộc:
           settings: state.settings,
           teacherAccounts: state.teacherAccounts,
           students: state.students,
+          studentsCustomSaved: state.studentsCustomSaved === true,
           resources: state.resources,
           mistakes: state.mistakes,
           questionBank: state.questionBank
@@ -3421,7 +3430,7 @@ Yêu cầu bắt buộc:
         submissions: initialSubs,
         settings: stored && stored.settings ? { ...DEFAULT_SETTINGS, ...stored.settings } : { ...DEFAULT_SETTINGS },
         teacherAccounts: stored && Array.isArray(stored.teacherAccounts) && stored.teacherAccounts.length ? stored.teacherAccounts : DEFAULT_TEACHER_ACCOUNTS,
-        students: stored && Array.isArray(stored.students) && stored.students.length ? stored.students : DEFAULT_STUDENTS,
+        students: (stored && stored.studentsCustomSaved && Array.isArray(stored.students)) ? stored.students : (stored && Array.isArray(stored.students) && stored.students.length ? stored.students : DEFAULT_STUDENTS),
         resources: stored && Array.isArray(stored.resources) && stored.resources.length ? stored.resources : DEFAULT_RESOURCES,
         mistakes: stored && Array.isArray(stored.mistakes) ? stored.mistakes : [],
         questionBank: initialQb,
@@ -3804,6 +3813,13 @@ function safeCellJson(obj) {
   }
   if (Array.isArray(copy.details)) {
     copy.details = copy.details.map(function(d){
+      if (d && d.studentImg && d.studentImg.length > 8000) d.studentImg = '';
+      if (d && d.essayImage && d.essayImage.length > 8000) d.essayImage = '';
+      return d;
+    });
+  }
+  if (Array.isArray(copy.details)) {
+    copy.details = copy.details.map(function(d){
       if (d && d.essayImage && d.essayImage.length > 8000) d.essayImage = '';
       return d;
     });
@@ -3870,8 +3886,8 @@ function jsonOut(o) {
           }
           if (Array.isArray(copy.details)) {
             copy.details = copy.details.map((d) => {
-              if (d && d.essayImage && d.essayImage.length > 8000) {
-                return { ...d, essayImage: '' };
+              if ((d && d.essayImage && d.essayImage.length > 8000) || (d && d.studentImg && d.studentImg.length > 8000)) {
+                return { ...d, essayImage: d.essayImage && d.essayImage.length > 8000 ? '' : d.essayImage, studentImg: d.studentImg && d.studentImg.length > 8000 ? '' : d.studentImg };
               }
               return d;
             });
@@ -3936,13 +3952,20 @@ function jsonOut(o) {
               const serverExams = Array.isArray(d.exams) ? d.exams : [];
               const nextExams = serverExams.length ? serverExams : state.exams;
 
-              const serverSubs = Array.isArray(d.submissions) ? d.submissions.slice().reverse() : [];
+              const serverSubs = Array.isArray(d.submissions) ? d.submissions.slice().reverse().map((s) => ({ ...s, score: Number(s.score) || 0 })) : [];
               const subMap = new Map();
-              [...serverSubs, ...state.submissions].forEach((s) => {
+              [...state.submissions, ...serverSubs].forEach((s) => {
                 const k = s.id || `${s.examId}_${s.studentName}_${s.submittedAt}`;
-                if (!subMap.has(k)) subMap.set(k, s);
+                const existing = subMap.get(k);
+                if (!existing) {
+                  subMap.set(k, { ...s, score: Number(s.score) || 0 });
+                } else {
+                  const hasRichNew = Array.isArray(s.details) && s.details.length > 0;
+                  const hasRichOld = Array.isArray(existing.details) && existing.details.length > 0;
+                  if (hasRichNew && !hasRichOld) subMap.set(k, { ...s, score: Number(s.score) || 0 });
+                }
               });
-              const nextSubs = serverSubs.length ? Array.from(subMap.values()) : state.submissions;
+              const nextSubs = (serverSubs.length || state.submissions.length) ? Array.from(subMap.values()) : state.submissions;
 
               const nextStudents = Array.isArray(d.students) && d.students.length ? d.students : state.students;
 
@@ -4039,19 +4062,23 @@ function jsonOut(o) {
         $('login-role-student').className = role === 'student' ? 'flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-bold transition bg-white text-emerald-700 shadow-sm' : inactiveTab;
         $('login-role-admin').className = role === 'admin' ? 'flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-bold transition bg-slate-900 text-amber-300 shadow-sm' : inactiveTab;
 
+        const isStu = role === 'student';
         $('teacher-reg-toggle-wrap').classList.toggle('hidden', role !== 'teacher');
-        $('login-student-extra').classList.toggle('hidden', role !== 'student');
+        $('login-student-extra').classList.toggle('hidden', !isStu);
+        if ($('login-username-wrap')) $('login-username-wrap').classList.toggle('hidden', isStu);
+        if ($('login-password-wrap')) $('login-password-wrap').classList.toggle('hidden', isStu);
+        $('login-username').required = !isStu;
+        $('login-password').required = !isStu;
+        if ($('login-fullname')) $('login-fullname').required = isStu;
+        if ($('login-class')) $('login-class').required = isStu;
 
         if (role === 'teacher') {
           $('login-user-label').textContent = 'Tài khoản giáo viên';
           $('login-username').value = 'gv.toanhoc';
           $('login-password').value = '123456';
           $('login-submit-text').textContent = 'Đăng nhập giao diện Giáo viên';
-        } else if (role === 'student') {
-          $('login-user-label').textContent = 'Tài khoản học sinh';
-          $('login-username').value = 'hs.minhkhoi';
-          $('login-password').value = '123456';
-          $('login-submit-text').textContent = 'Đăng nhập giao diện Học sinh';
+        } else if (isStu) {
+          $('login-submit-text').textContent = 'Đăng nhập vào phòng thi';
         } else {
           $('login-user-label').textContent = 'Email Quản trị viên (Admin)';
           $('login-username').value = '';
@@ -4170,17 +4197,18 @@ function jsonOut(o) {
           if (acc.status === 'rejected') { showToast('Tài khoản đã bị khóa.', 'error'); return; }
           loginAs('teacher', acc.username, acc.fullName, '');
         } else {
-          const typedFull = $('login-fullname') ? $('login-fullname').value.trim() : '';
-          const typedClass = $('login-class') ? $('login-class').value.trim().toUpperCase() : '';
-          const matchedStu = state.students.find((st) => st.username.toLowerCase() === u.toLowerCase() || (st.code && st.code.toLowerCase() === u.toLowerCase()));
-          if (matchedStu) {
-            if (matchedStu.password && matchedStu.password !== p) { showToast('Sai mật khẩu học sinh!', 'error'); return; }
-            const useName = (typedFull && typedFull !== 'Nguyễn Minh Khôi') ? typedFull : matchedStu.fullName;
-            const useClass = (typedClass && typedClass !== '12A1') ? typedClass : (matchedStu.className || typedClass || '12A1');
-            loginAs('student', matchedStu.username, useName, useClass);
-          } else {
-            loginAs('student', u, typedFull || u, typedClass || '12A1');
+          const fullName = ($('login-fullname') ? $('login-fullname').value : '').trim();
+          const className = ($('login-class') ? $('login-class').value : '').trim().toUpperCase() || '12A1';
+          if (!fullName) {
+            showToast('Em hãy nhập Tên học sinh trước khi đăng nhập!', 'warning');
+            return;
           }
+          const matchedStu = state.students.find((st) =>
+            st.fullName.toLowerCase() === fullName.toLowerCase() &&
+            String(st.className || '').trim().toUpperCase() === className
+          );
+          const stuUser = matchedStu ? matchedStu.username : slugifyUsername(fullName);
+          loginAs('student', stuUser, fullName, className);
         }
       });
 
@@ -7311,9 +7339,9 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
             <td class="px-4 py-3 font-mono text-xs font-bold text-slate-700">${escapeHtml(st.code || '—')}</td>
             <td class="px-4 py-3 font-semibold text-slate-900">${escapeHtml(st.fullName)}</td>
             <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold">${escapeHtml(st.className)}</span></td>
-            <td class="px-4 py-3 font-mono text-xs text-slate-600">${escapeHtml(st.username)} / <span class="text-slate-400">${escapeHtml(st.password || '123456')}</span></td>
+            <td class="px-4 py-3 text-xs text-emerald-700 font-semibold">✓ Nhập Tên + Lớp (Không cần MK)</td>
             <td class="px-4 py-3 text-right whitespace-nowrap space-x-1.5">
-              <button type="button" data-copy-stu="${escapeHtml(st.username + ' / ' + (st.password || '123456'))}" class="stu-copy-btn px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold">Copy TK</button>
+              <button type="button" data-copy-stu="${escapeHtml(st.fullName + ' - ' + st.className)}" class="stu-copy-btn px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold">Copy Tên</button>
               <button type="button" data-del-stu="${st.id}" class="stu-del-btn px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold">Xóa</button>
             </td>
           </tr>
@@ -7322,14 +7350,46 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
         tbody.querySelectorAll('.stu-copy-btn').forEach((b) => b.addEventListener('click', () => copyToClipboard(b.dataset.copyStu)));
         tbody.querySelectorAll('.stu-del-btn').forEach((b) => b.addEventListener('click', () => {
           state.students = state.students.filter((x) => x.id !== b.dataset.delStu);
-          saveState();
-          renderStudentsManager();
+          state.studentsCustomSaved = true; saveState(); renderStudentsManager(); if (typeof setStudentsDirty === 'function') setStudentsDirty(true);
           showToast('Đã xóa học sinh khỏi danh sách lớp.', 'info');
         }));
       }
 
       $('stu-class-filter').addEventListener('change', renderStudentsManager);
       $('stu-search-input').addEventListener('input', renderStudentsManager);
+
+      let _stuDirty = false;
+      function setStudentsDirty(dirty) {
+        _stuDirty = Boolean(dirty);
+        const badge = $('stu-save-status');
+        const btn = $('btn-save-students-list');
+        if (badge) {
+          badge.textContent = _stuDirty ? '● Chưa lưu thay đổi' : '✓ Đã lưu';
+          badge.className = _stuDirty
+            ? 'px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-[11px] font-bold animate-pulse'
+            : 'px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold';
+        }
+        if (btn) {
+          btn.classList.toggle('ring-2', _stuDirty);
+          btn.classList.toggle('ring-amber-400', _stuDirty);
+        }
+      }
+
+      function commitStudentsList(showMsg = true) {
+        state.studentsCustomSaved = true;
+        saveState();
+        setStudentsDirty(false);
+        if (getSheetsUrl()) {
+          postToSheets({ action: 'push_all', exams: state.exams, submissions: state.submissions, students: state.students, resources: state.resources, teachers: state.teacherAccounts }, true);
+        }
+        if (showMsg) {
+          showToast(`Đã lưu chính xác ${state.students.length} học sinh (không thừa, không thiếu)!`, 'success');
+        }
+      }
+
+      if ($('btn-save-students-list')) {
+        $('btn-save-students-list').addEventListener('click', () => commitStudentsList(true));
+      }
 
       $('form-add-student').addEventListener('submit', (e) => {
         e.preventDefault();
@@ -7338,26 +7398,27 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
         if (!cls || !fullName) return;
         const seq = state.students.filter((x) => x.className === cls).length + 1;
         const code = $('stu-in-code').value.trim() || `HS${cls}${String(seq).padStart(2, '0')}`;
-        const username = $('stu-in-user').value.trim() || slugifyUsername(fullName);
-        const password = $('stu-in-pass').value.trim() || '123456';
-        state.students.push({ id: 'stu-' + Date.now(), code, fullName, className: cls, username, password, email: '' });
+        const username = slugifyUsername(fullName);
+        state.students.push({ id: 'stu-' + Date.now(), code, fullName, className: cls, username, password: '', email: '' });
+        state.studentsCustomSaved = true;
         saveState();
-        $('stu-in-name').value = ''; $('stu-in-code').value = ''; $('stu-in-user').value = '';
+        setStudentsDirty(true);
         renderStudentsManager();
-        showToast(`Đã thêm ${fullName} vào lớp ${cls}!`, 'success');
+        $('stu-in-name').value = '';
+        $('stu-in-code').value = '';
+        showToast(`Đã thêm ${fullName} (Lớp ${cls}). Bấm "Lưu danh sách" khi hoàn tất!`, 'success');
       });
 
-      function buildStudentRows(list) {
-        return [
-          ['STT', 'MaHS', 'HoVaTen', 'Lop', 'TaiKhoan', 'MatKhau', 'Email'],
-          ...list.map((st, i) => [i + 1, st.code || '', st.fullName, st.className, st.username, st.password || '123456', st.email || ''])
-        ];
+      function buildStudentsAoA(list) {
+        const rows = [['STT', 'MaHS', 'HoVaTen', 'Lop']];
+        list.forEach((st, idx) => rows.push([idx + 1, st.code || '', st.fullName, st.className]));
+        return rows;
       }
 
       function downloadStudentsXlsx(list, filename) {
-        if (!window.XLSX) { downloadStudentsCsv(list, filename.replace(/\.xlsx$/, '.csv')); return; }
-        const ws = XLSX.utils.aoa_to_sheet(buildStudentRows(list));
-        ws['!cols'] = [{ wch: 6 }, { wch: 12 }, { wch: 26 }, { wch: 10 }, { wch: 18 }, { wch: 12 }, { wch: 26 }];
+        if (!window.XLSX) { showToast('Thư viện Excel đang tải, hãy thử lại sau 2 giây hoặc dùng file CSV.', 'warning'); return; }
+        const ws = XLSX.utils.aoa_to_sheet(buildStudentsAoA(list));
+        ws['!cols'] = [{ wch: 6 }, { wch: 14 }, { wch: 28 }, { wch: 12 }];
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, 'DanhSachHocSinh');
         XLSX.writeFile(wb, filename);
@@ -7365,16 +7426,17 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
       }
 
       function downloadStudentsCsv(list, filename) {
-        const rows = buildStudentRows(list);
-        const csv = '\uFEFF' + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const csv = '\uFEFF' + buildStudentsAoA(list).map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a'); a.href = url; a.download = filename; a.click(); URL.revokeObjectURL(url);
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
         showToast(`Đã xuất file CSV "${filename}"!`, 'success');
       }
 
-      $('btn-download-stu-template-xlsx').addEventListener('click', () => downloadStudentsXlsx(DEFAULT_STUDENTS, 'Mau_Danh_Sach_Hoc_Sinh_Theo_Lop.xlsx'));
-      $('btn-download-stu-template-csv').addEventListener('click', () => downloadStudentsCsv(DEFAULT_STUDENTS, 'Mau_Danh_Sach_Hoc_Sinh_Theo_Lop.csv'));
+      $('btn-download-stu-template-xlsx').addEventListener('click', () => downloadStudentsXlsx(DEFAULT_STUDENTS, 'Mau_Danh_Sach_Hoc_Sinh_Toan.xlsx'));
+      $('btn-download-stu-template-csv').addEventListener('click', () => downloadStudentsCsv(DEFAULT_STUDENTS, 'Mau_Danh_Sach_Hoc_Sinh_Toan.csv'));
 
       function getFilteredStudents() {
         const curCls = $('stu-class-filter').value || 'all';
@@ -7382,16 +7444,16 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
       }
 
       $('btn-export-stu-xlsx').addEventListener('click', () => {
-        const curCls = $('stu-class-filter').value || 'all';
         const list = getFilteredStudents();
-        if (!list.length) { showToast('Không có học sinh nào để xuất.', 'warning'); return; }
+        if (!list.length) { showToast('Chưa có học sinh để xuất.', 'warning'); return; }
+        const curCls = $('stu-class-filter').value || 'all';
         downloadStudentsXlsx(list, `Danh_Sach_Hoc_Sinh_${curCls === 'all' ? 'TatCaLop' : 'Lop_' + curCls}.xlsx`);
       });
 
       $('btn-export-stu-csv').addEventListener('click', () => {
-        const curCls = $('stu-class-filter').value || 'all';
         const list = getFilteredStudents();
-        if (!list.length) { showToast('Không có học sinh nào để xuất.', 'warning'); return; }
+        if (!list.length) { showToast('Chưa có học sinh để xuất.', 'warning'); return; }
+        const curCls = $('stu-class-filter').value || 'all';
         downloadStudentsCsv(list, `Danh_Sach_Hoc_Sinh_${curCls === 'all' ? 'TatCaLop' : 'Lop_' + curCls}.csv`);
       });
 
@@ -7403,7 +7465,9 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
           { label: 'Hủy', variant: 'secondary', onClick: closeModal },
           { label: 'Xóa ngay', variant: 'danger', onClick: () => {
             state.students = curCls === 'all' ? [] : state.students.filter((st) => st.className !== curCls);
-            saveState(); closeModal(); renderStudentsManager(); showToast('Đã xóa danh sách học sinh.', 'success');
+            state.studentsCustomSaved = true;
+            saveState(); closeModal(); renderStudentsManager(); setStudentsDirty(true);
+            showToast('Đã xóa. Hãy bấm "Lưu danh sách" để xác nhận danh sách cuối cùng.', 'info');
           }}
         ]);
       });
@@ -7421,47 +7485,105 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
           } else if ((ext === 'xlsx' || ext === 'xls') && window.XLSX) {
             const wb = XLSX.read(await f.arrayBuffer(), { type: 'array' });
             const ws = wb.Sheets[wb.SheetNames[0]];
-            const aoa = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
-            rows = aoa;
+            rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
           } else {
             const text = (await f.text()).replace(/^\uFEFF/, '');
             rows = text.split(/\r?\n/).filter((l) => l.trim()).map((line) => line.split(/[,;\t]/).map((c) => c.replace(/^"|"$/g, '').trim()));
           }
 
-          let added = 0;
           const startIdx = (rows.length && /hovaten|họ|tên|mahs|stt/i.test(rows[0].join(' '))) ? 1 : 0;
-          // Auto-detect column indices from header if present
-          let colCode = 1, colName = 2, colClass = 3, colUser = 4, colPass = 5, colEmail = 6;
+          const colCount = rows[startIdx] ? rows[startIdx].length : (rows[0] ? rows[0].length : 4);
+          let colCode = colCount >= 3 ? 1 : -1;
+          let colName = colCount === 2 ? 0 : (colCount >= 3 ? 2 : 0);
+          let colClass = colCount === 2 ? 1 : (colCount >= 3 ? 3 : 1);
           if (startIdx === 1) {
             const hdr = rows[0].map((h) => String(h || '').toLowerCase().replace(/\s+/g, ''));
             const findCol = (re, def) => { const idx = hdr.findIndex((x) => re.test(x)); return idx >= 0 ? idx : def; };
-            colCode = findCol(/mahs|mã/, 1);
-            colName = findCol(/hovaten|hoten|họtên|tên/, 2);
-            colClass = findCol(/lop|lớp/, 3);
-            colUser = findCol(/taikhoan|user/, 4);
-            colPass = findCol(/matkhau|pass/, 5);
-            colEmail = findCol(/email/, 6);
+            colCode = findCol(/mahs|mã/, colCode);
+            colName = findCol(/hovaten|hoten|họtên|tên/, colName);
+            colClass = findCol(/lop|lớp/, colClass);
           }
 
+          const parsedList = [];
+          const seenUser = new Set();
           for (let i = startIdx; i < rows.length; i++) {
             const r = rows[i];
             if (!r || !r.length) continue;
             const fullName = String(r[colName] || '').trim();
-            if (!fullName) continue;
+            if (!fullName || /^(tổng|danh sách|ghi chú|stt|họ và tên)/i.test(fullName)) continue;
             const className = String(r[colClass] || '12A1').trim().toUpperCase();
-            const code = String(r[colCode] || `HS${className}${String(state.students.length + 1).padStart(2, '0')}`).trim();
-            const username = String(r[colUser] || slugifyUsername(fullName)).trim();
-            const password = String(r[colPass] || '123456').trim();
-            const email = String(r[colEmail] || '').trim();
-            const existing = state.students.find((x) => x.username.toLowerCase() === username.toLowerCase() && x.className === className);
-            if (!existing) {
-              state.students.push({ id: 'stu-' + Date.now() + '-' + i, code, fullName, className, username, password, email });
-              added++;
-            }
+            const rawCode = colCode >= 0 ? String(r[colCode] || '').trim() : '';
+            const code = rawCode || `HS${className}${String(parsedList.length + 1).padStart(2, '0')}`;
+            let baseUser = slugifyUsername(fullName);
+            let username = baseUser;
+            let suffix = 2;
+            while (seenUser.has(username.toLowerCase())) { username = `${baseUser}${suffix++}`; }
+            seenUser.add(username.toLowerCase());
+            parsedList.push({ id: 'stu-' + Date.now() + '-' + i, code, fullName, className, username, password: '', email: '' });
           }
-          saveState();
-          renderStudentsManager();
-          showToast(added ? `Đã nhập thành công ${added} học sinh từ file "${f.name}"!` : 'Không có học sinh mới nào được thêm (có thể đã trùng tài khoản).', added ? 'success' : 'warning');
+
+          if (!parsedList.length) {
+            showToast('Không đọc được học sinh nào từ file này. Hãy kiểm tra cột Họ và tên!', 'warning');
+            e.target.value = '';
+            return;
+          }
+
+          const previewRows = parsedList.slice(0, 8).map((st, idx) => `
+            <tr class="border-b border-slate-100">
+              <td class="px-2.5 py-1.5 text-slate-400">${idx + 1}</td>
+              <td class="px-2.5 py-1.5 font-mono text-blue-700">${escapeHtml(st.code)}</td>
+              <td class="px-2.5 py-1.5 font-semibold text-slate-900">${escapeHtml(st.fullName)}</td>
+              <td class="px-2.5 py-1.5 font-bold">${escapeHtml(st.className)}</td>
+              <td class="px-2.5 py-1.5 text-emerald-700 font-semibold">Không cần MK</td>
+            </tr>`).join('');
+
+          openModal(
+            `Xác nhận nhập & Lưu danh sách (${parsedList.length} học sinh)`,
+            `
+              <div class="space-y-3 text-xs">
+                <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-950">
+                  Đã đọc chính xác <strong>${parsedList.length} học sinh</strong> từ file <strong>${escapeHtml(f.name)}</strong>. Thầy chọn cách lưu:
+                </div>
+                <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-56">
+                  <table class="w-full text-left text-xs">
+                    <thead class="bg-slate-50 text-slate-500 font-bold border-b border-slate-200">
+                      <tr><th class="px-2.5 py-1.5">#</th><th class="px-2.5 py-1.5">Mã HS</th><th class="px-2.5 py-1.5">Họ và tên</th><th class="px-2.5 py-1.5">Lớp</th><th class="px-2.5 py-1.5">Vào thi</th></tr>
+                    </thead>
+                    <tbody>${previewRows}</tbody>
+                  </table>
+                </div>
+                ${parsedList.length > 8 ? `<div class="text-[11px] text-slate-500 text-right">... và ${parsedList.length - 8} học sinh nữa</div>` : ''}
+              </div>
+            `,
+            [
+              { label: 'Hủy', variant: 'secondary', onClick: closeModal },
+              {
+                label: 'Thêm nối tiếp vào DS cũ',
+                variant: 'secondary',
+                onClick: () => {
+                  let added = 0;
+                  parsedList.forEach((st) => {
+                    const exists = state.students.find((x) => x.username.toLowerCase() === st.username.toLowerCase() && x.className === st.className);
+                    if (!exists) { state.students.push(st); added++; }
+                  });
+                  closeModal();
+                  renderStudentsManager();
+                  commitStudentsList(true);
+                  showToast(`Đã thêm ${added} HS mới & lưu tổng ${state.students.length} HS!`, 'success');
+                }
+              },
+              {
+                label: `💾 Lưu & Thay thế toàn bộ (Chỉ giữ ${parsedList.length} HS này)`,
+                variant: 'primary',
+                onClick: () => {
+                  state.students = parsedList;
+                  closeModal();
+                  renderStudentsManager();
+                  commitStudentsList(true);
+                }
+              }
+            ]
+          );
         } catch (err) {
           showToast('Lỗi đọc file danh sách học sinh. Hãy tải File mẫu (.xlsx hoặc .csv) rồi nhập theo đúng cột!', 'error');
         }
@@ -10481,7 +10603,7 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
           <tr class="hover:bg-slate-50">
             <td class="px-4 py-3"><div class="font-semibold text-slate-900">${escapeHtml(s.studentName)}</div><div class="text-xs text-slate-500">Lớp ${escapeHtml(s.studentClass)} • ${escapeHtml(s.submittedAt)}</div></td>
             <td class="px-4 py-3"><div class="text-xs font-medium text-slate-800 max-w-[200px] truncate">${escapeHtml(s.examTitle)}</div><div class="text-[11px] text-blue-700 font-mono font-bold">Mã ${escapeHtml(s.variantCode)}</div></td>
-            <td class="px-4 py-3 font-extrabold text-slate-900">${s.score.toFixed(1)}</td>
+            <td class="px-4 py-3 font-extrabold text-slate-900">${(Number(s.score) || 0).toFixed(1)}</td>
             <td class="px-4 py-3 text-xs text-slate-600">
               <div>${escapeHtml(s.partSummary || '')}</div>
               ${(s.tabSwitches || 0) > 0 ? `<span class="inline-block mt-0.5 px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px] font-bold">Chuyển tab: ${s.tabSwitches} lần</span>` : '<span class="inline-block mt-0.5 text-[10px] text-emerald-600 font-semibold">Nghiêm túc (0 lỗi)</span>'}
@@ -10524,7 +10646,7 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
       });
       $('btn-export-csv').addEventListener('click', () => {
         const rows = [['Ho va ten', 'Lop', 'De thi', 'Ma de', 'Diem', 'Chi tiet 4 phan', 'Thoi gian']];
-        state.submissions.forEach((s) => rows.push([s.studentName, s.studentClass, s.examTitle, s.variantCode, s.score.toFixed(1), s.partSummary || '', s.submittedAt]));
+        state.submissions.forEach((s) => rows.push([s.studentName, s.studentClass, s.examTitle, s.variantCode, (Number(s.score) || 0).toFixed(1), s.partSummary || '', s.submittedAt]));
         const csv = '\uFEFF' + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
@@ -10904,7 +11026,7 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
           showToast(access.reason || 'Phòng thi hiện không thể tham gia.', 'warning');
           return;
         }
-        const vIdx = Math.floor(Math.random() * (exam.shuffleConfig.variantCount || 1));
+        const vIdx = Math.floor(Math.random() * ((exam.shuffleConfig && exam.shuffleConfig.variantCount) || 1));
         const variant = buildExamVariant(exam, vIdx);
         variant.questions = (variant.questions || []).map((q) => normalizeQuestionMath(q));
 
@@ -11060,7 +11182,12 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
         if ($('btn-fs-prev')) $('btn-fs-prev').disabled = idx <= 0;
         const isLast = idx >= att.questions.length - 1;
         if ($('btn-fs-next')) $('btn-fs-next').classList.toggle('hidden', isLast);
-        if ($('btn-fs-submit')) $('btn-fs-submit').classList.toggle('hidden', !isLast);
+        if ($('btn-fs-submit')) {
+          $('btn-fs-submit').classList.remove('hidden');
+          $('btn-fs-submit').className = isLast
+            ? 'px-4 sm:px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold transition shadow-sm'
+            : 'px-3 sm:px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs sm:text-sm font-bold transition';
+        }
       }
 
       function renderTakingQuestions() {
@@ -11310,11 +11437,12 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
           if (q.part === 'p2') {
             p2Max += 1.0; maxRaw += 1.0; topicStats[tp][1] += 1.0;
             const map = att.answers[idx] || {};
+            const stmts = Array.isArray(q.statements) ? q.statements : [];
             let subOk = 0;
-            q.statements.forEach((st, si) => { if (map[si] === st.isTrue) subOk++; });
+            stmts.forEach((st, si) => { if (map[si] === st.isTrue) subOk++; });
             const pts = scorePart2Progressive(subOk);
             p2Pts += pts; earnedRaw += pts; topicStats[tp][0] += pts;
-            return { part: 'p2', topic: tp, text: q.text, svg: q.svg || '', statements: q.statements, chosenMap: map, subOk, pts, maxPts: 1.0, fullCredit: subOk === 4, explanation: q.explanation , timeSec: qSec };
+            return { part: 'p2', topic: tp, text: q.text, svg: q.svg || '', statements: stmts, chosenMap: map, subOk, pts, maxPts: 1.0, fullCredit: stmts.length > 0 && subOk === stmts.length, explanation: q.explanation, timeSec: qSec };
           }
           if (q.part === 'p3') {
             p3Tot++; maxRaw += 0.5; topicStats[tp][1] += 0.5;
@@ -11339,8 +11467,9 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
           id: 'sub-' + Date.now(),
           examId: att.exam.id,
           examTitle: att.exam.title,
-          studentName: state.user.fullName,
-          studentClass: state.user.className,
+          studentName: (state.user && state.user.fullName) || 'Học sinh',
+          studentUsername: (state.user && state.user.username) || '',
+          studentClass: (state.user && state.user.className) || '',
           variantCode: att.variantCode,
           score: score10,
           earnedRaw: Math.round(earnedRaw * 100) / 100,
@@ -11382,26 +11511,34 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
         saveState();
         postToSheets({ action: 'submit_exam', submission }, true);
 
-        renderResultView(submission);
         switchStudentView('result');
-        if (submission.passed && window.confetti) confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
-        showToast('Đã chấm xong bài thi Toán 4 phần chuẩn GDPT 2018!', 'success');
+        try {
+          renderResultView(submission);
+        } catch (err) {
+          console.error('renderResultView error:', err);
+        }
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+        try {
+          if (submission.passed && window.confetti) confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+        } catch (e) {}
+        showToast(`Đã chấm xong! Điểm của em: ${Number(submission.score || 0).toFixed(1)}/10`, 'success');
       }
 
       // ---------- RESULT & CERTIFICATE ----------
       function populateCertificateDOM(sub) {
-        const rank = getRankInfo(sub.score);
-        $('cert-school-name').textContent = state.settings.schoolName;
-        $('cert-code-id').textContent = `MÃ CN: MATH-${sub.id.slice(-5).toUpperCase()}`;
-        $('cert-main-title').textContent = state.settings.certTitle;
-        $('cert-student-name').textContent = sub.studentName;
-        $('cert-student-class').textContent = `Lớp ${sub.studentClass}`;
-        $('cert-exam-name').textContent = sub.examTitle;
-        $('cert-score-val').textContent = `${sub.score.toFixed(1)} / 10`;
-        $('cert-rank-val').textContent = rank.label;
-        $('cert-variant-val').textContent = sub.variantCode;
-        $('cert-date-val').textContent = new Date().toLocaleDateString('vi-VN');
-        $('cert-teacher-sign').textContent = state.settings.teacherName;
+        const safeScore = Number.isFinite(Number(sub.score)) ? Number(sub.score) : 0;
+        const rank = getRankInfo(safeScore);
+        if ($('cert-school-name')) $('cert-school-name').textContent = (state.settings && state.settings.schoolName) || '';
+        if ($('cert-code-id')) $('cert-code-id').textContent = `MÃ CN: MATH-${String(sub.id || '00000').slice(-5).toUpperCase()}`;
+        if ($('cert-main-title')) $('cert-main-title').textContent = (state.settings && state.settings.certTitle) || 'GIẤY CHỨNG NHẬN HOÀN THÀNH';
+        if ($('cert-student-name')) $('cert-student-name').textContent = sub.studentName || 'Học sinh';
+        if ($('cert-student-class')) $('cert-student-class').textContent = sub.studentClass ? `Lớp ${sub.studentClass}` : '';
+        if ($('cert-exam-name')) $('cert-exam-name').textContent = sub.examTitle || '';
+        if ($('cert-score-val')) $('cert-score-val').textContent = `${safeScore.toFixed(1)} / 10`;
+        if ($('cert-rank-val')) $('cert-rank-val').textContent = rank.label;
+        if ($('cert-variant-val')) $('cert-variant-val').textContent = sub.variantCode || '101';
+        if ($('cert-date-val')) $('cert-date-val').textContent = new Date().toLocaleDateString('vi-VN');
+        if ($('cert-teacher-sign')) $('cert-teacher-sign').textContent = (state.settings && state.settings.teacherName) || '';
       }
 
       function getKnowledgeTargetByTopic(topic, text) {
@@ -11540,17 +11677,19 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
       }
 
       function renderResultView(sub) {
-        const rank = getRankInfo(sub.score);
-        $('res-score').textContent = sub.score.toFixed(1);
-        $('res-rank-badge').textContent = rank.label;
-        $('res-meta-sub').textContent = `${sub.partSummary} • Mã đề ${sub.variantCode}`;
-        $('res-exam-title-sub').textContent = sub.examTitle;
+        if (!sub) return;
+        const safeScore = Number.isFinite(Number(sub.score)) ? Number(sub.score) : 0;
+        const rank = getRankInfo(safeScore);
+        if ($('res-score')) $('res-score').textContent = safeScore.toFixed(1);
+        if ($('res-rank-badge')) $('res-rank-badge').textContent = rank.label;
+        if ($('res-meta-sub')) $('res-meta-sub').textContent = `${sub.partSummary || ''} • Mã đề ${sub.variantCode || '101'}`;
+        if ($('res-exam-title-sub')) $('res-exam-title-sub').textContent = sub.examTitle || '';
 
         const strongTopics = Object.entries(sub.topicStats || {}).filter(([, [e, m]]) => m > 0 && e / m >= 0.8).map(([k]) => k);
         const weakTopics = Object.entries(sub.topicStats || {}).filter(([, [e, m]]) => m > 0 && e / m < 0.75).map(([k]) => k);
         const wrongCount = (sub.details || []).filter((d) => !d.fullCredit).length;
         $('res-ai-feedback').innerHTML = `
-          <div class="font-semibold text-slate-900">Kết quả quy đổi: <strong>${sub.score.toFixed(1)}/10</strong> (${sub.partSummary}) — ${rank.label}.</div>
+          <div class="font-semibold text-slate-900">Kết quả quy đổi: <strong>${safeScore.toFixed(1)}/10</strong> (${escapeHtml(sub.partSummary || '')}) — ${rank.label}.</div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
             <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200 text-emerald-950">
               <div class="font-bold text-emerald-800 mb-0.5">✓ Điểm mạnh &amp; Kiến thức đã đạt</div>
@@ -11609,7 +11748,7 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
           let detailHtml = '';
           if (d.part === 'p1') {
             detailHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-              ${d.options.map((o, oi) => {
+              ${(d.options || []).map((o, oi) => {
                 let cls = 'bg-white border-slate-200 text-slate-600';
                 if (oi === d.answerIndex) cls = 'bg-emerald-100 border-emerald-400 text-emerald-900 font-bold';
                 else if (oi === d.chosen && !d.fullCredit) cls = 'bg-rose-100 border-rose-400 text-rose-900 line-through';
@@ -11618,8 +11757,8 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
             </div>`;
           } else if (d.part === 'p2') {
             detailHtml = `<div class="space-y-1.5 text-xs">
-              ${d.statements.map((st, si) => {
-                const picked = d.chosenMap[si];
+              ${(d.statements || []).map((st, si) => {
+                const picked = (d.chosenMap || {})[si];
                 const ok = picked === st.isTrue;
                 return `<div class="px-3 py-2 rounded-xl border ${ok ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'} flex items-center justify-between gap-2">
                   <div><strong>${TF_LETTERS[si]})</strong> ${escapeHtml(st.text)}</div>
@@ -11647,7 +11786,7 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
                 <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold ${d.fullCredit ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">Câu ${d.num} (${d.part.toUpperCase()})</span>
                 <span class="text-xs font-semibold text-slate-600">${escapeHtml(d.topic)}</span>
               </div>
-              <span class="text-xs font-bold text-slate-800">+${d.pts.toFixed(2)} / ${d.maxPts.toFixed(2)}đ</span>
+              <span class="text-xs font-bold text-slate-800">+${Number(d.pts || 0).toFixed(2)} / ${Number(d.maxPts || 0).toFixed(2)}đ</span>
             </div>
             <div class="text-sm font-semibold text-slate-900">${escapeHtml(d.text)}</div>
             ${d.svg || ''}
@@ -11764,27 +11903,39 @@ ${aiRes.text}`;
       $('btn-download-cert-pdf').addEventListener('click', () => { if (state.activeResult) downloadCertificatePDF(state.activeResult); });
 
       function renderStudentHistory() {
-        const mine = state.submissions.filter((s) => s.studentName.toLowerCase() === state.user.fullName.toLowerCase());
+        const myName = String((state.user && state.user.fullName) || '').trim().toLowerCase();
+        const myUser = String((state.user && state.user.username) || '').trim().toLowerCase();
+        const mine = state.submissions.filter((s) => {
+          const sUser = String(s.studentUsername || '').trim().toLowerCase();
+          const sName = String(s.studentName || '').trim().toLowerCase();
+          return (myUser && sUser && sUser === myUser) || (myName && sName === myName);
+        });
         const chrono = mine.slice().reverse();
         if (state.charts.studentProgress) state.charts.studentProgress.destroy();
         state.charts.studentProgress = new Chart($('chart-student-progress').getContext('2d'), {
           type: 'line',
-          data: { labels: chrono.length ? chrono.map((s, i) => `Lần ${i + 1}`) : ['Chưa có'], datasets: [{ label: 'Điểm Toán', data: chrono.length ? chrono.map((s) => s.score) : [0], borderColor: '#1d4ed8', backgroundColor: 'rgba(29, 78, 216, 0.12)', fill: true, tension: 0.3 }] },
+          data: { labels: chrono.length ? chrono.map((s, i) => `Lần ${i + 1}`) : ['Chưa có'], datasets: [{ label: 'Điểm Toán', data: chrono.length ? chrono.map((s) => Number(s.score) || 0) : [0], borderColor: '#1d4ed8', backgroundColor: 'rgba(29, 78, 216, 0.12)', fill: true, tension: 0.3 }] },
           options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { min: 0, max: 10 } } }
         });
 
         $('s-history-list').innerHTML = mine.map((s) => `
           <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <div class="text-sm font-bold text-slate-900">${escapeHtml(s.examTitle)}</div>
-              <div class="text-xs text-slate-600 mt-1">Điểm: <strong class="text-blue-700">${s.score.toFixed(1)}/10</strong> • ${escapeHtml(s.partSummary || '')} • ${escapeHtml(s.submittedAt)}</div>
+              <div class="text-sm font-bold text-slate-900">${escapeHtml(s.examTitle || '')}</div>
+              <div class="text-xs text-slate-600 mt-1">Điểm: <strong class="text-blue-700">${(Number(s.score) || 0).toFixed(1)}/10</strong> • ${escapeHtml(s.partSummary || '')} • ${escapeHtml(s.submittedAt || '')}</div>
             </div>
             <button data-hview="${s.id}" type="button" class="hview-btn px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold shrink-0">Xem bài giải &amp; PDF</button>
           </div>
         `).join('') || '<div class="bg-white p-6 rounded-2xl border border-slate-200 text-center text-xs text-slate-400">Chưa có lịch sử thi. Hãy vào Sảnh thi để làm bài đầu tiên nhé!</div>';
         $('s-history-list').querySelectorAll('.hview-btn').forEach((b) => b.addEventListener('click', () => {
           const s = state.submissions.find((x) => x.id === b.dataset.hview);
-          if (s) { state.activeResult = s; state.solutionFilter = 'all'; renderResultView(s); switchStudentView('result'); }
+          if (s) {
+            state.activeResult = s;
+            state.solutionFilter = 'all';
+            switchStudentView('result');
+            try { renderResultView(s); } catch (e) { console.error(e); }
+            try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+          }
         }));
       }
 
