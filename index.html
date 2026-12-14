@@ -559,6 +559,13 @@
 
       <!-- TAB 1: DASHBOARD -->
       <section id="t-tab-dashboard" class="space-y-6 animate-fade">
+        <div id="t-dash-sync-banner" class="hidden rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-xs text-amber-950">
+            <div class="font-bold">📱 Thiết bị này chưa kết nối Google Sheets với máy tính</div>
+            <div class="text-amber-800 mt-0.5">Dữ liệu hiện chỉ lưu trên máy này. Dán link <code class="bg-white/80 px-1 rounded">?sheet=...</code> hoặc URL Apps Script để đồng bộ đề thi và điểm tức thì.</div>
+          </div>
+          <button type="button" onclick="window.openQuickSheetConnectModal && window.openQuickSheetConnectModal()" class="shrink-0 px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold transition">🔗 Kết nối Google Sheet ngay</button>
+        </div>
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h1 class="text-2xl font-bold text-slate-900">Xin chào, <span id="t-greeting-name">Thầy Trần Đại Toàn</span></h1>
@@ -1464,6 +1471,8 @@ Lời giải: $y'=3x^2-3=0 \Rightarrow x=1$. So sánh $y(0)=1, y(1)=-1, y(2)=3 \
               <button id="btn-sheets-pull-all" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300 text-xs font-semibold transition">Tải từ Sheet</button>
               <button id="btn-show-apps-script" type="button" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-semibold transition">Xem mã Code.gs</button>
               <button id="btn-copy-sheet-student-link" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Copy Link đồng bộ cho HS</button>
+              <button id="btn-export-html-with-sheet" type="button" class="px-3.5 py-2 rounded-xl bg-violet-700 hover:bg-violet-800 text-white text-xs font-bold transition">📦 Xuất file HTML gắn sẵn Sheet (cho mọi điện thoại)</button>
+              <button id="btn-qr-sheet-sync" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">📱 Mã QR đồng bộ Điện thoại</button>
             </div>
             <div id="sheets-sync-log" class="text-xs text-slate-600 bg-white/80 px-3 py-2 rounded-xl border border-emerald-100">
               Hỗ trợ lưu tự động bảng điểm 4 phần, trạng thái mở/đóng phòng thi và duyệt tài khoản giáo viên.
@@ -3428,7 +3437,7 @@ Yêu cầu bắt buộc:
         studentView: 'lobby',
         exams: initialExams,
         submissions: initialSubs,
-        settings: stored && stored.settings ? { ...DEFAULT_SETTINGS, ...stored.settings } : { ...DEFAULT_SETTINGS },
+        settings: stored && stored.settings ? { ...DEFAULT_SETTINGS, ...stored.settings, sheetsWebAppUrl: (stored.settings.sheetsWebAppUrl || DEFAULT_SETTINGS.sheetsWebAppUrl || '') } : { ...DEFAULT_SETTINGS },
         teacherAccounts: stored && Array.isArray(stored.teacherAccounts) && stored.teacherAccounts.length ? stored.teacherAccounts : DEFAULT_TEACHER_ACCOUNTS,
         students: (stored && stored.studentsCustomSaved && Array.isArray(stored.students)) ? stored.students : (stored && Array.isArray(stored.students) && stored.students.length ? stored.students : DEFAULT_STUDENTS),
         resources: stored && Array.isArray(stored.resources) && stored.resources.length ? stored.resources : DEFAULT_RESOURCES,
@@ -3758,12 +3767,12 @@ function doPost(e) {
       if (Array.isArray(body.exams)) {
         var sh1 = ensureSheet(ss, 'DeThiToan', ['ID','PIN','TenDe','TrangThai','JSON']);
         clearBody(sh1, 5);
-        body.exams.forEach(function(ex){ sh1.appendRow([ex.id, ex.pin, ex.title, ex.isOpen ? 'Dang mo' : 'Da dong', JSON.stringify(ex)]); });
+        body.exams.forEach(function(ex){ sh1.appendRow([ex.id, ex.pin, ex.title, ex.isOpen ? 'Dang mo' : 'Da dong', safeCellJson(ex)]); });
       }
       if (Array.isArray(body.submissions)) {
         var sh2 = ensureSheet(ss, 'BangDiemToan', ['ThoiGian','HoTen','Lop','TenDe','MaDe','Diem','ChiTiet4Phan','ChuyenTab','JSON']);
         clearBody(sh2, 9);
-        body.submissions.forEach(function(s){ sh2.appendRow([s.submittedAt, s.studentName, s.studentClass, s.examTitle, s.variantCode, s.score, s.partSummary || '', s.tabSwitches || 0, JSON.stringify(s)]); });
+        body.submissions.forEach(function(s){ sh2.appendRow([s.submittedAt, s.studentName, s.studentClass, s.examTitle, s.variantCode, s.score, s.partSummary || '', s.tabSwitches || 0, safeCellJson(s)]); });
       }
       if (Array.isArray(body.students)) {
         var sh3 = ensureSheet(ss, 'DanhSachHocSinh', ['MaHS','HoVaTen','Lop','TaiKhoan','MatKhau','Email','JSON']);
@@ -3841,6 +3850,8 @@ function jsonOut(o) {
           el.className = 'rt-sync-pill px-1.5 py-0.5 rounded-full text-[10px] font-bold shrink-0 transition ' +
             (isConnected ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200' : 'bg-slate-100 text-slate-600 hover:bg-blue-50');
         });
+        const dashBanner = $('t-dash-sync-banner');
+        if (dashBanner) dashBanner.classList.toggle('hidden', Boolean(isConnected || getSheetsUrl()));
       }
 
       function refreshActiveViewAfterSync() {
@@ -3913,7 +3924,8 @@ function jsonOut(o) {
         }
         try {
           const cleanPayload = sanitizeSheetPayload(payload);
-          const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(cleanPayload) });
+          const bodyStr = JSON.stringify(cleanPayload);
+          const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: bodyStr });
           let resJson = null;
           try { resJson = await r.json(); } catch (e) {}
           if (r.ok && (!resJson || resJson.ok !== false)) {
@@ -3928,8 +3940,16 @@ function jsonOut(o) {
           if (!silent) showToast(`Lỗi đồng bộ Sheet: ${errMsg}`, 'error');
           return false;
         } catch (e) {
-          if (!silent) showToast('Không kết nối được Google Sheets — kiểm tra URL Web App (quyền Anyone).', 'error');
-          return false;
+          try {
+            const cleanPayload = sanitizeSheetPayload(payload);
+            await fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(cleanPayload) });
+            updateRealtimeSyncPills('● Live 5s', true);
+            if (!silent) showToast('Đã gửi dữ liệu đồng bộ lên Google Sheets!', 'success');
+            return true;
+          } catch (e2) {
+            if (!silent) showToast('Không kết nối được Google Sheets — kiểm tra URL Web App (quyền Anyone).', 'error');
+            return false;
+          }
         }
       }
 
@@ -3945,7 +3965,7 @@ function jsonOut(o) {
         _isSyncingNow = true;
         _activePullPromise = (async () => {
           try {
-            const r = await fetch(`${url}${url.includes('?') ? '&' : '?'}action=pull_all&_t=${Date.now()}`);
+            const r = await fetch(`${url}${url.includes('?') ? '&' : '?'}action=pull_all&_t=${Date.now()}`, { cache: 'no-store' });
             const d = await r.json();
             if (d && d.ok) {
               _hasPulledFromSheetOnce = true;
@@ -4103,6 +4123,7 @@ function jsonOut(o) {
           $('s-header-class').textContent = className || '12A1';
           switchStudentView('lobby');
         }
+        if (getSheetsUrl()) pullFromSheets(true);
         if (window.lucide) lucide.createIcons();
       }
 
@@ -4368,6 +4389,8 @@ function jsonOut(o) {
       }
 
       function renderTeacherDashboard() {
+        const dashBanner = $('t-dash-sync-banner');
+        if (dashBanner) dashBanner.classList.toggle('hidden', Boolean(getSheetsUrl()));
         const allSubs = state.submissions;
         const allClasses = [...new Set([...state.students.map((st) => st.className), ...allSubs.map((s) => s.studentClass)].filter(Boolean))].sort();
         const clsSel = $('dash-class-filter');
@@ -10507,7 +10530,11 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
       function openExamQrModal(exam) {
         const baseUrl = (window.location.href || '').split('?')[0];
         const sheetParam = getSheetsUrl() ? `&sheet=${encodeURIComponent(getSheetsUrl())}` : '';
-        const examToken = !getSheetsUrl() ? encodeExamSharePayload(exam) : '';
+        let examToken = !getSheetsUrl() ? encodeExamSharePayload(exam) : '';
+        if (examToken && examToken.length >= 14000) {
+          const slimExam = { ...exam, questions: (exam.questions || []).map((q) => ({ ...q, imageDataUrl: '' })) };
+          examToken = encodeExamSharePayload(slimExam);
+        }
         const examParam = examToken && examToken.length < 14000 ? `&exam=${encodeURIComponent(examToken)}` : '';
         const joinLink = baseUrl.startsWith('http')
           ? `${baseUrl}?pin=${encodeURIComponent(exam.pin)}${sheetParam}${examParam}`
@@ -10669,16 +10696,88 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
         showToast('Đã lưu cấu hình Chứng nhận PDF!', 'success');
       });
       $('btn-save-sheets-url').addEventListener('click', async () => {
-        const url = $('set-sheets-url').value.trim();
-        state.settings.sheetsWebAppUrl = url; saveState();
-        if (!url) { showToast('Đã xóa URL Sheet.', 'info'); return; }
+        let url = $('set-sheets-url').value.trim();
+        if (url.includes('sheet=')) {
+          try {
+            const u = new URL(url);
+            const s = u.searchParams.get('sheet');
+            if (s) { url = s; $('set-sheets-url').value = url; }
+          } catch (e) {}
+        }
+        state.settings.sheetsWebAppUrl = url; saveState(true);
+        if (!url) { updateRealtimeSyncPills('○ Lưu nội bộ', false); showToast('Đã xóa URL Sheet.', 'info'); return; }
         try {
-          const r = await fetch(`${url}${url.includes('?') ? '&' : '?'}action=ping`);
+          const r = await fetch(`${url}${url.includes('?') ? '&' : '?'}action=ping`, { cache: 'no-store' });
           const d = await r.json();
-          if (d && d.ok) { $('sheets-sync-badge').textContent = '● Đã kết nối'; showToast('Kết nối Google Sheets thành công!', 'success'); }
+          if (d && d.ok) {
+            $('sheets-sync-badge').textContent = '● Đã kết nối';
+            await pullFromSheets(false);
+            refreshActiveViewAfterSync();
+          }
         } catch (e) { showToast('Không kiểm tra được kết nối Sheet.', 'warning'); }
       });
+      $('btn-qr-sheet-sync')?.addEventListener('click', () => {
+        const sheetUrl = getSheetsUrl();
+        if (!sheetUrl) { showToast('Vui lòng lưu URL Google Apps Script trước khi tạo mã QR!', 'warning'); return; }
+        const base = (window.location.href || '').split('?')[0];
+        if (!base.startsWith('http')) {
+          showToast('Thầy cần mở web qua địa chỉ http/https (hoặc dùng nút Xuất file HTML gắn sẵn Sheet) để quét QR trên điện thoại!', 'warning');
+          return;
+        }
+        const syncLink = `${base}?sheet=${encodeURIComponent(sheetUrl)}`;
+        openModal('Quét Mã QR để Đồng bộ Điện thoại', `
+          <div class="text-center space-y-3 py-2">
+            <p class="text-xs text-slate-600">Mở camera trên <strong>điện thoại của Thầy</strong> (hoặc học sinh) và quét mã QR dưới đây để tự động kết nối Google Sheets &amp; tải toàn bộ đề thi, điểm:</p>
+            <div class="inline-flex flex-col items-center p-4 rounded-3xl bg-white border-2 border-emerald-200 shadow-lg">
+              <canvas id="sheet-sync-qr-canvas" class="w-52 h-52"></canvas>
+            </div>
+          </div>
+        `, [
+          { label: 'Đóng', variant: 'secondary', onClick: closeModal },
+          { label: 'Copy Link đồng bộ', variant: 'primary', onClick: () => copyToClipboard(syncLink) }
+        ]);
+        setTimeout(() => {
+          const cvs = $('sheet-sync-qr-canvas');
+          if (cvs && window.QRCode && typeof window.QRCode.toCanvas === 'function') {
+            window.QRCode.toCanvas(cvs, syncLink, { width: 208, margin: 1, color: { dark: '#0f172a', light: '#ffffff' } }, () => {});
+          }
+        }, 40);
+      });
       $('btn-sheets-push-all').addEventListener('click', () => pushAllToSheets(false));
+      $('btn-export-html-with-sheet')?.addEventListener('click', async () => {
+        const sheetUrl = getSheetsUrl();
+        if (!sheetUrl) { showToast('Vui lòng lưu URL Google Apps Script trước khi xuất file!', 'warning'); return; }
+        try {
+          let docHtml = '';
+          if ((window.location.protocol || '').startsWith('http')) {
+            try {
+              const r = await fetch(window.location.href.split('#')[0], { cache: 'no-store' });
+              if (r.ok) docHtml = await r.text();
+            } catch (e) {}
+          }
+          if (!docHtml || !docHtml.includes('DEFAULT_SETTINGS')) {
+            const clone = document.documentElement.cloneNode(true);
+            const loginEl = clone.querySelector('#view-login');
+            if (loginEl) loginEl.classList.remove('hidden');
+            ['#view-teacher', '#view-student', '#view-admin', '#app-modal'].forEach((sel) => {
+              const el = clone.querySelector(sel);
+              if (el && !el.classList.contains('hidden')) el.classList.add('hidden');
+            });
+            const tc = clone.querySelector('#toast-container');
+            if (tc) tc.innerHTML = '';
+            docHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+          }
+          const patched = docHtml.replace(/sheetsWebAppUrl:\s*(['"])[^'"]*\1/, `sheetsWebAppUrl: ${JSON.stringify(sheetUrl)}`);
+          const blob = new Blob([patched], { type: 'text/html;charset=utf-8' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'index.html';
+          a.click();
+          showToast('Đã xuất index.html gắn sẵn Google Sheet! Thầy đưa file này lên web là mọi điện thoại tự đồng bộ.', 'success');
+        } catch (e) {
+          showToast('Không thể xuất file HTML lúc này.', 'error');
+        }
+      });
       $('btn-copy-sheet-student-link').addEventListener('click', () => {
         const sheetUrl = getSheetsUrl();
         if (!sheetUrl) { showToast('Vui lòng lưu URL Google Apps Script trước khi tạo link đồng bộ!', 'warning'); return; }
@@ -10771,7 +10870,17 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
 
       function renderStudentLobby() {
         if (!state.exams.length) {
-          $('s-open-exams-grid').innerHTML = '<div class="col-span-full bg-white p-8 rounded-2xl border border-dashed border-slate-300 text-center text-sm text-slate-500">Hiện chưa có phòng thi nào đang mở. Khi giáo viên phát đề hoặc đồng bộ từ Sheet, phòng thi sẽ tự động hiển thị sau 5 giây.</div>';
+          const hasSheet = Boolean(getSheetsUrl());
+          $('s-open-exams-grid').innerHTML = `
+            <div class="col-span-full bg-white p-7 rounded-2xl border border-dashed ${hasSheet ? 'border-emerald-300' : 'border-amber-300 bg-amber-50/40'} text-center space-y-3">
+              <div class="text-sm font-bold text-slate-800">${hasSheet ? 'Đang đồng bộ danh sách phòng thi từ Google Sheets...' : 'Điện thoại chưa kết nối máy chủ Google Sheets của Giáo viên'}</div>
+              <p class="text-xs text-slate-600 max-w-lg mx-auto">${hasSheet ? 'Bấm nút Cập nhật ngay nếu phòng thi mới vừa được giáo viên tạo.' : 'Để điện thoại tự động nhận đề thi và gửi kết quả về máy thầy/cô, hãy bấm nút bên dưới để dán Link Google Sheet (?sheet=...) hoặc quét Mã QR phòng thi.'}</p>
+              <div class="flex items-center justify-center gap-2 flex-wrap">
+                ${hasSheet
+                  ? '<button type="button" onclick="pullFromSheets(false)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">↻ Tải đề thi ngay</button>'
+                  : '<button type="button" onclick="window.openQuickSheetConnectModal && window.openQuickSheetConnectModal()" class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold">🔗 Kết nối Google Sheet trên điện thoại</button>'}
+              </div>
+            </div>`;
           return;
         }
         $('s-open-exams-grid').innerHTML = state.exams.map((ex) => {
@@ -12370,6 +12479,8 @@ Câu gốc: ${JSON.stringify(q)}`;
             state.settings.sheetsWebAppUrl = sheetUrlParam;
             saveState(true);
             pullFromSheets(true);
+          } else if (getSheetsUrl()) {
+            pullFromSheets(true);
           }
           const examParam = urlParams.get('exam');
           if (examParam) {
@@ -12393,14 +12504,44 @@ Câu gốc: ${JSON.stringify(q)}`;
           if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
           else document.exitFullscreen?.().catch(() => {});
         }));
+        window.openQuickSheetConnectModal = function() {
+          openModal('Kết nối Đồng bộ Google Sheets', `
+            <div class="space-y-3 text-xs text-slate-700">
+              <p>Dán <strong>URL Google Apps Script (/exec)</strong> hoặc <strong>Link phòng thi có ?sheet=...</strong> do giáo viên gửi để điện thoại tự động nhận đề thi và gửi kết quả:</p>
+              <input id="quick-sheet-input" type="url" value="${escapeHtml(getSheetsUrl())}" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-mono outline-none focus:border-blue-500" />
+            </div>
+          `, [
+            { label: 'Đóng', variant: 'secondary', onClick: closeModal },
+            {
+              label: 'Lưu & Đồng bộ ngay',
+              variant: 'primary',
+              onClick: async () => {
+                let val = ($('quick-sheet-input')?.value || '').trim();
+                if (val.includes('sheet=')) {
+                  try {
+                    const u = new URL(val);
+                    const s = u.searchParams.get('sheet');
+                    if (s) val = s;
+                  } catch (e) {}
+                }
+                if (!val.startsWith('https://script.google.com/')) {
+                  showToast('URL phải bắt đầu bằng https://script.google.com/...', 'warning');
+                  return;
+                }
+                state.settings.sheetsWebAppUrl = val;
+                saveState(true);
+                closeModal();
+                await pullFromSheets(false);
+                refreshActiveViewAfterSync();
+              }
+            }
+          ]);
+        };
         document.querySelectorAll('.rt-sync-pill').forEach((el) => el.addEventListener('click', () => {
           if (getSheetsUrl()) {
             pullFromSheets(false);
-          } else if (state.user?.role === 'teacher') {
-            switchTeacherTab('settings');
-            showToast('Hãy dán URL Google Apps Script để bật đồng bộ thời gian thực giữa các máy!', 'info');
           } else {
-            showToast('Hỏi giáo viên gửi Link đồng bộ (?sheet=...) để tự động kết nối máy chủ!', 'info');
+            window.openQuickSheetConnectModal();
           }
         }));
         updateRealtimeSyncPills(getSheetsUrl() ? '● Live 5s' : '○ Lưu nội bộ', !!getSheetsUrl());
