@@ -1349,15 +1349,18 @@ Lời giải: $y'=3x^2-3=0 \Rightarrow x=1$. So sánh $y(0)=1, y(1)=-1, y(2)=3 \
       </section>
 
       <!-- TAB 4: ANALYTICS & CERTIFICATES -->
-      <section id="t-tab-analytics" class="hidden space-y-6 animate-fade">
+      <section id="t-tab-analytics" class="hidden space-y-5 animate-fade">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h1 class="text-2xl font-bold text-slate-900">Thống kê kết quả &amp; Cấp chứng nhận PDF</h1>
-            <p class="text-sm text-slate-500 mt-0.5">Theo dõi điểm số 4 phần, phân tích lỗ hổng kiến thức Toán và xuất bảng điểm CSV.</p>
+            <p class="text-sm text-slate-500 mt-0.5">Phân tích đa chiều theo Lớp học, Phòng thi, 4 phần thi GDPT 2018 và tiến bộ từng học sinh.</p>
           </div>
           <div class="flex items-center gap-2 flex-wrap">
             <select id="analytics-exam-filter" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 outline-none">
-              <option value="all">Tất cả đề thi</option>
+              <option value="all">Tất cả phòng thi</option>
+            </select>
+            <select id="analytics-class-filter" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 outline-none">
+              <option value="all">Tất cả lớp</option>
             </select>
             <button id="btn-analytics-pull-sheet" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-semibold transition">
               <i data-lucide="refresh-cw" class="w-4 h-4"></i>
@@ -1374,51 +1377,229 @@ Lời giải: $y'=3x^2-3=0 \Rightarrow x=1$. So sánh $y(0)=1, y(1)=-1, y(2)=3 \
           </div>
         </div>
 
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
-          <h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
-            <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-500"></i>
-            Mạch kiến thức học sinh hay sai nhất (Gợi ý ôn tập từ AI)
-          </h3>
-          <div id="analytics-hard-topics" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+        <!-- SUB-TABS NAVIGATION -->
+        <div class="bg-white p-1.5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-wrap gap-1.5">
+          <button type="button" data-an-subtab="overview" class="an-subtab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition bg-blue-700 text-white shadow-sm">
+            <i data-lucide="layout-list" class="w-3.5 h-3.5"></i>
+            <span>Tổng quan &amp; Bảng điểm</span>
+          </button>
+          <button type="button" data-an-subtab="by-class" class="an-subtab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition text-slate-600 hover:bg-slate-100">
+            <i data-lucide="users" class="w-3.5 h-3.5"></i>
+            <span>Thống kê theo Lớp</span>
+          </button>
+          <button type="button" data-an-subtab="by-exam" class="an-subtab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition text-slate-600 hover:bg-slate-100">
+            <i data-lucide="door-open" class="w-3.5 h-3.5"></i>
+            <span>Thống kê theo Phòng thi</span>
+          </button>
+          <button type="button" data-an-subtab="by-parts" class="an-subtab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition text-slate-600 hover:bg-slate-100">
+            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+            <span>4 phần &amp; Mạch kiến thức</span>
+          </button>
+          <button type="button" data-an-subtab="progress" class="an-subtab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition text-slate-600 hover:bg-slate-100">
+            <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+            <span>Tiến bộ học sinh</span>
+          </button>
         </div>
 
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-                <i data-lucide="trending-up" class="w-4 h-4 text-blue-600"></i>
-                Biểu đồ tiến bộ điểm số qua các đợt thi
-              </h3>
-              <p class="text-xs text-slate-500">Theo dõi xu hướng tăng/giảm điểm của từng học sinh hoặc trung bình cả lớp</p>
+        <!-- SUB-TAB 1: OVERVIEW & SCORE TABLE -->
+        <div id="an-panel-overview" class="an-subpanel space-y-5">
+          <div id="an-kpi-strip" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+            <h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
+              <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-500"></i>
+              Mạch kiến thức học sinh hay sai nhất (Gợi ý ôn tập từ AI)
+            </h3>
+            <div id="analytics-hard-topics" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900">Bảng điểm chi tiết</h3>
+              <span id="analytics-count-badge" class="text-xs font-semibold text-slate-500">0 lượt nộp</span>
             </div>
-            <select id="an-progress-target" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 outline-none">
-              <option value="__AVG__">Trung bình toàn bộ các bài nộp</option>
-            </select>
-          </div>
-          <div class="relative h-56">
-            <canvas id="chart-an-student-progress"></canvas>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-50 text-xs text-slate-500 uppercase">
+                  <tr>
+                    <th class="px-4 py-3 font-semibold">Học sinh / Lớp</th>
+                    <th class="px-4 py-3 font-semibold">Đề thi &amp; Mã đề</th>
+                    <th class="px-4 py-3 font-semibold">Điểm /10</th>
+                    <th class="px-4 py-3 font-semibold">Chi tiết 4 phần</th>
+                    <th class="px-4 py-3 font-semibold">Chứng nhận</th>
+                    <th class="px-4 py-3 font-semibold text-right">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="analytics-table-body" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-          <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-            <h3 class="text-sm font-bold text-slate-900">Bảng điểm chi tiết</h3>
-            <span id="analytics-count-badge" class="text-xs font-semibold text-slate-500">0 lượt nộp</span>
+        <!-- SUB-TAB 2: BY CLASS -->
+        <div id="an-panel-by-class" class="an-subpanel hidden space-y-5">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">So sánh điểm trung bình &amp; tỉ lệ đạt chuẩn giữa các Lớp</h3>
+                <p class="text-xs text-slate-500">Tổng hợp dựa trên bộ lọc phòng thi đang chọn</p>
+              </div>
+              <span id="an-class-summary-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">0 lớp</span>
+            </div>
+            <div class="relative h-60">
+              <canvas id="chart-an-by-class"></canvas>
+            </div>
           </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm">
-              <thead class="bg-slate-50 text-xs text-slate-500 uppercase">
-                <tr>
-                  <th class="px-4 py-3 font-semibold">Học sinh / Lớp</th>
-                  <th class="px-4 py-3 font-semibold">Đề thi &amp; Mã đề</th>
-                  <th class="px-4 py-3 font-semibold">Điểm /10</th>
-                  <th class="px-4 py-3 font-semibold">Chi tiết 4 phần</th>
-                  <th class="px-4 py-3 font-semibold">Chứng nhận</th>
-                  <th class="px-4 py-3 font-semibold text-right">Thao tác</th>
-                </tr>
-              </thead>
-              <tbody id="analytics-table-body" class="divide-y divide-slate-100"></tbody>
-            </table>
+
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900">Bảng tổng hợp theo Lớp học</h3>
+              <span class="text-xs text-slate-500">Bấm "Chi tiết lớp" để xem từng học sinh bên dưới</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-50 text-xs text-slate-500 uppercase">
+                  <tr>
+                    <th class="px-4 py-3 font-semibold">Lớp</th>
+                    <th class="px-4 py-3 font-semibold">Sĩ số / Đã nộp</th>
+                    <th class="px-4 py-3 font-semibold">Điểm TB</th>
+                    <th class="px-4 py-3 font-semibold">Cao / Thấp nhất</th>
+                    <th class="px-4 py-3 font-semibold">Đạt (≥5.0)</th>
+                    <th class="px-4 py-3 font-semibold">TB 4 phần</th>
+                    <th class="px-4 py-3 font-semibold text-right">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="an-by-class-body" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Chi tiết học sinh trong Lớp</h3>
+                <p class="text-xs text-slate-500">Xem học sinh đã làm bài, điểm TB và học sinh chưa nộp</p>
+              </div>
+              <select id="an-sub-class-sel" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 outline-none"></select>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-50 text-xs text-slate-500 uppercase">
+                  <tr>
+                    <th class="px-4 py-3 font-semibold">Học sinh</th>
+                    <th class="px-4 py-3 font-semibold">Số lượt nộp</th>
+                    <th class="px-4 py-3 font-semibold">Điểm TB</th>
+                    <th class="px-4 py-3 font-semibold">Cao nhất</th>
+                    <th class="px-4 py-3 font-semibold">Trạng thái</th>
+                  </tr>
+                </thead>
+                <tbody id="an-class-students-body" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 3: BY EXAM ROOM -->
+        <div id="an-panel-by-exam" class="an-subpanel hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Điểm trung bình theo từng Phòng thi</h3>
+                <p class="text-xs text-slate-500">So sánh kết quả giữa các đề thi đã phát</p>
+              </div>
+              <div class="relative h-60">
+                <canvas id="chart-an-by-exam"></canvas>
+              </div>
+            </div>
+            <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Phổ điểm xếp loại</h3>
+                <p class="text-xs text-slate-500">Phân bố Giỏi (≥8), Khá (6.5–7.9), TB (5–6.4), Yếu (&lt;5)</p>
+              </div>
+              <div class="relative h-60">
+                <canvas id="chart-an-score-dist"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900">Bảng thống kê từng Phòng thi</h3>
+              <span id="an-exam-summary-badge" class="text-xs font-semibold text-slate-500">0 phòng thi</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-50 text-xs text-slate-500 uppercase">
+                  <tr>
+                    <th class="px-4 py-3 font-semibold">Phòng thi / PIN</th>
+                    <th class="px-4 py-3 font-semibold">Trạng thái</th>
+                    <th class="px-4 py-3 font-semibold">Lượt nộp</th>
+                    <th class="px-4 py-3 font-semibold">Điểm TB</th>
+                    <th class="px-4 py-3 font-semibold">Cao / Thấp</th>
+                    <th class="px-4 py-3 font-semibold">Phổ điểm (G / K / TB / Y)</th>
+                    <th class="px-4 py-3 font-semibold text-right">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="an-by-exam-body" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 4: BY 4 PARTS & TOPICS -->
+        <div id="an-panel-by-parts" class="an-subpanel hidden space-y-5">
+          <div id="an-parts-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Tỉ lệ đạt điểm trung bình theo 4 Phần thi (GDPT 2018)</h3>
+              <p class="text-xs text-slate-500">Phần I (Trắc nghiệm) • Phần II (Đúng/Sai) • Phần III (Trả lời ngắn) • Phần IV (Tự luận)</p>
+            </div>
+            <div class="relative h-56">
+              <canvas id="chart-an-parts"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900">Mức độ làm chủ theo từng Mạch kiến thức Toán</h3>
+              <span class="text-xs text-slate-500">Sắp xếp từ mạch hay sai nhất</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-50 text-xs text-slate-500 uppercase">
+                  <tr>
+                    <th class="px-4 py-3 font-semibold">Mạch kiến thức</th>
+                    <th class="px-4 py-3 font-semibold">Điểm đạt / Tối đa</th>
+                    <th class="px-4 py-3 font-semibold">Tỉ lệ làm đúng</th>
+                    <th class="px-4 py-3 font-semibold">Đánh giá</th>
+                  </tr>
+                </thead>
+                <tbody id="an-all-topics-body" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 5: STUDENT PROGRESS -->
+        <div id="an-panel-progress" class="an-subpanel hidden space-y-5">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                  <i data-lucide="trending-up" class="w-4 h-4 text-blue-600"></i>
+                  Biểu đồ tiến bộ điểm số qua các đợt thi
+                </h3>
+                <p class="text-xs text-slate-500">Theo dõi xu hướng tăng/giảm điểm của từng học sinh hoặc trung bình cả lớp</p>
+              </div>
+              <select id="an-progress-target" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 outline-none">
+                <option value="__AVG__">Trung bình toàn bộ các bài nộp</option>
+              </select>
+            </div>
+            <div id="an-progress-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+            <div class="relative h-64">
+              <canvas id="chart-an-student-progress"></canvas>
+            </div>
           </div>
         </div>
       </section>
@@ -10607,14 +10788,340 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
         };
       }
 
-      // ---------- TEACHER ANALYTICS ----------
+      // ---------- TEACHER ANALYTICS (MULTI-TAB) ----------
+      let currentAnalyticsSubtab = 'overview';
+
+      function extractSubPartTotals(list) {
+        const totals = { p1: [0, 0], p2: [0, 0], p3: [0, 0], p4: [0, 0] };
+        (list || []).forEach((s) => {
+          if (Array.isArray(s.details) && s.details.length) {
+            s.details.forEach((d) => {
+              if (totals[d.part]) {
+                totals[d.part][0] += Number(d.earned) || 0;
+                totals[d.part][1] += Number(d.maxPts) || 0;
+              }
+            });
+          } else if (s.partSummary) {
+            const parseSeg = (re, key) => {
+              const m = String(s.partSummary).match(re);
+              if (m) {
+                totals[key][0] += parseFloat(m[1]) || 0;
+                totals[key][1] += parseFloat(m[2]) || 0;
+              }
+            };
+            parseSeg(/P1:\s*([\d.]+)\/([\d.]+)/i, 'p1');
+            parseSeg(/P2:\s*([\d.]+)\/([\d.]+)/i, 'p2');
+            parseSeg(/P3:\s*([\d.]+)\/([\d.]+)/i, 'p3');
+            parseSeg(/P4:\s*([\d.]+)\/([\d.]+)/i, 'p4');
+          }
+        });
+        return totals;
+      }
+
+      window.switchAnalyticsSubtab = function(subtab) {
+        currentAnalyticsSubtab = subtab || 'overview';
+        document.querySelectorAll('.an-subtab-btn').forEach((btn) => {
+          const active = btn.dataset.anSubtab === currentAnalyticsSubtab;
+          btn.className = `an-subtab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs transition ${
+            active ? 'font-bold bg-blue-700 text-white shadow-sm' : 'font-semibold text-slate-600 hover:bg-slate-100'
+          }`;
+        });
+        document.querySelectorAll('.an-subpanel').forEach((p) => {
+          p.classList.toggle('hidden', p.id !== `an-panel-${currentAnalyticsSubtab}`);
+        });
+        renderTeacherAnalytics();
+      };
+      document.querySelectorAll('.an-subtab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => window.switchAnalyticsSubtab(btn.dataset.anSubtab));
+      });
+
+      function renderAnalyticsByClass(examFiltered) {
+        const allClasses = [...new Set([
+          ...state.students.map((st) => st.className).filter(Boolean),
+          ...examFiltered.map((s) => s.studentClass).filter(Boolean)
+        ])].sort();
+        const badge = $('an-class-summary-badge');
+        if (badge) badge.textContent = `${allClasses.length} lớp`;
+
+        const rows = allClasses.map((cls) => {
+          const roster = state.students.filter((st) => st.className === cls);
+          const subs = examFiltered.filter((s) => s.studentClass === cls);
+          const scores = subs.map((s) => Number(s.score) || 0);
+          const avg = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
+          const maxS = scores.length ? Math.max(...scores) : 0;
+          const minS = scores.length ? Math.min(...scores) : 0;
+          const passCnt = scores.filter((x) => x >= 5).length;
+          const passPct = scores.length ? Math.round((passCnt / scores.length) * 100) : 0;
+          const pt = extractSubPartTotals(subs);
+          const pStr = ['p1', 'p2', 'p3', 'p4'].map((k, idx) => {
+            const pct = pt[k][1] > 0 ? Math.round((pt[k][0] / pt[k][1]) * 100) : 0;
+            return `P${idx + 1}:${pct}%`;
+          }).join(' • ');
+          const uniqueSubmitters = new Set(subs.map((s) => (s.studentName || '').trim().toLowerCase())).size;
+          return { cls, rosterCount: roster.length, subCount: subs.length, uniqueSubmitters, avg, maxS, minS, passCnt, passPct, pStr };
+        });
+
+        const tbody = $('an-by-class-body');
+        if (tbody) {
+          tbody.innerHTML = rows.map((r) => `
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-3 font-bold text-slate-900">Lớp ${escapeHtml(r.cls)}</td>
+              <td class="px-4 py-3 text-xs text-slate-600">${r.rosterCount ? `${r.uniqueSubmitters}/${r.rosterCount} HS` : `${r.subCount} lượt nộp`} <span class="text-slate-400">(${r.subCount} bài)</span></td>
+              <td class="px-4 py-3 font-extrabold ${r.avg >= 6.5 ? 'text-emerald-700' : r.avg >= 5 ? 'text-blue-700' : 'text-rose-600'}">${r.subCount ? r.avg.toFixed(2) : '—'}</td>
+              <td class="px-4 py-3 text-xs text-slate-700">${r.subCount ? `${r.maxS.toFixed(1)} / ${r.minS.toFixed(1)}` : '—'}</td>
+              <td class="px-4 py-3 text-xs font-semibold">${r.subCount ? `<span class="px-2 py-0.5 rounded-full ${r.passPct >= 70 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">${r.passCnt}/${r.subCount} (${r.passPct}%)</span>` : '—'}</td>
+              <td class="px-4 py-3 text-xs text-slate-600 font-mono">${r.subCount ? r.pStr : '—'}</td>
+              <td class="px-4 py-3 text-right space-x-1">
+                <button type="button" data-pick-cls="${escapeHtml(r.cls)}" class="an-pick-cls px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold">Chi tiết lớp</button>
+              </td>
+            </tr>
+          `).join('') || '<tr><td colspan="7" class="px-4 py-6 text-center text-xs text-slate-400">Chưa có dữ liệu lớp học.</td></tr>';
+
+          tbody.querySelectorAll('.an-pick-cls').forEach((b) => b.addEventListener('click', () => {
+            const sel = $('an-sub-class-sel');
+            if (sel) { sel.value = b.dataset.pickCls; renderAnalyticsClassStudents(examFiltered); }
+          }));
+        }
+
+        const cSel = $('an-sub-class-sel');
+        if (cSel) {
+          const curC = cSel.value && allClasses.includes(cSel.value) ? cSel.value : (allClasses[0] || '');
+          cSel.innerHTML = allClasses.map((c) => `<option value="${escapeHtml(c)}" ${curC === c ? 'selected' : ''}>Lớp ${escapeHtml(c)}</option>`).join('') || '<option value="">Chưa có lớp</option>';
+          renderAnalyticsClassStudents(examFiltered);
+        }
+
+        const canvas = $('chart-an-by-class');
+        if (canvas && window.Chart) {
+          if (state.charts.anByClass) state.charts.anByClass.destroy();
+          state.charts.anByClass = new Chart(canvas.getContext('2d'), {
+            type: 'bar',
+            data: {
+              labels: rows.map((r) => `Lớp ${r.cls}`),
+              datasets: [{
+                label: 'Điểm trung bình (/10)',
+                data: rows.map((r) => Number(r.avg.toFixed(2))),
+                backgroundColor: '#2563eb',
+                borderRadius: 8
+              }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 10 } } }
+          });
+        }
+      }
+
+      function renderAnalyticsClassStudents(examFiltered) {
+        const cls = $('an-sub-class-sel')?.value || '';
+        const tbody = $('an-class-students-body');
+        if (!tbody) return;
+        if (!cls) {
+          tbody.innerHTML = '<tr><td colspan="5" class="px-4 py-5 text-center text-xs text-slate-400">Chưa có lớp nào.</td></tr>';
+          return;
+        }
+        const roster = state.students.filter((st) => st.className === cls);
+        const classSubs = examFiltered.filter((s) => s.studentClass === cls);
+        const nameSet = new Map();
+        roster.forEach((st) => nameSet.set((st.fullName || '').trim().toLowerCase(), st.fullName));
+        classSubs.forEach((s) => {
+          const k = (s.studentName || '').trim().toLowerCase();
+          if (k && !nameSet.has(k)) nameSet.set(k, s.studentName);
+        });
+        const items = [...nameSet.entries()].map(([k, displayName]) => {
+          const subs = classSubs.filter((s) => (s.studentName || '').trim().toLowerCase() === k);
+          const scores = subs.map((s) => Number(s.score) || 0);
+          const avg = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
+          const maxS = scores.length ? Math.max(...scores) : 0;
+          return { displayName, count: subs.length, avg, maxS };
+        }).sort((a, b) => b.avg - a.avg);
+
+        tbody.innerHTML = items.map((it) => `
+          <tr class="hover:bg-slate-50">
+            <td class="px-4 py-2.5 font-semibold text-slate-900">${escapeHtml(it.displayName)}</td>
+            <td class="px-4 py-2.5 text-xs text-slate-600">${it.count} bài</td>
+            <td class="px-4 py-2.5 font-bold ${it.count ? 'text-blue-700' : 'text-slate-400'}">${it.count ? it.avg.toFixed(1) : '—'}</td>
+            <td class="px-4 py-2.5 text-xs font-semibold text-slate-700">${it.count ? it.maxS.toFixed(1) : '—'}</td>
+            <td class="px-4 py-2.5">${it.count ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700">Đã nộp</span>' : '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-700">Chưa nộp</span>'}</td>
+          </tr>
+        `).join('') || '<tr><td colspan="5" class="px-4 py-5 text-center text-xs text-slate-400">Không có học sinh trong lớp này.</td></tr>';
+      }
+
+      function renderAnalyticsByExam(classFiltered) {
+        const badge = $('an-exam-summary-badge');
+        if (badge) badge.textContent = `${state.exams.length} phòng thi`;
+
+        const examRows = state.exams.map((ex) => {
+          const subs = classFiltered.filter((s) => s.examId === ex.id);
+          const scores = subs.map((s) => Number(s.score) || 0);
+          const avg = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : 0;
+          const maxS = scores.length ? Math.max(...scores) : 0;
+          const minS = scores.length ? Math.min(...scores) : 0;
+          const g = scores.filter((x) => x >= 8).length;
+          const k = scores.filter((x) => x >= 6.5 && x < 8).length;
+          const tb = scores.filter((x) => x >= 5 && x < 6.5).length;
+          const y = scores.filter((x) => x < 5).length;
+          return { ex, count: subs.length, avg, maxS, minS, g, k, tb, y };
+        });
+
+        const tbody = $('an-by-exam-body');
+        if (tbody) {
+          tbody.innerHTML = examRows.map((r) => `
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-3">
+                <div class="font-semibold text-slate-900 max-w-[230px] truncate">${escapeHtml(r.ex.title)}</div>
+                <div class="text-[11px] font-mono text-blue-700 font-bold">PIN: ${escapeHtml(r.ex.pin)}</div>
+              </td>
+              <td class="px-4 py-3">${r.ex.isOpen ? '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">Đang mở</span>' : '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-200 text-slate-600">Đã đóng</span>'}</td>
+              <td class="px-4 py-3 font-semibold text-slate-700">${r.count}</td>
+              <td class="px-4 py-3 font-extrabold ${r.avg >= 6.5 ? 'text-emerald-700' : r.avg >= 5 ? 'text-blue-700' : 'text-rose-600'}">${r.count ? r.avg.toFixed(2) : '—'}</td>
+              <td class="px-4 py-3 text-xs text-slate-700">${r.count ? `${r.maxS.toFixed(1)} / ${r.minS.toFixed(1)}` : '—'}</td>
+              <td class="px-4 py-3 text-xs font-mono text-slate-700">${r.count ? `${r.g} / ${r.k} / ${r.tb} / ${r.y}` : '—'}</td>
+              <td class="px-4 py-3 text-right">
+                <button type="button" data-filter-ex="${escapeHtml(r.ex.id)}" class="an-jump-ex px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold">Xem bảng điểm</button>
+              </td>
+            </tr>
+          `).join('') || '<tr><td colspan="7" class="px-4 py-6 text-center text-xs text-slate-400">Chưa có phòng thi nào.</td></tr>';
+
+          tbody.querySelectorAll('.an-jump-ex').forEach((b) => b.addEventListener('click', () => {
+            $('analytics-exam-filter').value = b.dataset.filterEx;
+            window.switchAnalyticsSubtab('overview');
+          }));
+        }
+
+        const cExam = $('chart-an-by-exam');
+        if (cExam && window.Chart) {
+          if (state.charts.anByExam) state.charts.anByExam.destroy();
+          state.charts.anByExam = new Chart(cExam.getContext('2d'), {
+            type: 'bar',
+            data: {
+              labels: examRows.map((r) => `${r.ex.pin} - ${(r.ex.title || '').slice(0, 16)}`),
+              datasets: [{ label: 'Điểm TB (/10)', data: examRows.map((r) => Number(r.avg.toFixed(2))), backgroundColor: '#0ea5e9', borderRadius: 8 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 10 } } }
+          });
+        }
+
+        const cDist = $('chart-an-score-dist');
+        if (cDist && window.Chart) {
+          const exSel = $('analytics-exam-filter')?.value || 'all';
+          const targetSubs = exSel === 'all' ? classFiltered : classFiltered.filter((s) => s.examId === exSel);
+          const sc = targetSubs.map((s) => Number(s.score) || 0);
+          const dist = [
+            sc.filter((x) => x >= 8).length,
+            sc.filter((x) => x >= 6.5 && x < 8).length,
+            sc.filter((x) => x >= 5 && x < 6.5).length,
+            sc.filter((x) => x < 5).length
+          ];
+          if (state.charts.anScoreDist) state.charts.anScoreDist.destroy();
+          state.charts.anScoreDist = new Chart(cDist.getContext('2d'), {
+            type: 'doughnut',
+            data: {
+              labels: ['Giỏi (≥8.0)', 'Khá (6.5–7.9)', 'TB (5.0–6.4)', 'Yếu (<5.0)'],
+              datasets: [{ data: dist, backgroundColor: ['#10b981', '#3b82f6', '#f59e0b', '#ef4444'] }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+          });
+        }
+      }
+
+      function renderAnalyticsByParts(filtered) {
+        const totals = extractSubPartTotals(filtered);
+        const meta = [
+          { key: 'p1', title: 'Phần I: Trắc nghiệm', color: 'blue' },
+          { key: 'p2', title: 'Phần II: Đúng / Sai', color: 'emerald' },
+          { key: 'p3', title: 'Phần III: Trả lời ngắn', color: 'amber' },
+          { key: 'p4', title: 'Phần IV: Tự luận', color: 'violet' }
+        ];
+        const cardsEl = $('an-parts-cards');
+        if (cardsEl) {
+          cardsEl.innerHTML = meta.map((m) => {
+            const [e, mx] = totals[m.key];
+            const pct = mx > 0 ? Math.round((e / mx) * 100) : 0;
+            return `
+              <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                <div class="text-xs font-bold text-slate-500">${m.title}</div>
+                <div class="text-2xl font-extrabold text-slate-900 mt-1">${mx > 0 ? `${pct}%` : '—'}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">${mx > 0 ? `Đạt ${e.toFixed(1)} / ${mx.toFixed(1)} điểm` : 'Chưa có dữ liệu'}</div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        const cParts = $('chart-an-parts');
+        if (cParts && window.Chart) {
+          if (state.charts.anParts) state.charts.anParts.destroy();
+          state.charts.anParts = new Chart(cParts.getContext('2d'), {
+            type: 'bar',
+            data: {
+              labels: meta.map((m) => m.title),
+              datasets: [{
+                label: 'Tỉ lệ đạt (%)',
+                data: meta.map((m) => totals[m.key][1] > 0 ? Math.round((totals[m.key][0] / totals[m.key][1]) * 100) : 0),
+                backgroundColor: ['#2563eb', '#10b981', '#f59e0b', '#7c3aed'],
+                borderRadius: 8
+              }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100 } } }
+          });
+        }
+
+        const agg = {};
+        filtered.forEach((s) => Object.entries(s.topicStats || {}).forEach(([k, [e, m]]) => {
+          if (!agg[k]) agg[k] = [0, 0];
+          agg[k][0] += Number(e) || 0;
+          agg[k][1] += Number(m) || 0;
+        }));
+        const allTopics = Object.entries(agg)
+          .map(([k, [e, m]]) => ({ k, e, m, pct: m > 0 ? Math.round((e / m) * 100) : 0 }))
+          .sort((a, b) => a.pct - b.pct);
+        const tBody = $('an-all-topics-body');
+        if (tBody) {
+          tBody.innerHTML = allTopics.map((t) => `
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-2.5 font-semibold text-slate-900">${escapeHtml(t.k)}</td>
+              <td class="px-4 py-2.5 text-xs text-slate-600">${t.e.toFixed(2)} / ${t.m.toFixed(2)}</td>
+              <td class="px-4 py-2.5 font-bold ${t.pct >= 70 ? 'text-emerald-700' : t.pct >= 50 ? 'text-amber-700' : 'text-rose-600'}">${t.pct}%</td>
+              <td class="px-4 py-2.5 text-xs">${t.pct >= 70 ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold">Vững</span>' : t.pct >= 50 ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">Cần củng cố</span>' : '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-semibold">Lỗ hổng lớn</span>'}</td>
+            </tr>
+          `).join('') || '<tr><td colspan="4" class="px-4 py-5 text-center text-xs text-slate-400">Chưa có thống kê mạch kiến thức.</td></tr>';
+        }
+      }
+
       function renderTeacherAnalytics() {
         const sel = $('analytics-exam-filter');
         const cur = sel.value || 'all';
-        sel.innerHTML = '<option value="all">Tất cả đề thi</option>' + state.exams.map((ex) => `<option value="${ex.id}" ${cur === ex.id ? 'selected' : ''}>${escapeHtml(ex.pin)} — ${escapeHtml(ex.title)}</option>`).join('');
-        const filtered = cur === 'all' ? state.submissions : state.submissions.filter((s) => s.examId === cur);
+        sel.innerHTML = '<option value="all">Tất cả phòng thi</option>' + state.exams.map((ex) => `<option value="${ex.id}" ${cur === ex.id ? 'selected' : ''}>${escapeHtml(ex.pin)} — ${escapeHtml(ex.title)}</option>`).join('');
+
+        const clsSel = $('analytics-class-filter');
+        const allClasses = [...new Set([
+          ...state.students.map((st) => st.className).filter(Boolean),
+          ...state.submissions.map((s) => s.studentClass).filter(Boolean)
+        ])].sort();
+        const curCls = clsSel ? (clsSel.value || 'all') : 'all';
+        if (clsSel) {
+          clsSel.innerHTML = '<option value="all">Tất cả lớp</option>' + allClasses.map((c) => `<option value="${escapeHtml(c)}" ${curCls === c ? 'selected' : ''}>Lớp ${escapeHtml(c)}</option>`).join('');
+        }
+
+        const examFiltered = cur === 'all' ? state.submissions : state.submissions.filter((s) => s.examId === cur);
+        const classFiltered = curCls === 'all' ? state.submissions : state.submissions.filter((s) => s.studentClass === curCls);
+        const filtered = examFiltered.filter((s) => curCls === 'all' || s.studentClass === curCls);
+
         $('analytics-count-badge').textContent = `${filtered.length} lượt nộp`;
         renderRosterReconciliation(cur);
+
+        // KPI strip
+        const kpiEl = $('an-kpi-strip');
+        if (kpiEl) {
+          const scores = filtered.map((s) => Number(s.score) || 0);
+          const avg = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(2) : '—';
+          const passCnt = scores.filter((x) => x >= 5).length;
+          const passPct = scores.length ? Math.round((passCnt / scores.length) * 100) : 0;
+          const topScore = scores.length ? Math.max(...scores).toFixed(1) : '—';
+          kpiEl.innerHTML = `
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm"><div class="text-xs text-slate-500 font-semibold">Tổng lượt nộp</div><div class="text-2xl font-extrabold text-slate-900 mt-1">${filtered.length}</div></div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm"><div class="text-xs text-slate-500 font-semibold">Điểm trung bình</div><div class="text-2xl font-extrabold text-blue-700 mt-1">${avg}</div></div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm"><div class="text-xs text-slate-500 font-semibold">Tỉ lệ đạt (≥ 5.0)</div><div class="text-2xl font-extrabold text-emerald-700 mt-1">${scores.length ? `${passPct}%` : '—'}</div></div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm"><div class="text-xs text-slate-500 font-semibold">Điểm cao nhất</div><div class="text-2xl font-extrabold text-amber-600 mt-1">${topScore}</div></div>
+          `;
+        }
 
         const agg = {};
         filtered.forEach((s) => Object.entries(s.topicStats || {}).forEach(([k, [e, m]]) => { if (!agg[k]) agg[k] = [0, 0]; agg[k][0] += e; agg[k][1] += m; }));
@@ -10649,7 +11156,6 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
           const s = state.submissions.find((x) => x.id === b.dataset.slip);
           if (s) openPrintableFeedbackSlip(s);
         }));
-        if (typeof renderAnalyticsProgressChart === 'function') renderAnalyticsProgressChart();
         $('analytics-table-body').querySelectorAll('.an-zalo').forEach((b) => b.addEventListener('click', () => {
           const s = state.submissions.find((x) => x.id === b.dataset.zalo);
           if (s) { copyToClipboard(buildZaloParentReport(s)); showToast(`Đã copy báo cáo Zalo cho phụ huynh em ${s.studentName}!`, 'success'); }
@@ -10661,8 +11167,20 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
         $('analytics-table-body').querySelectorAll('.an-del').forEach((b) => b.addEventListener('click', () => {
           state.submissions = state.submissions.filter((x) => x.id !== b.dataset.del); saveState(); renderTeacherAnalytics(); showToast('Đã xóa bài nộp.', 'info');
         }));
+
+        if (currentAnalyticsSubtab === 'by-class') renderAnalyticsByClass(examFiltered);
+        if (currentAnalyticsSubtab === 'by-exam') renderAnalyticsByExam(classFiltered);
+        if (currentAnalyticsSubtab === 'by-parts') renderAnalyticsByParts(filtered);
+        if (currentAnalyticsSubtab === 'progress' && typeof renderAnalyticsProgressChart === 'function') renderAnalyticsProgressChart();
+        if (window.lucide) lucide.createIcons();
       }
       $('analytics-exam-filter').addEventListener('change', renderTeacherAnalytics);
+      $('analytics-class-filter')?.addEventListener('change', renderTeacherAnalytics);
+      $('an-sub-class-sel')?.addEventListener('change', () => {
+        const cur = $('analytics-exam-filter')?.value || 'all';
+        const examFiltered = cur === 'all' ? state.submissions : state.submissions.filter((s) => s.examId === cur);
+        renderAnalyticsClassStudents(examFiltered);
+      });
       $('an-class-roster-sel').addEventListener('change', () => renderRosterReconciliation($('analytics-exam-filter').value || 'all'));
       $('btn-analytics-pull-sheet').addEventListener('click', () => pullFromSheets(false));
       $('btn-clear-submissions').addEventListener('click', () => {
@@ -13357,6 +13875,20 @@ Trả về DUY NHẤT JSON: [{"p1":[...], "p2":[...], "p3":[...]}]`;
             .map((s, idx) => ({ label: `${(s.examTitle || 'Đề').slice(0, 18)} (#${idx + 1})`, score: Number(s.score) || 0 }));
         }
 
+        const sumEl = $('an-progress-summary');
+        if (sumEl) {
+          const scs = points.map((p) => Number(p.score) || 0);
+          const avgP = scs.length ? (scs.reduce((a, b) => a + b, 0) / scs.length).toFixed(2) : '—';
+          const lastP = scs.length ? scs[scs.length - 1].toFixed(1) : '—';
+          const delta = scs.length >= 2 ? (scs[scs.length - 1] - scs[0]).toFixed(1) : null;
+          const deltaHtml = delta === null ? '—' : `${Number(delta) >= 0 ? '+' : ''}${delta}`;
+          sumEl.innerHTML = `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70"><div class="text-[11px] text-slate-500">Số đợt thi</div><div class="text-lg font-extrabold text-slate-900">${scs.length}</div></div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70"><div class="text-[11px] text-slate-500">Điểm trung bình</div><div class="text-lg font-extrabold text-blue-700">${avgP}</div></div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70"><div class="text-[11px] text-slate-500">Đợt gần nhất</div><div class="text-lg font-extrabold text-emerald-700">${lastP}</div></div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70"><div class="text-[11px] text-slate-500">Xu hướng</div><div class="text-lg font-extrabold ${Number(delta || 0) >= 0 ? 'text-emerald-700' : 'text-rose-600'}">${deltaHtml}</div></div>
+          `;
+        }
         if (state.charts.progress) state.charts.progress.destroy();
         state.charts.progress = new Chart(canvas.getContext('2d'), {
           type: 'line',
