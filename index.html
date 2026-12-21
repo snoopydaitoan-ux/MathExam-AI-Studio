@@ -484,7 +484,7 @@
             <i data-lucide="home" class="w-3.5 h-3.5"></i>
             <span>Trang chủ</span>
           </button>
-          <button id="btn-classroom-toolkit" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-200 transition" title="Vòng quay gọi tên & Đồng hồ thảo luận nhóm">
+          <button id="btn-classroom-toolkit" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-200 transition" title="Vòng quay may mắn & Đồng hồ thảo luận nhóm">
             <i data-lucide="timer" class="w-3.5 h-3.5 text-amber-600"></i>
             <span class="desktop-only-in-app hidden sm:inline">Dạy học trên lớp</span>
           </button>
@@ -1042,6 +1042,10 @@ Lời giải: $y'=3x^2-3=0 \Rightarrow x=1$. So sánh $y(0)=1, y(1)=-1, y(2)=3 \
                   <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-sky-50/70 border border-sky-200 cursor-pointer">
                     <span class="text-xs font-semibold text-sky-900">Chế độ Luyện tập (Cho phép mở Sổ tay công thức)</span>
                     <input id="cfg-allow-formulas" type="checkbox" checked class="w-4 h-4 accent-sky-600 rounded" />
+                  </label>
+                  <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 cursor-pointer">
+                    <span class="text-xs font-semibold text-indigo-900">Cho phép Gia sư hướng dẫn từng bước khi làm bài</span>
+                    <input id="cfg-allow-tutor" type="checkbox" class="w-4 h-4 accent-indigo-600 rounded" />
                   </label>
                   <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-rose-50/70 border border-rose-200 cursor-pointer">
                     <span class="text-xs font-semibold text-rose-900">Giám sát phòng thi (Cảnh báo &amp; tự nộp sau 3 lần chuyển tab)</span>
@@ -1778,9 +1782,9 @@ Lời giải: $y'=3x^2-3=0 \Rightarrow x=1$. So sánh $y(0)=1, y(1)=-1, y(2)=3 \
             </div>
           </div>
           <div class="flex items-center gap-2 flex-wrap">
-            <button id="btn-toggle-calc" type="button" class="px-2.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-bold transition flex items-center gap-1" title="Máy tính khoa học">
-              <i data-lucide="calculator" class="w-4 h-4"></i>
-              Máy tính
+            <button id="btn-toggle-calc" type="button" class="px-2.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 text-xs font-bold transition flex items-center gap-1.5" title="Máy tính Casio fx-580VN X">
+              <i data-lucide="calculator" class="w-4 h-4 text-cyan-300"></i>
+              Casio 580
             </button>
             <button id="btn-toggle-scratchpad" type="button" class="px-2.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold transition flex items-center gap-1">
               <i data-lucide="pen-tool" class="w-4 h-4"></i>
@@ -1809,63 +1813,128 @@ Lời giải: $y'=3x^2-3=0 \Rightarrow x=1$. So sánh $y(0)=1, y(1)=-1, y(2)=3 \
           </div>
         </div>
 
-        <!-- Inline Toggleable Scientific Calculator (0 Tab-Switch!) -->
-        <div id="calc-panel" class="hidden bg-slate-900 text-white rounded-2xl border border-slate-700 p-4 shadow-xl max-w-md ml-auto space-y-3 animate-fade">
-          <div class="flex items-center justify-between">
-            <div class="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
-              <i data-lucide="calculator" class="w-4 h-4"></i>
-              Máy tính khoa học tích hợp
+        <!-- Inline Toggleable CASIO fx-580VN X ClassWiz Calculator (0 Tab-Switch!) -->
+        <div id="calc-panel" class="hidden w-full max-w-[360px] ml-auto rounded-[28px] bg-gradient-to-b from-[#252a33] via-[#1b1f26] to-[#12151a] text-white border-[3px] border-[#3d4452] p-3.5 shadow-2xl space-y-2.5 animate-fade select-none">
+          <!-- Brand Header + Solar Cell -->
+          <div class="flex items-start justify-between gap-2 px-1">
+            <div>
+              <div class="text-[15px] font-black tracking-[0.18em] text-slate-100 leading-none">CASIO</div>
+              <div class="text-[11px] font-bold italic text-cyan-200 mt-0.5 tracking-wide">fx-580VN X <span class="not-italic text-[9px] font-extrabold text-amber-300 tracking-wider ml-1">CLASSWIZ</span></div>
             </div>
-            <div class="flex items-center gap-1.5">
-              <button id="btn-calc-deg" type="button" class="px-2 py-0.5 rounded bg-cyan-600 text-white text-[10px] font-bold">DEG</button>
-              <button id="btn-calc-copy" type="button" class="px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold">Copy KQ</button>
-              <button id="btn-calc-close" type="button" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 text-[10px] font-bold">Ẩn</button>
+            <div class="flex flex-col items-end gap-1">
+              <div class="w-20 h-4 rounded-sm bg-gradient-to-r from-[#2c1f1a] via-[#4a3228] to-[#2c1f1a] border border-slate-600 grid grid-cols-4 divide-x divide-slate-700/70 shadow-inner" title="Pin năng lượng mặt trời">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button id="btn-calc-copy" type="button" class="px-1.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[9px] font-bold">Copy KQ</button>
+                <button id="btn-calc-close" type="button" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 text-[9px] font-bold">Ẩn</button>
+              </div>
             </div>
           </div>
-          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-right font-mono">
-            <div id="calc-expr-preview" class="text-[11px] text-slate-400 min-h-[16px] truncate"></div>
-            <input id="calc-display" type="text" value="" placeholder="0" class="w-full bg-transparent text-right text-xl font-extrabold text-cyan-200 outline-none" />
+
+          <!-- LCD Screen (Classic Sage-Grey Dot-Matrix Style) -->
+          <div class="rounded-xl bg-[#d2dcc9] border-[3px] border-[#0f1318] shadow-inner px-3 py-2 text-[#111827] font-mono">
+            <!-- Status Indicators -->
+            <div class="flex items-center justify-between text-[9px] font-extrabold tracking-wide border-b border-[#98a68e]/60 pb-0.5 mb-1">
+              <div class="flex items-center gap-1.5">
+                <span id="casio-ind-shift" class="px-1 rounded bg-[#111827] text-[#d2dcc9] opacity-15 transition">S</span>
+                <span id="casio-ind-alpha" class="px-1 rounded bg-[#881337] text-[#d2dcc9] opacity-15 transition">A</span>
+                <span id="casio-ind-mode" class="px-1 rounded bg-[#1e293b]/15 text-[#111827]">Math</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="casio-ind-deg" class="font-black text-[#111827]">D</span>
+                <span class="opacity-70">Fix:Off</span>
+              </div>
+            </div>
+
+            <!-- Normal Calculation Screen -->
+            <div id="casio-screen-main">
+              <input id="calc-display" type="text" value="" placeholder="0" autocomplete="off" class="w-full bg-transparent text-left text-[15px] font-bold text-[#0f172a] outline-none placeholder-[#64748b]" />
+              <div class="flex items-end justify-between gap-2 mt-1 min-h-[26px]">
+                <div id="calc-expr-preview" class="text-[9px] text-[#334155] truncate max-w-[45%]"></div>
+                <div id="casio-result" class="text-right text-[20px] font-black text-[#0b1220] leading-none truncate">0</div>
+              </div>
+            </div>
+
+            <!-- Mode 2: Equation Solver (ax^2 + bx + c = 0 / ax^3 + bx^2 + cx + d = 0) -->
+            <div id="casio-screen-eq" class="hidden space-y-1.5 text-[10px]">
+              <div class="flex items-center justify-between font-bold text-[#0f172a]">
+                <span>Giải PT đa thức:</span>
+                <div class="flex gap-1">
+                  <button id="casio-eq-deg2" type="button" class="px-1.5 py-0.5 rounded bg-[#111827] text-[#d2dcc9] font-bold">Bậc 2</button>
+                  <button id="casio-eq-deg3" type="button" class="px-1.5 py-0.5 rounded bg-[#98a68e]/50 text-[#111827] font-bold">Bậc 3</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-4 gap-1">
+                <label class="flex flex-col"><span class="text-[8px] font-bold">a</span><input id="casio-eq-a" type="number" step="any" value="1" class="w-full px-1 py-0.5 rounded bg-white/80 border border-[#7c8a72] text-[10px] font-bold" /></label>
+                <label class="flex flex-col"><span class="text-[8px] font-bold">b</span><input id="casio-eq-b" type="number" step="any" value="-3" class="w-full px-1 py-0.5 rounded bg-white/80 border border-[#7c8a72] text-[10px] font-bold" /></label>
+                <label class="flex flex-col"><span class="text-[8px] font-bold">c</span><input id="casio-eq-c" type="number" step="any" value="2" class="w-full px-1 py-0.5 rounded bg-white/80 border border-[#7c8a72] text-[10px] font-bold" /></label>
+                <label id="casio-eq-d-wrap" class="hidden flex flex-col"><span class="text-[8px] font-bold">d</span><input id="casio-eq-d" type="number" step="any" value="0" class="w-full px-1 py-0.5 rounded bg-white/80 border border-[#7c8a72] text-[10px] font-bold" /></label>
+              </div>
+              <div class="flex items-center justify-between gap-1">
+                <div id="casio-eq-out" class="text-[10px] font-extrabold text-[#0f172a] leading-tight">x₁ = 2 ; x₂ = 1</div>
+                <button id="casio-eq-solve" type="button" class="px-2 py-0.5 rounded bg-blue-700 text-white font-bold shrink-0">Giải =</button>
+              </div>
+            </div>
           </div>
-          <div class="grid grid-cols-5 gap-1.5 text-xs font-bold">
-            <button type="button" data-ck="sin(" class="ck-btn py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300">sin</button>
-            <button type="button" data-ck="cos(" class="ck-btn py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300">cos</button>
-            <button type="button" data-ck="tan(" class="ck-btn py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300">tan</button>
-            <button type="button" data-ck="ln(" class="ck-btn py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300">ln</button>
-            <button type="button" data-ck="log(" class="ck-btn py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300">log</button>
 
-            <button type="button" data-ck="sqrt(" class="ck-btn py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300">√</button>
-            <button type="button" data-ck="^2" class="ck-btn py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300">x²</button>
-            <button type="button" data-ck="^" class="ck-btn py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300">xʸ</button>
-            <button type="button" data-ck="C(" class="ck-btn py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300" title="Tổ hợp C(n,k)">nCr</button>
-            <button type="button" data-ck="!" class="ck-btn py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300">n!</button>
+          <!-- Top Control Keys (SHIFT / ALPHA / MODE / DEG-RAD) -->
+          <div class="grid grid-cols-4 gap-1.5 items-center pt-0.5">
+            <button id="btn-casio-shift" type="button" class="py-1.5 rounded-full bg-[#323946] hover:bg-[#414a5c] border border-slate-600 text-[10px] font-black text-amber-300 shadow">SHIFT</button>
+            <button id="btn-casio-alpha" type="button" class="py-1.5 rounded-full bg-[#323946] hover:bg-[#414a5c] border border-slate-600 text-[10px] font-black text-rose-300 shadow">ALPHA</button>
+            <button id="btn-casio-menu" type="button" class="py-1.5 rounded-full bg-[#323946] hover:bg-[#414a5c] border border-slate-600 text-[10px] font-black text-sky-200 shadow" title="Chuyển chế độ Tính toán / Giải PT bậc 2,3">MENU</button>
+            <button id="btn-calc-deg" type="button" class="py-1.5 rounded-full bg-[#0e7490] hover:bg-[#0891b2] border border-cyan-500 text-[10px] font-black text-white shadow">DEG</button>
+          </div>
 
-            <button type="button" data-ck="(" class="ck-btn py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">(</button>
-            <button type="button" data-ck=")" class="ck-btn py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">)</button>
-            <button type="button" data-ck="," class="ck-btn py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">,</button>
-            <button type="button" data-ck="DEL" class="ck-btn py-2 rounded-lg bg-rose-900/70 hover:bg-rose-800 text-rose-200">⌫</button>
-            <button type="button" data-ck="CLR" class="ck-btn py-2 rounded-lg bg-rose-700 hover:bg-rose-600 text-white">AC</button>
+          <!-- Scientific Function Rows (Authentic fx-580VN X Layout) -->
+          <div class="grid grid-cols-6 gap-1 text-[10px] font-bold">
+            <button type="button" data-ck="sqrt(" data-shift="cbrt(" class="ck-btn py-1.5 rounded-md bg-[#2a303b] hover:bg-[#3a4252] border border-slate-600/80 text-slate-100 leading-tight"><span class="block text-[7px] text-amber-300 font-semibold">∛</span>√□</button>
+            <button type="button" data-ck="^2" data-shift="^3" class="ck-btn py-1.5 rounded-md bg-[#2a303b] hover:bg-[#3a4252] border border-slate-600/80 text-slate-100 leading-tight"><span class="block text-[7px] text-amber-300 font-semibold">x³</span>x²</button>
+            <button type="button" data-ck="^" data-shift="^(1/" class="ck-btn py-1.5 rounded-md bg-[#2a303b] hover:bg-[#3a4252] border border-slate-600/80 text-slate-100 leading-tight"><span class="block text-[7px] text-amber-300 font-semibold">ⁿ√</span>xⁿ</button>
+            <button type="button" data-ck="log(" data-shift="10^" class="ck-btn py-1.5 rounded-md bg-[#2a303b] hover:bg-[#3a4252] border border-slate-600/80 text-slate-100 leading-tight"><span class="block text-[7px] text-amber-300 font-semibold">10ˣ</span>log</button>
+            <button type="button" data-ck="ln(" data-shift="e^" class="ck-btn py-1.5 rounded-md bg-[#2a303b] hover:bg-[#3a4252] border border-slate-600/80 text-slate-100 leading-tight"><span class="block text-[7px] text-amber-300 font-semibold">eˣ</span>ln</button>
+            <button type="button" data-ck="abs(" data-shift="%" class="ck-btn py-1.5 rounded-md bg-[#2a303b] hover:bg-[#3a4252] border border-slate-600/80 text-slate-100 leading-tight"><span class="block text-[7px] text-amber-300 font-semibold">%</span>|x|</button>
 
-            <button type="button" data-ck="7" class="ck-btn py-2 rounded-lg bg-slate-700/80 hover:bg-slate-600">7</button>
-            <button type="button" data-ck="8" class="ck-btn py-2 rounded-lg bg-slate-700/80 hover:bg-slate-600">8</button>
-            <button type="button" data-ck="9" class="ck-btn py-2 rounded-lg bg-slate-700/80 hover:bg-slate-600">9</button>
-            <button type="button" data-ck="/" class="ck-btn py-2 rounded-lg bg-blue-900/70 hover:bg-blue-800 text-blue-200">÷</button>
-            <button type="button" data-ck="pi" class="ck-btn py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300">π</button>
+            <button type="button" data-ck="-" data-shift="(-)" class="ck-btn py-1.5 rounded-md bg-[#2a303b] hover:bg-[#3a4252] border border-slate-600/80 text-slate-100 leading-tight"><span class="block text-[7px] text-amber-300 font-semibold">âm</span>(−)</button>
+            <button type="button" data-ck="sin(" data-shift="asin(" class="ck-btn py-1.5 rounded-md bg-[#2a303b] hover:bg-[#3a4252] border border-slate-600/80 text-cyan-200 leading-tight"><span class="block text-[7px] text-amber-300 font-semibold">sin⁻¹</span>sin</button>
+            <button type="button" data-ck="cos(" data-shift="acos(" class="ck-btn py-1.5 rounded-md bg-[#2a303b] hover:bg-[#3a4252] border border-slate-600/80 text-cyan-200 leading-tight"><span class="block text-[7px] text-amber-300 font-semibold">cos⁻¹</span>cos</button>
+            <button type="button" data-ck="tan(" data-shift="atan(" class="ck-btn py-1.5 rounded-md bg-[#2a303b] hover:bg-[#3a4252] border border-slate-600/80 text-cyan-200 leading-tight"><span class="block text-[7px] text-amber-300 font-semibold">tan⁻¹</span>tan</button>
+            <button type="button" data-ck="C(" data-shift="P(" class="ck-btn py-1.5 rounded-md bg-[#2a303b] hover:bg-[#3a4252] border border-slate-600/80 text-amber-200 leading-tight" title="Tổ hợp C(n,k) / SHIFT: Chỉnh hợp P(n,k)"><span class="block text-[7px] text-amber-300 font-semibold">nPr</span>nCr</button>
+            <button type="button" data-ck="!" data-shift="logB(" class="ck-btn py-1.5 rounded-md bg-[#2a303b] hover:bg-[#3a4252] border border-slate-600/80 text-amber-200 leading-tight" title="Giai thừa n! / SHIFT: logₐ(b)"><span class="block text-[7px] text-amber-300 font-semibold">logₐ</span>n!</button>
 
-            <button type="button" data-ck="4" class="ck-btn py-2 rounded-lg bg-slate-700/80 hover:bg-slate-600">4</button>
-            <button type="button" data-ck="5" class="ck-btn py-2 rounded-lg bg-slate-700/80 hover:bg-slate-600">5</button>
-            <button type="button" data-ck="6" class="ck-btn py-2 rounded-lg bg-slate-700/80 hover:bg-slate-600">6</button>
-            <button type="button" data-ck="*" class="ck-btn py-2 rounded-lg bg-blue-900/70 hover:bg-blue-800 text-blue-200">×</button>
-            <button type="button" data-ck="e" class="ck-btn py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300">e</button>
+            <button type="button" data-ck="(" class="ck-btn py-1.5 rounded-md bg-[#2a303b] hover:bg-[#3a4252] border border-slate-600/80 text-slate-200">(</button>
+            <button type="button" data-ck=")" class="ck-btn py-1.5 rounded-md bg-[#2a303b] hover:bg-[#3a4252] border border-slate-600/80 text-slate-200">)</button>
+            <button type="button" data-ck="," class="ck-btn py-1.5 rounded-md bg-[#2a303b] hover:bg-[#3a4252] border border-slate-600/80 text-slate-200">,</button>
+            <button type="button" data-ck="pi" data-shift="e" class="ck-btn py-1.5 rounded-md bg-[#2a303b] hover:bg-[#3a4252] border border-slate-600/80 text-amber-200 leading-tight"><span class="block text-[7px] text-rose-300 font-semibold">e</span>π</button>
+            <button id="btn-casio-sd" type="button" class="py-1.5 rounded-md bg-[#334155] hover:bg-[#475569] border border-slate-500 text-emerald-200 font-black" title="Chuyển đổi Phân số ⇔ Số thập phân">S⇔D</button>
+            <button type="button" data-ck="Ans" class="ck-btn py-1.5 rounded-md bg-[#2a303b] hover:bg-[#3a4252] border border-slate-600/80 text-sky-200">Ans</button>
+          </div>
 
-            <button type="button" data-ck="1" class="ck-btn py-2 rounded-lg bg-slate-700/80 hover:bg-slate-600">1</button>
-            <button type="button" data-ck="2" class="ck-btn py-2 rounded-lg bg-slate-700/80 hover:bg-slate-600">2</button>
-            <button type="button" data-ck="3" class="ck-btn py-2 rounded-lg bg-slate-700/80 hover:bg-slate-600">3</button>
-            <button type="button" data-ck="-" class="ck-btn py-2 rounded-lg bg-blue-900/70 hover:bg-blue-800 text-blue-200">−</button>
-            <button type="button" data-ck="EQ" class="ck-btn row-span-2 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-base">=</button>
+          <!-- Classic fx-580VN X Numeric Keypad -->
+          <div class="grid grid-cols-5 gap-1.5 text-sm font-black pt-0.5">
+            <button type="button" data-ck="7" class="ck-btn py-2.5 rounded-lg bg-[#e5e7eb] hover:bg-white text-slate-900 shadow-sm">7</button>
+            <button type="button" data-ck="8" class="ck-btn py-2.5 rounded-lg bg-[#e5e7eb] hover:bg-white text-slate-900 shadow-sm">8</button>
+            <button type="button" data-ck="9" class="ck-btn py-2.5 rounded-lg bg-[#e5e7eb] hover:bg-white text-slate-900 shadow-sm">9</button>
+            <button type="button" data-ck="DEL" class="ck-btn py-2.5 rounded-lg bg-[#2563eb] hover:bg-[#3b82f6] text-white text-xs shadow-sm">DEL</button>
+            <button type="button" data-ck="CLR" class="ck-btn py-2.5 rounded-lg bg-[#1d4ed8] hover:bg-[#2563eb] text-white text-xs shadow-sm">AC</button>
 
-            <button type="button" data-ck="0" class="ck-btn col-span-2 py-2 rounded-lg bg-slate-700/80 hover:bg-slate-600">0</button>
-            <button type="button" data-ck="." class="ck-btn py-2 rounded-lg bg-slate-700/80 hover:bg-slate-600">.</button>
-            <button type="button" data-ck="+" class="ck-btn py-2 rounded-lg bg-blue-900/70 hover:bg-blue-800 text-blue-200">+</button>
+            <button type="button" data-ck="4" class="ck-btn py-2.5 rounded-lg bg-[#e5e7eb] hover:bg-white text-slate-900 shadow-sm">4</button>
+            <button type="button" data-ck="5" class="ck-btn py-2.5 rounded-lg bg-[#e5e7eb] hover:bg-white text-slate-900 shadow-sm">5</button>
+            <button type="button" data-ck="6" class="ck-btn py-2.5 rounded-lg bg-[#e5e7eb] hover:bg-white text-slate-900 shadow-sm">6</button>
+            <button type="button" data-ck="*" class="ck-btn py-2.5 rounded-lg bg-[#374151] hover:bg-[#4b5563] text-white shadow-sm">×</button>
+            <button type="button" data-ck="/" class="ck-btn py-2.5 rounded-lg bg-[#374151] hover:bg-[#4b5563] text-white shadow-sm">÷</button>
+
+            <button type="button" data-ck="1" class="ck-btn py-2.5 rounded-lg bg-[#e5e7eb] hover:bg-white text-slate-900 shadow-sm">1</button>
+            <button type="button" data-ck="2" class="ck-btn py-2.5 rounded-lg bg-[#e5e7eb] hover:bg-white text-slate-900 shadow-sm">2</button>
+            <button type="button" data-ck="3" class="ck-btn py-2.5 rounded-lg bg-[#e5e7eb] hover:bg-white text-slate-900 shadow-sm">3</button>
+            <button type="button" data-ck="+" class="ck-btn py-2.5 rounded-lg bg-[#374151] hover:bg-[#4b5563] text-white shadow-sm">+</button>
+            <button type="button" data-ck="-" class="ck-btn py-2.5 rounded-lg bg-[#374151] hover:bg-[#4b5563] text-white shadow-sm">−</button>
+
+            <button type="button" data-ck="0" class="ck-btn py-2.5 rounded-lg bg-[#e5e7eb] hover:bg-white text-slate-900 shadow-sm">0</button>
+            <button type="button" data-ck="." class="ck-btn py-2.5 rounded-lg bg-[#e5e7eb] hover:bg-white text-slate-900 shadow-sm">.</button>
+            <button type="button" data-ck="*10^" class="ck-btn py-2.5 rounded-lg bg-[#e5e7eb] hover:bg-white text-slate-900 text-[11px] shadow-sm">×10ˣ</button>
+            <button type="button" data-ck="Ans" class="ck-btn py-2.5 rounded-lg bg-[#374151] hover:bg-[#4b5563] text-cyan-200 text-xs shadow-sm">Ans</button>
+            <button type="button" data-ck="EQ" class="ck-btn py-2.5 rounded-lg bg-[#0284c7] hover:bg-[#0ea5e9] text-white text-base shadow-sm">=</button>
           </div>
         </div>
 
@@ -3809,7 +3878,7 @@ Yêu cầu bắt buộc:
             inp.type = inp.type === 'password' ? 'text' : 'password';
           });
         }
-        if (getSheetsUrl()) pullFromSheets(true);
+        if (getSheetsUrl()) { pullFromSheets(true).then(() => refreshActiveViewAfterSync()); }
         if (window.lucide) lucide.createIcons();
       }
       function closeModal() { if (typeof fcState !== 'undefined') fcState.fullscreen = false; if (window._ggbRafId) { cancelAnimationFrame(window._ggbRafId); window._ggbRafId = null; } if (window._ggbRecorder && window._ggbRecorder.state === 'recording') { try { window._ggbRecorder.stop(); } catch (e) {} } if (window._ggbRecTimer) { clearInterval(window._ggbRecTimer); window._ggbRecTimer = null; } const mv = $('modal-body')?.querySelector('video'); if (mv) { try { mv.pause(); } catch (e) {} } $('modal-overlay').classList.add('hidden'); }
@@ -4020,6 +4089,9 @@ function jsonOut(o) {
       function getSheetsUrl() { return (state.settings.sheetsWebAppUrl || '').trim(); }
       let _lastSyncDigest = '';
       let _isSyncingNow = false;
+      const _recentlyDeletedExamIds = new Set();
+      const _recentlyDeletedSubIds = new Set();
+      const _pendingLocalSubIds = new Set();
 
       function updateRealtimeSyncPills(statusText, isConnected) {
         document.querySelectorAll('.rt-sync-pill').forEach((el) => {
@@ -4099,13 +4171,23 @@ function jsonOut(o) {
           updateRealtimeSyncPills('○ Lưu nội bộ', false);
           return false;
         }
+        const cleanPayload = sanitizeSheetPayload(payload);
+        const bodyStr = JSON.stringify(cleanPayload);
         try {
-          const cleanPayload = sanitizeSheetPayload(payload);
-          const bodyStr = JSON.stringify(cleanPayload);
-          const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: bodyStr });
+          const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const timer = ctrl ? setTimeout(() => ctrl.abort(), 10000) : null;
+          const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: bodyStr, signal: ctrl ? ctrl.signal : undefined });
+          if (timer) clearTimeout(timer);
           let resJson = null;
           try { resJson = await r.json(); } catch (e) {}
           if (r.ok && (!resJson || resJson.ok !== false)) {
+            if (payload && payload.action === 'push_all') {
+              if (Array.isArray(payload.exams)) _recentlyDeletedExamIds.clear();
+              if (Array.isArray(payload.submissions)) _recentlyDeletedSubIds.clear();
+            }
+            if (payload && payload.action === 'submit_exam' && payload.submission && payload.submission.id) {
+              _pendingLocalSubIds.delete(payload.submission.id);
+            }
             _lastSyncDigest = JSON.stringify({ exams: state.exams, submissions: state.submissions, students: state.students, resources: state.resources, teachers: state.teacherAccounts });
             updateRealtimeSyncPills('● Live 5s', true);
             const log = $('sheets-sync-log');
@@ -4114,16 +4196,18 @@ function jsonOut(o) {
             return true;
           }
           const errMsg = resJson && resJson.error ? resJson.error : 'Google Sheets từ chối ghi dữ liệu.';
+          updateRealtimeSyncPills('○ Lỗi đồng bộ', false);
           if (!silent) showToast(`Lỗi đồng bộ Sheet: ${errMsg}`, 'error');
           return false;
         } catch (e) {
           try {
-            const cleanPayload = sanitizeSheetPayload(payload);
-            await fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(cleanPayload) });
-            updateRealtimeSyncPills('● Live 5s', true);
+            await fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: bodyStr });
+            updateRealtimeSyncPills('● Đang đồng bộ', true);
+            setTimeout(() => { if (getSheetsUrl()) pullFromSheets(true); }, 2200);
             if (!silent) showToast('Đã gửi dữ liệu đồng bộ lên Google Sheets!', 'success');
             return true;
           } catch (e2) {
+            updateRealtimeSyncPills('○ Mất kết nối', false);
             if (!silent) showToast('Không kết nối được Google Sheets — kiểm tra URL Web App (quyền Anyone).', 'error');
             return false;
           }
@@ -4142,27 +4226,70 @@ function jsonOut(o) {
         _isSyncingNow = true;
         _activePullPromise = (async () => {
           try {
-            const r = await fetch(`${url}${url.includes('?') ? '&' : '?'}action=pull_all&_t=${Date.now()}`, { cache: 'no-store' });
+            const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const timer = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
+            const r = await fetch(`${url}${url.includes('?') ? '&' : '?'}action=pull_all&_t=${Date.now()}`, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined });
+            if (timer) clearTimeout(timer);
             const d = await r.json();
             if (d && d.ok) {
+              const wasFirstPull = !_hasPulledFromSheetOnce;
               _hasPulledFromSheetOnce = true;
-              const serverExams = Array.isArray(d.exams) ? d.exams : [];
-              const nextExams = serverExams.length ? serverExams : state.exams;
+              const rawServerExams = Array.isArray(d.exams) ? d.exams : [];
+              const serverExams = rawServerExams.filter((ex) => ex && !_recentlyDeletedExamIds.has(ex.id));
+              const isAuthoritativeEmptyExams = Array.isArray(d.exams) && rawServerExams.length === 0 && (
+                !wasFirstPull ||
+                _recentlyDeletedExamIds.size > 0 ||
+                !state.user ||
+                state.user.role === 'student'
+              );
+              const nextExams = serverExams.length
+                ? serverExams
+                : (isAuthoritativeEmptyExams ? [] : state.exams.filter((ex) => ex && !_recentlyDeletedExamIds.has(ex.id)));
+              const validExamIds = new Set(nextExams.map((ex) => ex.id).filter(Boolean));
+              const validExamPins = new Set(nextExams.map((ex) => ex.pin).filter(Boolean));
+              const enforceExamCascade = Array.isArray(d.exams) && (serverExams.length > 0 || isAuthoritativeEmptyExams);
 
-              const serverSubs = Array.isArray(d.submissions) ? d.submissions.slice().reverse().map((s) => ({ ...s, score: Number(s.score) || 0 })) : [];
+              const serverSubs = (Array.isArray(d.submissions) ? d.submissions : [])
+                .slice()
+                .reverse()
+                .map((s) => ({ ...s, score: Number(s.score) || 0 }))
+                .filter((s) => {
+                  if (!s) return false;
+                  if (s.id && _recentlyDeletedSubIds.has(s.id)) return false;
+                  if (s.examId && _recentlyDeletedExamIds.has(s.examId)) return false;
+                  if (enforceExamCascade && s.examId && !validExamIds.has(s.examId) && !(s.examPin && validExamPins.has(s.examPin))) return false;
+                  return true;
+                });
+
+              // Clear pending IDs once the server returns them
+              const serverSubKeys = new Set(serverSubs.map((s) => s.id || `${s.examId}_${s.studentName}_${s.submittedAt}`));
+              serverSubs.forEach((s) => { if (s.id && _pendingLocalSubIds.has(s.id)) _pendingLocalSubIds.delete(s.id); });
+
+              // Authoritative server submissions + only in-flight local student submissions not yet returned
               const subMap = new Map();
-              [...state.submissions, ...serverSubs].forEach((s) => {
+              serverSubs.forEach((s) => {
                 const k = s.id || `${s.examId}_${s.studentName}_${s.submittedAt}`;
-                const existing = subMap.get(k);
-                if (!existing) {
+                subMap.set(k, s);
+              });
+              state.submissions.forEach((s) => {
+                if (!s) return;
+                if (s.id && _recentlyDeletedSubIds.has(s.id)) return;
+                if (s.examId && _recentlyDeletedExamIds.has(s.examId)) return;
+                if (enforceExamCascade && s.examId && !validExamIds.has(s.examId) && !(s.examPin && validExamPins.has(s.examPin))) return;
+                const k = s.id || `${s.examId}_${s.studentName}_${s.submittedAt}`;
+                const isPending = s.id && _pendingLocalSubIds.has(s.id);
+                if (isPending && !subMap.has(k)) {
                   subMap.set(k, { ...s, score: Number(s.score) || 0 });
-                } else {
-                  const hasRichNew = Array.isArray(s.details) && s.details.length > 0;
-                  const hasRichOld = Array.isArray(existing.details) && existing.details.length > 0;
-                  if (hasRichNew && !hasRichOld) subMap.set(k, { ...s, score: Number(s.score) || 0 });
+                } else if (subMap.has(k)) {
+                  const serverItem = subMap.get(k);
+                  const hasRichLocal = Array.isArray(s.details) && s.details.length > 0;
+                  const hasRichServer = Array.isArray(serverItem.details) && serverItem.details.length > 0;
+                  if (hasRichLocal && !hasRichServer) subMap.set(k, { ...s, score: Number(s.score) || 0 });
+                } else if (!Array.isArray(d.submissions) && !serverSubKeys.has(k)) {
+                  subMap.set(k, { ...s, score: Number(s.score) || 0 });
                 }
               });
-              const nextSubs = (serverSubs.length || state.submissions.length) ? Array.from(subMap.values()) : state.submissions;
+              const nextSubs = Array.from(subMap.values());
 
               const nextStudents = Array.isArray(d.students) && d.students.length ? d.students : state.students;
 
@@ -4199,7 +4326,8 @@ function jsonOut(o) {
             }
             return false;
           } catch (e) {
-            if (!silent) showToast('Lỗi tải dữ liệu từ Google Sheets.', 'error');
+            updateRealtimeSyncPills('○ Mất kết nối', false);
+            if (!silent) showToast('Lỗi tải dữ liệu từ Google Sheets — kiểm tra mạng hoặc URL Web App.', 'error');
             return false;
           } finally {
             _isSyncingNow = false;
@@ -4381,7 +4509,18 @@ function jsonOut(o) {
         const u = $('login-username').value.trim();
         const p = $('login-password').value.trim();
         if (getSheetsUrl()) {
-          await pullFromSheets(true);
+          const btnTxt = $('login-submit-text');
+          const origTxt = btnTxt ? btnTxt.textContent : '';
+          const submitBtn = $('login-form').querySelector('button[type="submit"]');
+          if (btnTxt) btnTxt.textContent = 'Đang đồng bộ máy chủ...';
+          if (submitBtn) submitBtn.disabled = true;
+          try {
+            const ok = await pullFromSheets(true);
+            if (!ok) showToast('Chưa đồng bộ được máy chủ — kiểm tra mạng hoặc URL Google Sheet.', 'warning');
+          } finally {
+            if (btnTxt) btnTxt.textContent = origTxt;
+            if (submitBtn) submitBtn.disabled = false;
+          }
         }
         if (state.loginRole === 'admin' || u.toLowerCase() === ADMIN_CREDENTIALS.email) {
           if (u.toLowerCase() === ADMIN_CREDENTIALS.email && p === ADMIN_CREDENTIALS.pass) loginAs('admin', u, 'Admin', '');
@@ -6877,6 +7016,7 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
           passScore: Math.min(10, Math.max(1, Number($('cfg-pass-score').value) || 6.5)),
           isOpen: $('cfg-open-now').checked,
           allowFormulas: $('cfg-allow-formulas').checked,
+          allowTutor: $('cfg-allow-tutor') ? $('cfg-allow-tutor').checked : false,
           antiCheat: $('cfg-anti-cheat') ? $('cfg-anti-cheat').checked : true,
           openAt: $('cfg-open-at') ? $('cfg-open-at').value : '',
           closeAt: $('cfg-close-at') ? $('cfg-close-at').value : '',
@@ -7474,6 +7614,7 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
                   <span class="px-2 py-0.5 rounded bg-violet-50 text-violet-800 font-semibold">P4: ${p4}</span>
                   <span>• ${ex.duration} phút</span>
                   ${Array.isArray(ex.targetClasses) && ex.targetClasses.length ? `<span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-bold">Lớp: ${escapeHtml(ex.targetClasses.join(', '))}</span>` : ''}
+                  <button data-tog-tutor="${ex.id}" type="button" title="Bấm để bật/tắt Gia sư hướng dẫn từng bước cho phòng thi này" class="ex-tog-tutor px-2 py-0.5 rounded font-bold transition ${ex.allowTutor === true ? 'bg-indigo-100 text-indigo-800 hover:bg-indigo-200' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}">${ex.allowTutor === true ? 'Gia sư: Cho phép' : 'Gia sư: Tắt'}</button>
                 </div>
               </div>
               <div class="pt-3 border-t border-slate-100 flex items-center justify-between flex-wrap gap-2">
@@ -7508,12 +7649,73 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
         $('t-exams-grid').querySelectorAll('.ex-grade-omr').forEach((b) => b.addEventListener('click', () => { const ex = state.exams.find((x) => x.id === b.dataset.gradeOmr); if (ex) openOmrCameraGraderModal(ex); }));
         $('t-exams-grid').querySelectorAll('.ex-ws').forEach((b) => b.addEventListener('click', () => { const ex = state.exams.find((x) => x.id === b.dataset.ws); if (ex) openPrintableWorksheet(ex); }));
         $('t-exams-grid').querySelectorAll('.ex-proj').forEach((b) => b.addEventListener('click', () => { const ex = state.exams.find((x) => x.id === b.dataset.proj); if (ex) openClassroomProjector(ex); }));
+        $('t-exams-grid').querySelectorAll('.ex-tog-tutor').forEach((b) => b.addEventListener('click', () => {
+          const ex = state.exams.find((x) => x.id === b.dataset.togTutor);
+          if (ex) {
+            ex.allowTutor = ex.allowTutor !== true;
+            saveState();
+            renderTeacherExamBank();
+            showToast(ex.allowTutor ? `Đã CHO PHÉP Gia sư hướng dẫn cho phòng ${ex.pin}!` : `Đã TẮT Gia sư hướng dẫn cho phòng ${ex.pin}.`, 'info');
+          }
+        }));
         $('t-exams-grid').querySelectorAll('.ex-tog').forEach((b) => b.addEventListener('click', () => {
           const ex = state.exams.find((x) => x.id === b.dataset.tog);
           if (ex) { ex.isOpen = !ex.isOpen; saveState(); renderTeacherExamBank(); showToast(ex.isOpen ? `Đã mở phòng ${ex.pin}!` : `Đã đóng phòng ${ex.pin}.`, 'info'); }
         }));
         $('t-exams-grid').querySelectorAll('.ex-del').forEach((b) => b.addEventListener('click', () => {
-          state.exams = state.exams.filter((x) => x.id !== b.dataset.del); saveState(); renderTeacherExamBank(); showToast('Đã xóa đề thi.', 'info');
+          const exId = b.dataset.del;
+          const target = state.exams.find((x) => x.id === exId);
+          if (!target) return;
+          const matchesTarget = (s) => s && (
+            s.examId === exId ||
+            (target.pin && s.examPin === target.pin) ||
+            (!s.examId && target.title && s.examTitle === target.title)
+          );
+          const subCount = state.submissions.filter(matchesTarget).length;
+          const mistakeCount = Array.isArray(state.mistakes)
+            ? state.mistakes.filter((m) => m && ((m.examId && m.examId === exId) || (!m.examId && target.title && m.examTitle === target.title))).length
+            : 0;
+          openModal('Xác nhận xóa phòng thi', `
+            <div class="space-y-2.5 text-sm text-slate-700">
+              <p>Bạn có chắc muốn xóa phòng thi <strong>${escapeHtml(target.title)}</strong> (Mã phòng: <strong class="font-mono text-blue-700">${escapeHtml(target.pin || '—')}</strong>)?</p>
+              <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 space-y-1">
+                <div class="font-bold">Dữ liệu sẽ bị xóa tự động cùng phòng thi:</div>
+                <div>• <strong>${subCount}</strong> bài làm của học sinh &amp; toàn bộ thống kê điểm, phổ điểm, mạch kiến thức liên quan.</div>
+                ${mistakeCount > 0 ? `<div>• <strong>${mistakeCount}</strong> mục sổ tay lỗi sai phát sinh từ phòng thi này.</div>` : ''}
+                <div>• Đồng bộ xóa trực tiếp trên Google Sheets (nếu đang kết nối).</div>
+              </div>
+              <p class="text-[11px] text-slate-500">Thao tác này không thể hoàn tác.</p>
+            </div>
+          `, [
+            { label: 'Hủy', variant: 'secondary', onClick: closeModal },
+            {
+              label: 'Xóa phòng thi & dữ liệu',
+              variant: 'danger',
+              onClick: () => {
+                _recentlyDeletedExamIds.add(exId);
+                state.exams = state.exams.filter((x) => x.id !== exId);
+                state.submissions = state.submissions.filter((s) => !matchesTarget(s));
+                if (Array.isArray(state.mistakes)) {
+                  state.mistakes = state.mistakes.filter((m) => !(m && ((m.examId && m.examId === exId) || (!m.examId && target.title && m.examTitle === target.title))));
+                }
+                if (state.activeAttempt && state.activeAttempt.exam && state.activeAttempt.exam.id === exId) {
+                  state.activeAttempt = null;
+                }
+                _lastSyncDigest = '';
+                saveState();
+                if (getSheetsUrl() && state.user && (state.user.role === 'teacher' || state.user.role === 'admin')) {
+                  pushAllToSheets(true);
+                }
+                closeModal();
+                renderTeacherExamBank();
+                if (typeof renderTeacherDashboard === 'function') renderTeacherDashboard();
+                if (typeof renderTeacherAnalytics === 'function') renderTeacherAnalytics();
+                if (typeof renderStudentLobby === 'function') renderStudentLobby();
+                if (typeof renderStudentHistory === 'function') renderStudentHistory();
+                showToast(`Đã xóa phòng thi "${target.title}" cùng ${subCount} bài làm và toàn bộ thống kê liên quan.`, 'success');
+              }
+            }
+          ]);
         }));
       }
 
@@ -11097,8 +11299,9 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
 
       function renderTeacherAnalytics() {
         const sel = $('analytics-exam-filter');
+        const prevCur = sel.value || 'all';
+        sel.innerHTML = '<option value="all">Tất cả phòng thi</option>' + state.exams.map((ex) => `<option value="${ex.id}" ${prevCur === ex.id ? 'selected' : ''}>${escapeHtml(ex.pin)} — ${escapeHtml(ex.title)}</option>`).join('');
         const cur = sel.value || 'all';
-        sel.innerHTML = '<option value="all">Tất cả phòng thi</option>' + state.exams.map((ex) => `<option value="${ex.id}" ${cur === ex.id ? 'selected' : ''}>${escapeHtml(ex.pin)} — ${escapeHtml(ex.title)}</option>`).join('');
 
         const clsSel = $('analytics-class-filter');
         const allClasses = [...new Set([
@@ -11175,7 +11378,17 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
           if (s) downloadCertificatePDF(s);
         }));
         $('analytics-table-body').querySelectorAll('.an-del').forEach((b) => b.addEventListener('click', () => {
-          state.submissions = state.submissions.filter((x) => x.id !== b.dataset.del); saveState(); renderTeacherAnalytics(); showToast('Đã xóa bài nộp.', 'info');
+          const delId = b.dataset.del;
+          _recentlyDeletedSubIds.add(delId);
+          _pendingLocalSubIds.delete(delId);
+          state.submissions = state.submissions.filter((x) => x.id !== delId);
+          _lastSyncDigest = '';
+          saveState();
+          if (getSheetsUrl() && state.user && (state.user.role === 'teacher' || state.user.role === 'admin')) {
+            pushAllToSheets(true);
+          }
+          renderTeacherAnalytics();
+          showToast('Đã xóa bài nộp và đồng bộ lên máy chủ.', 'info');
         }));
 
         if (currentAnalyticsSubtab === 'by-class') renderAnalyticsByClass(examFiltered);
@@ -11921,11 +12134,11 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
                   <span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-semibold">${escapeHtml(q.topic)}</span>
                 </div>
                 <div class="flex items-center gap-1.5">
-                  ${att.exam.allowFormulas ? `<button data-tutor="${idx}" type="button" class="tutor-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition">Gia sư từng bước</button>` : ''}
+                  ${att.exam.allowTutor === true ? `<button data-tutor="${idx}" type="button" class="tutor-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition">Gia sư từng bước</button>` : ''}
                   <button data-flag="${idx}" type="button" class="flag-btn px-2.5 py-1 rounded-lg text-xs font-semibold ${flagged ? 'bg-amber-100 text-amber-800' : 'text-slate-400 hover:bg-slate-100'}">${flagged ? '★ Đánh dấu' : '☆ Đánh dấu'}</button>
                 </div>
               </div>
-              ${att.tutorSteps && att.tutorSteps[idx] ? renderSocraticTutorBox(q, idx, att.tutorSteps[idx]) : ''}
+              ${att.exam.allowTutor === true && att.tutorSteps && att.tutorSteps[idx] ? renderSocraticTutorBox(q, idx, att.tutorSteps[idx]) : ''}
               <div class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed">${escapeHtml(q.text)}</div>
               ${q.svg || ''}${q.imgDataUrl ? `<img src="${q.imgDataUrl}" alt="Hình minh họa" class="max-h-52 mx-auto rounded-xl border border-slate-200 my-2"/>` : ''}
               ${body}
@@ -12157,6 +12370,7 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
         state.activeAttempt = null;
         state.activeResult = submission;
         state.solutionFilter = 'all';
+        if (submission && submission.id) _pendingLocalSubIds.add(submission.id);
         saveState();
         postToSheets({ action: 'submit_exam', submission }, true);
 
@@ -12680,8 +12894,16 @@ ${aiRes.text}`;
         }
       });
 
-      // ---------- INTEGRATED SCIENTIFIC CALCULATOR & FOCUS/ACCESSIBILITY CONTROLS ----------
+      // ---------- INTEGRATED CASIO fx-580VN X CLASSWIZ CALCULATOR ----------
       let calcDegMode = true;
+      let casioShift = false;
+      let casioAlpha = false;
+      let casioAns = 0;
+      let casioLastNumeric = null;
+      let casioShowFrac = false;
+      let casioEqMode = false;
+      let casioEqDegree = 2;
+
       function factorialInt(n) {
         if (n < 0 || n > 170 || !Number.isInteger(n)) return NaN;
         let r = 1; for (let i = 2; i <= n; i++) r *= i; return r;
@@ -12690,53 +12912,249 @@ ${aiRes.text}`;
         if (k < 0 || k > n || !Number.isInteger(n) || !Number.isInteger(k)) return NaN;
         return Math.round(factorialInt(n) / (factorialInt(k) * factorialInt(n - k)));
       }
+      function permInt(n, k) {
+        if (k < 0 || k > n || !Number.isInteger(n) || !Number.isInteger(k)) return NaN;
+        return Math.round(factorialInt(n) / factorialInt(n - k));
+      }
+      function logBaseCalc(a, b) {
+        return Math.log(b) / Math.log(a);
+      }
+      function toFractionText(val, maxDen = 10000) {
+        if (!Number.isFinite(val)) return null;
+        if (Math.abs(val - Math.round(val)) < 1e-10) return String(Math.round(val));
+        const sign = val < 0 ? '-' : '';
+        let x = Math.abs(val);
+        let h1 = 1, h2 = 0, k1 = 0, k2 = 1;
+        let b = x;
+        for (let i = 0; i < 30; i++) {
+          const a = Math.floor(b);
+          let aux = h1; h1 = a * h1 + h2; h2 = aux;
+          aux = k1; k1 = a * k1 + k2; k2 = aux;
+          if (k1 > maxDen) return null;
+          if (Math.abs(x - h1 / k1) < 1e-9) {
+            return `${sign}${h1}/${k1}`;
+          }
+          if (Math.abs(b - a) < 1e-12) break;
+          b = 1 / (b - a);
+        }
+        return null;
+      }
+      function formatCasioNum(val) {
+        if (!Number.isFinite(val)) return 'Math ERROR';
+        const rounded = Math.abs(val) < 1e-12 ? 0 : Math.round(val * 1e9) / 1e9;
+        return String(rounded);
+      }
       function evalSciCalc(raw) {
         let expr = String(raw || '').trim();
-        if (!expr) return '';
+        if (!expr) return { ok: false, value: null, text: '0' };
         const toRad = calcDegMode ? '(Math.PI/180)*' : '';
+        const fromRad = calcDegMode ? '*(180/Math.PI)' : '';
+        // Auto-close unmatched opening parentheses
+        const opens = (expr.match(/\(/g) || []).length;
+        const closes = (expr.match(/\)/g) || []).length;
+        if (opens > closes) expr += ')'.repeat(opens - closes);
         expr = expr
           .replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-')
+          .replace(/\bAns\b/g, `(${casioAns})`)
+          .replace(/(\d+(?:\.\d+)?)%/g, '($1/100)')
           .replace(/(\d+)!/g, 'factorialInt($1)')
           .replace(/\^/g, '**')
-          .replace(/\bpi\b/gi, 'Math.PI')
+          .replace(/\bpi\b|π/gi, 'Math.PI')
           .replace(/\be\b/g, 'Math.E')
+          .replace(/\bcbrt\(/g, 'Math.cbrt(')
           .replace(/\bsqrt\(/g, 'Math.sqrt(')
+          .replace(/\babs\(/g, 'Math.abs(')
+          .replace(/\blogB\(/g, 'logBaseCalc(')
           .replace(/\bln\(/g, 'Math.log(')
           .replace(/\blog\(/g, 'Math.log10(')
+          .replace(/\basin\(/g, `(${fromRad ? 'Math.asin' : 'Math.asin'}`)
+          .replace(/\bacos\(/g, `(${fromRad ? 'Math.acos' : 'Math.acos'}`)
+          .replace(/\batan\(/g, `(${fromRad ? 'Math.atan' : 'Math.atan'}`);
+        // Clean trig + inverse trig conversion cleanly
+        expr = expr
+          .replace(/\(Math\.asin\(([^()]+)\)/g, `(Math.asin($1)${fromRad})`)
+          .replace(/\(Math\.acos\(([^()]+)\)/g, `(Math.acos($1)${fromRad})`)
+          .replace(/\(Math\.atan\(([^()]+)\)/g, `(Math.atan($1)${fromRad})`)
           .replace(/\bsin\(/g, `Math.sin(${toRad}`)
           .replace(/\bcos\(/g, `Math.cos(${toRad}`)
           .replace(/\btan\(/g, `Math.tan(${toRad}`)
-          .replace(/\bC\(/g, 'combInt(');
+          .replace(/\bC\(/g, 'combInt(')
+          .replace(/\bP\(/g, 'permInt(');
         try {
-          const fn = new Function('factorialInt', 'combInt', `return (${expr});`);
-          const val = fn(factorialInt, combInt);
-          if (!Number.isFinite(val)) return 'Lỗi phép tính';
-          return String(Math.round(val * 1e8) / 1e8);
-        } catch (e) { return 'Lỗi cú pháp'; }
+          const fn = new Function('factorialInt', 'combInt', 'permInt', 'logBaseCalc', `return (${expr});`);
+          const val = fn(factorialInt, combInt, permInt, logBaseCalc);
+          if (!Number.isFinite(val)) return { ok: false, value: null, text: 'Math ERROR' };
+          casioAns = val;
+          casioLastNumeric = val;
+          return { ok: true, value: val, text: formatCasioNum(val) };
+        } catch (e) {
+          return { ok: false, value: null, text: 'Syntax ERROR' };
+        }
+      }
+      function updateCasioIndicators() {
+        const sInd = $('casio-ind-shift');
+        const aInd = $('casio-ind-alpha');
+        const dInd = $('casio-ind-deg');
+        const mInd = $('casio-ind-mode');
+        if (sInd) sInd.classList.toggle('opacity-15', !casioShift);
+        if (aInd) aInd.classList.toggle('opacity-15', !casioAlpha);
+        if (dInd) dInd.textContent = calcDegMode ? 'D' : 'R';
+        if (mInd) mInd.textContent = casioEqMode ? 'EQN' : 'Math';
+      }
+      function renderCasioResultDisplay() {
+        const resEl = $('casio-result');
+        if (!resEl) return;
+        if (casioLastNumeric === null) return;
+        if (casioShowFrac) {
+          const frac = toFractionText(casioLastNumeric);
+          resEl.textContent = frac || formatCasioNum(casioLastNumeric);
+        } else {
+          resEl.textContent = formatCasioNum(casioLastNumeric);
+        }
+      }
+      function solveCasioEquation() {
+        const a = Number($('casio-eq-a')?.value || 0);
+        const b = Number($('casio-eq-b')?.value || 0);
+        const c = Number($('casio-eq-c')?.value || 0);
+        const d = Number($('casio-eq-d')?.value || 0);
+        const out = $('casio-eq-out');
+        if (!out) return;
+        if (casioEqDegree === 2) {
+          if (Math.abs(a) < 1e-12) {
+            out.textContent = Math.abs(b) < 1e-12 ? (Math.abs(c) < 1e-12 ? 'Vô số nghiệm' : 'Vô nghiệm') : `x = ${formatCasioNum(-c / b)}`;
+            return;
+          }
+          const delta = b * b - 4 * a * c;
+          if (delta > 1e-12) {
+            const x1 = (-b + Math.sqrt(delta)) / (2 * a);
+            const x2 = (-b - Math.sqrt(delta)) / (2 * a);
+            out.textContent = `x₁ = ${formatCasioNum(x1)} ; x₂ = ${formatCasioNum(x2)}`;
+            casioLastNumeric = x1; casioAns = x1;
+          } else if (Math.abs(delta) <= 1e-12) {
+            const x = -b / (2 * a);
+            out.textContent = `Nghiệm kép x = ${formatCasioNum(x)}`;
+            casioLastNumeric = x; casioAns = x;
+          } else {
+            const re = formatCasioNum(-b / (2 * a));
+            const im = formatCasioNum(Math.sqrt(-delta) / Math.abs(2 * a));
+            out.textContent = `x = ${re} ± ${im}i`;
+          }
+        } else {
+          if (Math.abs(a) < 1e-12) { out.textContent = 'Nhập a ≠ 0 cho bậc 3'; return; }
+          // Numeric Cardano / real root solver for ax^3 + bx^2 + cx + d = 0
+          const p = (3 * a * c - b * b) / (3 * a * a);
+          const q = (2 * b * b * b - 9 * a * b * c + 27 * a * a * d) / (27 * a * a * a);
+          const disc = (q * q) / 4 + (p * p * p) / 27;
+          const shift = -b / (3 * a);
+          const roots = [];
+          if (disc > 1e-12) {
+            const u = Math.cbrt(-q / 2 + Math.sqrt(disc));
+            const v = Math.cbrt(-q / 2 - Math.sqrt(disc));
+            roots.push(u + v + shift);
+          } else if (Math.abs(disc) <= 1e-12) {
+            const u = Math.cbrt(-q / 2);
+            roots.push(2 * u + shift, -u + shift);
+          } else {
+            const r = Math.sqrt(-(p * p * p) / 27);
+            const phi = Math.acos(Math.max(-1, Math.min(1, -q / (2 * r))));
+            const t = 2 * Math.cbrt(r);
+            roots.push(
+              t * Math.cos(phi / 3) + shift,
+              t * Math.cos((phi + 2 * Math.PI) / 3) + shift,
+              t * Math.cos((phi + 4 * Math.PI) / 3) + shift
+            );
+          }
+          roots.sort((x, y) => x - y);
+          out.textContent = roots.map((r, i) => `x${i + 1}=${formatCasioNum(r)}`).join(' ; ');
+          casioLastNumeric = roots[0]; casioAns = roots[0];
+        }
       }
 
-      if ($('btn-toggle-calc')) $('btn-toggle-calc').addEventListener('click', () => $('calc-panel').classList.toggle('hidden'));
+      if ($('btn-toggle-calc')) $('btn-toggle-calc').addEventListener('click', () => {
+        $('calc-panel').classList.toggle('hidden');
+        updateCasioIndicators();
+      });
       if ($('btn-calc-close')) $('btn-calc-close').addEventListener('click', () => $('calc-panel').classList.add('hidden'));
       if ($('btn-calc-deg')) $('btn-calc-deg').addEventListener('click', () => {
         calcDegMode = !calcDegMode;
         $('btn-calc-deg').textContent = calcDegMode ? 'DEG' : 'RAD';
+        updateCasioIndicators();
+      });
+      if ($('btn-casio-shift')) $('btn-casio-shift').addEventListener('click', () => {
+        casioShift = !casioShift;
+        if (casioShift) casioAlpha = false;
+        updateCasioIndicators();
+      });
+      if ($('btn-casio-alpha')) $('btn-casio-alpha').addEventListener('click', () => {
+        casioAlpha = !casioAlpha;
+        if (casioAlpha) casioShift = false;
+        updateCasioIndicators();
+      });
+      if ($('btn-casio-menu')) $('btn-casio-menu').addEventListener('click', () => {
+        casioEqMode = !casioEqMode;
+        $('casio-screen-main')?.classList.toggle('hidden', casioEqMode);
+        $('casio-screen-eq')?.classList.toggle('hidden', !casioEqMode);
+        updateCasioIndicators();
+        if (casioEqMode) solveCasioEquation();
+      });
+      if ($('casio-eq-deg2')) $('casio-eq-deg2').addEventListener('click', () => {
+        casioEqDegree = 2;
+        $('casio-eq-d-wrap')?.classList.add('hidden');
+        $('casio-eq-deg2').className = 'px-1.5 py-0.5 rounded bg-[#111827] text-[#d2dcc9] font-bold';
+        $('casio-eq-deg3').className = 'px-1.5 py-0.5 rounded bg-[#98a68e]/50 text-[#111827] font-bold';
+        solveCasioEquation();
+      });
+      if ($('casio-eq-deg3')) $('casio-eq-deg3').addEventListener('click', () => {
+        casioEqDegree = 3;
+        $('casio-eq-d-wrap')?.classList.remove('hidden');
+        $('casio-eq-deg3').className = 'px-1.5 py-0.5 rounded bg-[#111827] text-[#d2dcc9] font-bold';
+        $('casio-eq-deg2').className = 'px-1.5 py-0.5 rounded bg-[#98a68e]/50 text-[#111827] font-bold';
+        solveCasioEquation();
+      });
+      if ($('casio-eq-solve')) $('casio-eq-solve').addEventListener('click', solveCasioEquation);
+      if ($('btn-casio-sd')) $('btn-casio-sd').addEventListener('click', () => {
+        if (casioLastNumeric === null) return;
+        casioShowFrac = !casioShowFrac;
+        renderCasioResultDisplay();
       });
       if ($('btn-calc-copy')) $('btn-calc-copy').addEventListener('click', () => {
-        const v = $('calc-display').value.trim();
-        if (v) copyToClipboard(v);
+        const v = casioEqMode
+          ? ($('casio-eq-out')?.textContent || '').trim()
+          : ($('casio-result')?.textContent || $('calc-display')?.value || '').trim();
+        if (v && v !== 'Math ERROR' && v !== 'Syntax ERROR') copyToClipboard(v);
       });
       document.querySelectorAll('.ck-btn').forEach((btn) => btn.addEventListener('click', () => {
-        const k = btn.dataset.ck, disp = $('calc-display'), prev = $('calc-expr-preview');
-        if (k === 'CLR') { disp.value = ''; prev.textContent = ''; }
-        else if (k === 'DEL') { disp.value = disp.value.slice(0, -1); }
-        else if (k === 'EQ') { prev.textContent = disp.value + ' ='; disp.value = evalSciCalc(disp.value); }
-        else { disp.value += k; }
+        if (casioEqMode) {
+          if (btn.dataset.ck === 'EQ') solveCasioEquation();
+          return;
+        }
+        let k = (casioShift && btn.dataset.shift) ? btn.dataset.shift : btn.dataset.ck;
+        if (casioShift && btn.dataset.shift) { casioShift = false; updateCasioIndicators(); }
+        if (k === '(-)') k = '-';
+        const disp = $('calc-display'), prev = $('calc-expr-preview'), resEl = $('casio-result');
+        if (k === 'CLR') {
+          disp.value = ''; prev.textContent = ''; resEl.textContent = '0';
+          casioLastNumeric = null; casioShowFrac = false;
+        } else if (k === 'DEL') {
+          disp.value = disp.value.slice(0, -1);
+        } else if (k === 'EQ') {
+          prev.textContent = disp.value + ' =';
+          const out = evalSciCalc(disp.value);
+          casioShowFrac = false;
+          resEl.textContent = out.text;
+        } else {
+          disp.value += k;
+        }
+        disp.focus();
       }));
       if ($('calc-display')) $('calc-display').addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           e.preventDefault();
-          $('calc-expr-preview').textContent = $('calc-display').value + ' =';
-          $('calc-display').value = evalSciCalc($('calc-display').value);
+          const disp = $('calc-display'), prev = $('calc-expr-preview'), resEl = $('casio-result');
+          prev.textContent = disp.value + ' =';
+          const out = evalSciCalc(disp.value);
+          casioShowFrac = false;
+          resEl.textContent = out.text;
         }
       });
 
@@ -14137,6 +14555,10 @@ Trả về DUY NHẤT JSON: [{"p1":[...], "p2":[...], "p3":[...]}]`;
       async function advanceSocraticTutor(idx) {
         const att = state.activeAttempt;
         if (!att) return;
+        if (!att.exam || att.exam.allowTutor !== true) {
+          showToast('Giáo viên không cho phép sử dụng Gia sư hướng dẫn ở phòng thi này.', 'warning');
+          return;
+        }
         const q = att.questions[idx];
         if (!q) return;
         if (!att.tutorSteps) att.tutorSteps = {};
@@ -14281,11 +14703,19 @@ Trả về JSON mảng 3 chuỗi: ["Bước 1...", "Bước 2...", "Bước 3...
       // 3) Printable Practice Worksheet with Lined Writing Space
       // =========================================================================
 
-      // --- 1. CLASSROOM TOOLKIT (NAME SPINNER + GROUP TIMER) ---
+      // --- 1. CLASSROOM TOOLKIT (LUCKY WHEEL + GROUP TIMER) ---
       let toolkitTimerId = null;
       let toolkitRemainSec = 300;
       let toolkitRunning = false;
-      let calledStudentsSet = new Set();
+      let calledStudentsList = [];
+      let luckyWheelAngle = 0;
+      let luckyWheelSpinning = false;
+      const LUCKY_CUSTOM_STORAGE_KEY = 'mathexam_lucky_wheel_custom_v1';
+      const LUCKY_WHEEL_PALETTE = [
+        '#2563eb', '#10b981', '#f59e0b', '#e11d48',
+        '#7c3aed', '#0891b2', '#ea580c', '#4f46e5',
+        '#059669', '#db2777', '#0284c7', '#65a30d'
+      ];
 
       function playToolkitTone(freq = 880, dur = 0.14) {
         try {
@@ -14293,7 +14723,7 @@ Trả về JSON mảng 3 chuỗi: ["Bước 1...", "Bước 2...", "Bước 3...
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.setValueAtTime(0.11, ctx.currentTime);
           gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
           osc.connect(gain);
           gain.connect(ctx.destination);
@@ -14302,35 +14732,89 @@ Trả về JSON mảng 3 chuỗi: ["Bước 1...", "Bước 2...", "Bước 3...
         } catch (e) {}
       }
 
+      function getSavedCustomWheelList() {
+        try {
+          return localStorage.getItem(LUCKY_CUSTOM_STORAGE_KEY) || '';
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function formatShortWheelLabel(fullName, maxLen) {
+        const s = String(fullName || '').trim();
+        if (s.length <= maxLen) return s;
+        const parts = s.split(/\s+/);
+        if (parts.length >= 2) {
+          const shortLast = parts.slice(-2).join(' ');
+          if (shortLast.length <= maxLen) return shortLast;
+        }
+        return s.slice(0, Math.max(4, maxLen - 1)) + '…';
+      }
+
       function openClassroomToolkitModal() {
         const classes = [...new Set(state.students.map((st) => st.className).filter(Boolean))].sort();
+        const savedCustom = getSavedCustomWheelList();
+        const defaultCls = classes.length ? classes[0] : (state.students.length ? 'ALL' : 'CUSTOM');
         const body = `
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <!-- Random Student Spinner -->
-            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <h4 class="text-sm font-extrabold text-amber-950">Vòng quay gọi tên lên bảng</h4>
-                <select id="tk-class-sel" class="px-2.5 py-1 rounded-lg border border-amber-200 bg-white text-xs font-bold outline-none">
-                  <option value="ALL">Tất cả (${state.students.length} HS)</option>
-                  ${classes.map((c) => `<option value="${escapeHtml(c)}">Lớp ${escapeHtml(c)}</option>`).join('')}
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <!-- Lucky Wheel -->
+            <div class="lg:col-span-7 p-4 rounded-2xl bg-gradient-to-br from-amber-50/80 via-white to-orange-50/70 border border-amber-200 space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div>
+                  <h4 class="text-sm font-extrabold text-amber-950">🎡 Vòng quay may mắn theo lớp</h4>
+                  <p id="tk-pool-meta" class="text-[11px] font-semibold text-amber-800/80">Sẵn sàng quay</p>
+                </div>
+                <select id="tk-class-sel" class="px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white text-xs font-bold text-slate-800 outline-none focus:border-amber-500">
+                  ${classes.map((c) => {
+                    const cnt = state.students.filter((st) => st.className === c).length;
+                    return `<option value="${escapeHtml(c)}" ${defaultCls === c ? 'selected' : ''}>Lớp ${escapeHtml(c)} (${cnt} HS)</option>`;
+                  }).join('')}
+                  <option value="ALL" ${defaultCls === 'ALL' ? 'selected' : ''}>Tất cả lớp (${state.students.length} HS)</option>
+                  <option value="CUSTOM" ${defaultCls === 'CUSTOM' ? 'selected' : ''}>✏️ Danh sách tự nhập</option>
                 </select>
               </div>
-              <div id="tk-spinner-display" class="h-28 rounded-2xl bg-white border-2 border-amber-300 flex flex-col items-center justify-center p-3 text-center shadow-inner">
-                <div class="text-xs text-slate-400 font-semibold">Bấm "Quay ngẫu nhiên" để chọn 1 học sinh</div>
+
+              <div id="tk-custom-wrap" class="${defaultCls === 'CUSTOM' ? '' : 'hidden'} space-y-1.5">
+                <textarea id="tk-custom-list" rows="3" placeholder="Dán danh sách tên học sinh (mỗi dòng 1 em)..." class="w-full px-3 py-2 rounded-xl border border-amber-200 bg-white text-xs outline-none focus:border-amber-500 custom-scroll">${escapeHtml(savedCustom)}</textarea>
+                <div class="flex items-center justify-between text-[11px] text-slate-500">
+                  <span>Mỗi dòng 1 học sinh (tự lưu trên máy thầy/cô).</span>
+                  <button id="tk-apply-custom" type="button" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold">Cập nhật vòng</button>
+                </div>
               </div>
-              <div class="flex items-center justify-between gap-2">
+
+              <div class="relative flex items-center justify-center py-1">
+                <!-- Pointer arrow at top (12 o'clock) -->
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 z-20 pointer-events-none drop-shadow-md">
+                  <svg width="28" height="24" viewBox="0 0 28 24">
+                    <polygon points="14,23 2,3 26,3" fill="#e11d48" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <canvas id="tk-lucky-canvas" width="320" height="320" class="w-[260px] h-[260px] sm:w-[300px] sm:h-[300px] rounded-full shadow-lg border-4 border-white cursor-pointer select-none"></canvas>
+              </div>
+
+              <div id="tk-winner-banner" class="min-h-[58px] rounded-2xl bg-white border-2 border-amber-300 flex flex-col items-center justify-center p-2.5 text-center shadow-inner">
+                <div class="text-xs text-slate-500 font-semibold">Bấm <strong>Quay ngay</strong> hoặc chạm giữa vòng quay để chọn ngẫu nhiên</div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 flex-wrap">
                 <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 cursor-pointer">
                   <input id="tk-no-repeat" type="checkbox" checked class="accent-amber-600" />
-                  Không gọi trùng lặp
+                  Không quay trùng (tự loại người đã trúng)
                 </label>
-                <button id="tk-reset-called" type="button" class="text-[11px] font-bold text-blue-700 hover:underline">Đặt lại danh sách</button>
+                <button id="tk-reset-called" type="button" class="text-[11px] font-bold text-blue-700 hover:underline">Đặt lại vòng quay</button>
               </div>
-              <button id="tk-spin-btn" type="button" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-sm transition">Quay gọi tên ngay →</button>
+
+              <button id="tk-spin-btn" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs font-extrabold shadow-sm transition">🎲 Quay vòng quay may mắn</button>
+
+              <div id="tk-called-history" class="hidden pt-2 border-t border-amber-200/70">
+                <div class="text-[11px] font-bold text-slate-600 mb-1">Đã gọi trong lượt:</div>
+                <div id="tk-called-chips" class="flex flex-wrap gap-1.5 max-h-20 overflow-y-auto custom-scroll"></div>
+              </div>
             </div>
 
             <!-- Group Discussion Countdown Timer -->
-            <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-3">
-              <h4 class="text-sm font-extrabold text-blue-950">Đồng hồ thảo luận nhóm trên lớp</h4>
+            <div class="lg:col-span-5 p-4 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-3">
+              <h4 class="text-sm font-extrabold text-blue-950">⏱️ Đồng hồ thảo luận nhóm trên lớp</h4>
               <div id="tk-timer-display" class="h-28 rounded-2xl bg-slate-900 text-white flex flex-col items-center justify-center font-mono text-4xl font-black tracking-wider shadow-inner">
                 05:00
               </div>
@@ -14341,13 +14825,19 @@ Trả về JSON mảng 3 chuỗi: ["Bước 1...", "Bước 2...", "Bước 3...
                 <button id="tk-timer-toggle" type="button" class="flex-1 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-extrabold transition">Bắt đầu</button>
                 <button id="tk-timer-reset" type="button" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold transition">Đặt lại</button>
               </div>
+              <div class="p-3 rounded-xl bg-white/80 border border-blue-100 text-[11px] text-slate-600 space-y-1">
+                <div class="font-bold text-blue-900">Mẹo sử dụng nhanh trên lớp:</div>
+                <div>• Chọn đúng lớp trong mục <strong>Quản lý học sinh</strong> hoặc chọn <strong>Danh sách tự nhập</strong> để dán tên trực tiếp từ Excel/Zalo.</div>
+                <div>• Bật <em>Không quay trùng</em> để mỗi học sinh chỉ được mời 1 lần trong tiết học.</div>
+              </div>
             </div>
           </div>
         `;
-        openModal('Bộ công cụ Dạy học trên lớp (0 tốn API)', body, [
-          { label: 'Đóng', variant: 'ghost', onClick: () => { if (toolkitTimerId) { clearInterval(toolkitTimerId); toolkitTimerId = null; toolkitRunning = false; } closeModal(); } }
+        openModal('Bộ công cụ Dạy học trên lớp — Vòng quay may mắn', body, [
+          { label: 'Đóng', variant: 'ghost', onClick: () => { if (toolkitTimerId) { clearInterval(toolkitTimerId); toolkitTimerId = null; toolkitRunning = false; } luckyWheelSpinning = false; closeModal(); } }
         ]);
 
+        // --- Timer controls ---
         const updateTimerUI = () => {
           const el = $('tk-timer-display');
           if (!el) return;
@@ -14392,35 +14882,245 @@ Trả về JSON mảng 3 chuỗi: ["Bước 1...", "Bước 2...", "Bước 3...
           updateTimerUI();
         });
 
-        $('tk-reset-called').addEventListener('click', () => { calledStudentsSet.clear(); showToast('Đã đặt lại danh sách gọi tên.', 'info'); });
-        $('tk-spin-btn').addEventListener('click', () => {
-          const cls = $('tk-class-sel').value;
-          const noRepeat = $('tk-no-repeat').checked;
-          let pool = state.students.filter((st) => cls === 'ALL' || st.className === cls);
-          if (noRepeat) {
-            const fresh = pool.filter((st) => !calledStudentsSet.has(st.name));
-            if (fresh.length) pool = fresh;
-            else { calledStudentsSet.clear(); showToast('Đã gọi hết cả lớp — tự động bắt đầu vòng mới!', 'info'); }
+        // --- Lucky Wheel logic ---
+        const getStudentDisplayName = (st) => String((st && (st.fullName || st.name)) || '').trim();
+        const getAllPoolForSelectedClass = () => {
+          const cls = $('tk-class-sel') ? $('tk-class-sel').value : 'ALL';
+          if (cls === 'CUSTOM') {
+            const raw = $('tk-custom-list') ? $('tk-custom-list').value : '';
+            return raw.split(/\r?\n|,|;/).map((s) => s.trim()).filter(Boolean).map((name, idx) => ({
+              key: `custom:${name.toLowerCase()}`,
+              fullName: name,
+              className: 'Tự chọn'
+            }));
           }
-          if (!pool.length) { showToast('Lớp này chưa có học sinh trong danh sách.', 'warning'); return; }
-          let ticks = 0;
-          const disp = $('tk-spinner-display');
-          $('tk-spin-btn').disabled = true;
-          const spinIv = setInterval(() => {
-            ticks++;
-            const pick = pool[Math.floor(Math.random() * pool.length)];
-            disp.innerHTML = `<div class="text-lg font-extrabold text-amber-700">${escapeHtml(pick.name)}</div><div class="text-xs text-slate-500">Lớp ${escapeHtml(pick.className)}</div>`;
-            playToolkitTone(420 + ticks * 25, 0.05);
-            if (ticks >= 14) {
-              clearInterval(spinIv);
-              const winner = pool[Math.floor(Math.random() * pool.length)];
-              calledStudentsSet.add(winner.name);
-              disp.innerHTML = `<div class="text-[11px] font-bold uppercase text-emerald-600 mb-1">🎉 Mời em lên bảng:</div><div class="text-2xl font-black text-slate-900">${escapeHtml(winner.name)}</div><div class="text-xs font-bold text-blue-700 mt-0.5">Lớp ${escapeHtml(winner.className)}</div>`;
-              playToolkitTone(880, 0.22);
-              $('tk-spin-btn').disabled = false;
+          return state.students
+            .filter((st) => cls === 'ALL' || st.className === cls)
+            .map((st) => ({
+              key: st.id || `${st.className}:${getStudentDisplayName(st).toLowerCase()}`,
+              fullName: getStudentDisplayName(st),
+              className: st.className || ''
+            }))
+            .filter((st) => st.fullName);
+        };
+
+        const getActiveWheelPool = () => {
+          const fullPool = getAllPoolForSelectedClass();
+          const noRepeat = $('tk-no-repeat') ? $('tk-no-repeat').checked : true;
+          if (!noRepeat) return fullPool;
+          const calledKeys = new Set(calledStudentsList.map((x) => x.key));
+          return fullPool.filter((st) => !calledKeys.has(st.key));
+        };
+
+        const renderCalledHistory = () => {
+          const wrap = $('tk-called-history');
+          const chips = $('tk-called-chips');
+          if (!wrap || !chips) return;
+          if (!calledStudentsList.length) {
+            wrap.classList.add('hidden');
+            chips.innerHTML = '';
+            return;
+          }
+          wrap.classList.remove('hidden');
+          chips.innerHTML = calledStudentsList.map((c, i) => `
+            <span class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">${i + 1}. ${escapeHtml(c.fullName)}</span>
+          `).join('');
+        };
+
+        const drawLuckyWheel = () => {
+          const canvas = $('tk-lucky-canvas');
+          if (!canvas) return;
+          const ctx = canvas.getContext('2d');
+          const W = canvas.width;
+          const H = canvas.height;
+          const cx = W / 2;
+          const cy = H / 2;
+          const radius = W / 2 - 10;
+          const fullPool = getAllPoolForSelectedClass();
+          const pool = getActiveWheelPool();
+          const meta = $('tk-pool-meta');
+          if (meta) {
+            meta.textContent = fullPool.length
+              ? `Đang có ${pool.length}/${fullPool.length} học sinh trên vòng quay`
+              : 'Chưa có học sinh — chọn lớp khác hoặc dán danh sách tự nhập';
+          }
+          ctx.clearRect(0, 0, W, H);
+
+          if (!pool.length) {
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.fillStyle = '#f8fafc';
+            ctx.fill();
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.stroke();
+            ctx.fillStyle = '#64748b';
+            ctx.font = 'bold 14px system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(fullPool.length ? 'Đã quay hết cả lớp!' : 'Chưa có danh sách', cx, cy);
+            return;
+          }
+
+          const n = pool.length;
+          const arc = (Math.PI * 2) / n;
+          for (let i = 0; i < n; i++) {
+            const start = luckyWheelAngle + i * arc;
+            const end = start + arc;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, radius, start, end);
+            ctx.closePath();
+            ctx.fillStyle = LUCKY_WHEEL_PALETTE[i % LUCKY_WHEEL_PALETTE.length];
+            ctx.fill();
+            ctx.lineWidth = n > 24 ? 1 : 2;
+            ctx.strokeStyle = '#ffffff';
+            ctx.stroke();
+
+            // Draw slice text
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(start + arc / 2);
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#ffffff';
+            const fontSize = n <= 8 ? 14 : n <= 16 ? 12 : n <= 26 ? 10 : n <= 38 ? 8.5 : 7.5;
+            const maxChars = n <= 8 ? 18 : n <= 16 ? 16 : n <= 28 ? 14 : 11;
+            ctx.font = `700 ${fontSize}px system-ui, sans-serif`;
+            ctx.shadowColor = 'rgba(0,0,0,0.3)';
+            ctx.shadowBlur = 2;
+            ctx.fillText(formatShortWheelLabel(pool[i].fullName, maxChars), radius - 12, 0);
+            ctx.restore();
+          }
+
+          // Center hub button
+          ctx.beginPath();
+          ctx.arc(cx, cy, 26, 0, Math.PI * 2);
+          ctx.fillStyle = '#0f172a';
+          ctx.fill();
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 10px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('QUAY', cx, cy);
+        };
+
+        const spinLuckyWheel = () => {
+          if (luckyWheelSpinning) return;
+          const fullPool = getAllPoolForSelectedClass();
+          if (!fullPool.length) {
+            showToast('Danh sách lớp đang trống. Hãy chọn lớp khác hoặc dán danh sách tự nhập!', 'warning');
+            return;
+          }
+          let pool = getActiveWheelPool();
+          if (!pool.length) {
+            calledStudentsList = [];
+            renderCalledHistory();
+            drawLuckyWheel();
+            pool = getActiveWheelPool();
+            showToast('Đã quay hết cả lớp — tự động bắt đầu vòng quay mới!', 'info');
+          }
+          const n = pool.length;
+          const arc = (Math.PI * 2) / n;
+          const winnerIdx = Math.floor(Math.random() * n);
+
+          // Pointer sits at top (-PI / 2). Compute target angle so center of winnerIdx aligns with -PI / 2.
+          const currentMod = ((luckyWheelAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+          const sliceCenterOffset = winnerIdx * arc + arc / 2;
+          const desiredMod = ((-Math.PI / 2 - sliceCenterOffset) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+          let delta = desiredMod - currentMod;
+          if (delta < 0) delta += Math.PI * 2;
+          const extraTurns = (5 + Math.floor(Math.random() * 2)) * Math.PI * 2;
+          const startAngle = luckyWheelAngle;
+          const totalDelta = extraTurns + delta;
+          const duration = 3800;
+          const startTime = performance.now();
+          let lastTickSlice = -1;
+
+          luckyWheelSpinning = true;
+          if ($('tk-spin-btn')) $('tk-spin-btn').disabled = true;
+          const banner = $('tk-winner-banner');
+          if (banner) {
+            banner.innerHTML = `<div class="text-xs font-bold text-amber-700 animate-pulse">Đang quay chọn ngẫu nhiên...</div>`;
+          }
+
+          const animate = (now) => {
+            if (!$('tk-lucky-canvas')) {
+              luckyWheelSpinning = false;
+              return;
             }
-          }, 75);
+            const elapsed = now - startTime;
+            const t = Math.min(1, elapsed / duration);
+            const eased = 1 - Math.pow(1 - t, 3);
+            luckyWheelAngle = startAngle + totalDelta * eased;
+            drawLuckyWheel();
+
+            // Subtle tick sound when crossing slice boundary under top pointer
+            const pointerAngle = ((-Math.PI / 2 - luckyWheelAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+            const activeSlice = Math.floor(pointerAngle / arc) % n;
+            if (activeSlice !== lastTickSlice) {
+              lastTickSlice = activeSlice;
+              playToolkitTone(520 + (t < 0.7 ? 80 : 0), 0.03);
+            }
+
+            if (t < 1) {
+              requestAnimationFrame(animate);
+            } else {
+              luckyWheelSpinning = false;
+              if ($('tk-spin-btn')) $('tk-spin-btn').disabled = false;
+              const winner = pool[winnerIdx];
+              if ($('tk-no-repeat') && $('tk-no-repeat').checked) {
+                calledStudentsList.push(winner);
+              }
+              playToolkitTone(660, 0.14);
+              setTimeout(() => playToolkitTone(880, 0.18), 140);
+              setTimeout(() => playToolkitTone(1046, 0.28), 300);
+              if (banner) {
+                banner.innerHTML = `
+                  <div class="text-[10px] font-bold uppercase tracking-wide text-emerald-600">🎉 Chúc mừng học sinh may mắn:</div>
+                  <div class="text-xl sm:text-2xl font-black text-slate-900 leading-tight">${escapeHtml(winner.fullName)}</div>
+                  <div class="text-[11px] font-bold text-blue-700">${escapeHtml(winner.className ? 'Lớp ' + winner.className : '')}</div>
+                `;
+              }
+              renderCalledHistory();
+              drawLuckyWheel();
+            }
+          };
+          requestAnimationFrame(animate);
+        };
+
+        $('tk-class-sel').addEventListener('change', () => {
+          const isCustom = $('tk-class-sel').value === 'CUSTOM';
+          $('tk-custom-wrap').classList.toggle('hidden', !isCustom);
+          calledStudentsList = [];
+          luckyWheelAngle = 0;
+          renderCalledHistory();
+          drawLuckyWheel();
         });
+        $('tk-apply-custom').addEventListener('click', () => {
+          const val = $('tk-custom-list').value;
+          try { localStorage.setItem(LUCKY_CUSTOM_STORAGE_KEY, val); } catch (e) {}
+          calledStudentsList = [];
+          luckyWheelAngle = 0;
+          renderCalledHistory();
+          drawLuckyWheel();
+          showToast('Đã cập nhật danh sách vòng quay may mắn!', 'success');
+        });
+        $('tk-no-repeat').addEventListener('change', () => drawLuckyWheel());
+        $('tk-reset-called').addEventListener('click', () => {
+          calledStudentsList = [];
+          renderCalledHistory();
+          drawLuckyWheel();
+          showToast('Đã đặt lại toàn bộ danh sách trên vòng quay.', 'info');
+        });
+        $('tk-spin-btn').addEventListener('click', spinLuckyWheel);
+        $('tk-lucky-canvas').addEventListener('click', spinLuckyWheel);
+
+        renderCalledHistory();
+        drawLuckyWheel();
       }
 
       if ($('btn-classroom-toolkit')) $('btn-classroom-toolkit').addEventListener('click', openClassroomToolkitModal);
