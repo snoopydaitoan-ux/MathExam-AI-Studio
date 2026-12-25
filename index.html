@@ -564,10 +564,6 @@
             <i data-lucide="home" class="w-3.5 h-3.5"></i>
             <span>Trang chủ</span>
           </button>
-          <button id="btn-classroom-toolkit" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-200 transition" title="Vòng quay may mắn & Đồng hồ thảo luận nhóm">
-            <i data-lucide="timer" class="w-3.5 h-3.5 text-amber-600"></i>
-            <span class="desktop-only-in-app hidden sm:inline">Dạy học trên lớp</span>
-          </button>
           <button id="t-switch-student-btn" type="button" class="desktop-only-in-app hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition">
             <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
             Thi thử (HS)
@@ -971,99 +967,127 @@
               </div>
             </div>
 
-            <!-- Upload / Paste Existing Math Exam (Compact 1-Screen, Bigger Text) -->
-            <div id="create-panel-file" class="hidden bg-white p-3.5 rounded-2xl border-2 border-emerald-200/90 shadow-sm space-y-2.5">
-              <!-- Compact 1-Row File Dropzone -->
-              <label id="exam-file-dropzone" for="exam-file-input" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-2 border-dashed border-blue-200 hover:border-blue-400 bg-blue-50/50 rounded-xl px-4 py-2.5 cursor-pointer transition">
-                <input id="exam-file-input" type="file" accept=".pdf,.doc,.docx,.txt,.json,image/*" multiple class="hidden" />
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-sm"><i data-lucide="upload-cloud" class="w-5 h-5"></i></span>
-                  <div class="min-w-0">
-                    <div class="text-[15px] font-extrabold text-slate-900 truncate">Tải file đề Toán có sẵn (.pdf, .doc, .docx, ảnh chụp, .txt, .json)</div>
-                    <div id="upload-file-status" class="text-[13px] text-slate-600 truncate">Kéo thả hoặc bấm chọn file — tự động OCR LaTeX &amp; tách 4 phần</div>
+            <!-- Tab Soạn đề mẫu: Cách 3 — Đọc trực tiếp Word .docx chuẩn OMML + Bắt đáp án tô đỏ/gạch chân (0 API) -->
+            <div id="create-panel-file" class="hidden bg-white p-3.5 rounded-2xl border-2 border-sky-200/90 shadow-sm">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
+                <!-- LEFT COLUMN: Upload .docx + Diagnostics + 4-Part Structure + Quick Answer Key -->
+                <div class="lg:col-span-4 flex flex-col justify-between gap-2.5">
+                  <div class="space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <h3 class="text-[15px] font-extrabold text-slate-900 flex items-center gap-1.5">
+                        <span class="w-6 h-6 rounded-lg bg-gradient-to-br from-sky-600 to-blue-700 text-white inline-flex items-center justify-center text-xs font-black">W</span>
+                        <span>Đọc Word .docx chuẩn OMML</span>
+                      </h3>
+                      <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10.5px] font-extrabold">0 tốn API</span>
+                    </div>
+
+                    <!-- Dropzone .docx -->
+                    <label id="dx3-dropzone" for="dx3-file-input" class="block border-2 border-dashed border-sky-300 hover:border-sky-500 bg-gradient-to-br from-sky-50/70 via-white to-blue-50/70 rounded-2xl p-3.5 text-center cursor-pointer transition space-y-1.5">
+                      <input id="dx3-file-input" type="file" accept=".docx" class="hidden" />
+                      <div class="w-10 h-10 mx-auto rounded-2xl bg-gradient-to-br from-sky-600 to-blue-700 text-white flex items-center justify-center shadow-md">
+                        <i data-lucide="file-text" class="w-5 h-5"></i>
+                      </div>
+                      <div class="text-[14px] font-extrabold text-slate-900">Chọn hoặc kéo thả file Word (.docx)</div>
+                      <div id="dx3-file-status" class="text-[11.5px] text-slate-600 leading-relaxed">
+                        Dịch trực tiếp công thức <strong>Word Equation (OMML) → LaTeX</strong>, giữ nguyên <strong>ảnh hình vẽ, bảng tần số</strong> &amp; tự bắt <strong>đáp án tô đỏ / gạch chân</strong>.
+                      </div>
+                    </label>
+
+                    <!-- Diagnostic Strip (OMML count, Images, Red/Underlined keys, WMF warning) -->
+                    <div id="dx3-diag-box" class="hidden p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200 text-[11.5px] text-emerald-900 space-y-1"></div>
+                    <div id="dx3-wmf-warn" class="hidden p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-[11.5px] text-amber-900 leading-relaxed"></div>
+
+                    <!-- 4-Part Structure Summary -->
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+                      <div class="flex items-center justify-between gap-1.5">
+                        <span class="text-xs font-extrabold text-slate-800">Các Phần nhận diện được:</span>
+                        <span id="dx3-count-badge" class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-extrabold">0 phần • 0 câu</span>
+                      </div>
+                      <div class="grid grid-cols-2 gap-1.5 text-[11.5px] font-bold">
+                        <button type="button" data-dx3-focus="p1" class="flex items-center justify-between px-2 py-1 rounded-lg border border-blue-200 bg-blue-50 text-blue-800 hover:bg-blue-100 transition">
+                          <span>① Trắc nghiệm</span>
+                          <span id="dx3-c1" class="px-1.5 py-0.5 rounded bg-white text-blue-700 text-[10.5px] font-extrabold">0</span>
+                        </button>
+                        <button type="button" data-dx3-focus="p2" class="flex items-center justify-between px-2 py-1 rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition">
+                          <span>② Đúng sai</span>
+                          <span id="dx3-c2" class="px-1.5 py-0.5 rounded bg-white text-emerald-700 text-[10.5px] font-extrabold">0</span>
+                        </button>
+                        <button type="button" data-dx3-focus="p3" class="flex items-center justify-between px-2 py-1 rounded-lg border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100 transition">
+                          <span>③ Trả lời ngắn</span>
+                          <span id="dx3-c3" class="px-1.5 py-0.5 rounded bg-white text-amber-800 text-[10.5px] font-extrabold">0</span>
+                        </button>
+                        <button type="button" data-dx3-focus="p4" class="flex items-center justify-between px-2 py-1 rounded-lg border border-violet-200 bg-violet-50 text-violet-800 hover:bg-violet-100 transition">
+                          <span>④ Tự luận</span>
+                          <span id="dx3-c4" class="px-1.5 py-0.5 rounded bg-white text-violet-700 text-[10.5px] font-extrabold">0</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Quick Paste Answer Key -->
+                    <div class="p-2.5 rounded-xl bg-blue-50/60 border border-blue-200/80 space-y-1.5">
+                      <label for="dx3-quick-key" class="block text-xs font-extrabold text-blue-900">Dán nhanh bảng đáp án (nếu file chưa tô đỏ)</label>
+                      <div class="flex gap-1.5">
+                        <input id="dx3-quick-key" type="text" placeholder="VD: 1A 2B 3C 4D..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-blue-200 bg-white text-xs font-semibold outline-none focus:border-blue-500" />
+                        <button id="dx3-btn-apply-key" type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">Áp dụng</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Bottom Action Buttons -->
+                  <div class="space-y-1.5 pt-1">
+                    <div class="grid grid-cols-2 gap-1.5">
+                      <button id="dx3-btn-download-sample" type="button" class="py-2 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">📋 Xem quy chuẩn</button>
+                      <button id="dx3-btn-add-q" type="button" class="py-2 px-2 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-800 border border-violet-200 text-xs font-bold transition">➕ Thêm câu</button>
+                    </div>
+                    <button id="dx3-btn-ai-solve-all" type="button" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 hover:brightness-105 text-white text-[13px] font-extrabold shadow-md shadow-indigo-500/20 transition flex items-center justify-center gap-1.5">
+                      <span>✨ A.I giải chi tiết &amp; tạo đáp án</span>
+                    </button>
+                    <div id="dx3-ai-status" class="hidden px-2.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-[11.5px] font-semibold text-indigo-900 leading-snug"></div>
+                    <button id="dx3-btn-commit" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-105 text-white text-[14px] font-extrabold shadow-md shadow-emerald-500/20 transition flex items-center justify-center gap-1.5">
+                      <span>✓ Chốt đề sang Bước 2</span>
+                    </button>
                   </div>
                 </div>
-                <span class="shrink-0 px-3.5 py-1.5 rounded-xl bg-blue-600 text-white text-[13px] font-bold shadow-sm text-center">📂 Chọn file</span>
-              </label>
 
-              <div id="import-diagnostic-bar" class="hidden p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200 text-[13px] text-emerald-900 flex items-center justify-between flex-wrap gap-2"></div>
-              <div id="docx-extracted-figures" class="hidden p-2.5 rounded-xl bg-sky-50/80 border border-sky-200 space-y-1.5">
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <span id="docx-figures-label" class="text-[13px] font-bold text-sky-900">Hình vẽ tách từ file Word</span>
-                  <span class="text-xs text-sky-700">Chọn số thứ tự câu rồi bấm "Gắn hình" để chèn trực tiếp</span>
-                </div>
-                <div id="docx-figures-list" class="flex flex-wrap gap-2"></div>
-              </div>
-              <div id="upload-image-preview" class="hidden p-2.5 rounded-xl bg-violet-50/70 border border-violet-200 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span id="upload-image-label" class="text-[13px] font-bold text-violet-900">Đã đính kèm ảnh đề Toán</span>
-                  <button id="btn-clear-uploaded-media" type="button" class="text-[13px] font-bold text-rose-600 hover:underline">Xóa file/ảnh</button>
-                </div>
-                <div id="upload-image-thumbs" class="flex flex-wrap gap-2"></div>
-                <div class="pt-1.5 border-t border-violet-200/80 flex items-center justify-between flex-wrap gap-2">
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    <select id="img-import-part-sel" class="px-2.5 py-1.5 rounded-lg border border-violet-300 bg-white text-[13px] font-bold text-slate-800 outline-none">
-                      <option value="p1">P1: Trắc nghiệm A/B/C/D</option>
-                      <option value="p2">P2: Đúng / Sai</option>
-                      <option value="p3">P3: Trả lời ngắn</option>
-                      <option value="p4">P4: Tự luận</option>
-                    </select>
-                    <button id="btn-import-pages-as-images" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-violet-700 hover:bg-violet-800 text-white text-[13px] font-bold shadow-sm transition">
-                      🖼️ Nạp nguyên ảnh
-                    </button>
-                    <button id="btn-open-question-cropper" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-[13px] font-bold shadow-sm transition">
-                      ✂️ Cắt từng câu
-                    </button>
-                    <button id="btn-export-exact-images" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[13px] font-bold shadow-sm transition">
-                      ⬇️ Xuất bộ ảnh
-                    </button>
+                <!-- RIGHT COLUMN: Scrollable 1-Screen KaTeX Preview Grouped by Part -->
+                <div class="lg:col-span-8 flex flex-col min-h-0 bg-slate-50/80 rounded-2xl border border-slate-200/80 overflow-hidden">
+                  <div class="shrink-0 px-3.5 py-2 bg-white border-b border-slate-200/80 flex items-center justify-between gap-2 flex-wrap">
+                    <span class="text-[13.5px] font-extrabold text-slate-800">Xem trước đề chuẩn KaTeX theo từng Phần → Câu hỏi</span>
+                    <span class="text-[11.5px] text-slate-500 font-semibold">Đảo đề &amp; đảo đáp án A/B/C/D 100% chuẩn xác</span>
+                  </div>
+                  <div id="dx3-cards-list" class="h-[calc(100dvh-240px)] min-h-[360px] max-h-[600px] overflow-y-auto p-3 space-y-3 custom-scroll">
+                    <div class="h-full flex flex-col items-center justify-center text-center p-6 text-slate-400 space-y-2">
+                      <div class="text-4xl">📘</div>
+                      <div class="text-sm font-bold text-slate-600">Chưa có file Word (.docx) nào được nạp</div>
+                      <p class="text-xs text-slate-500 max-w-md">Thầy thả file <strong>.docx</strong> vào cột bên trái. Nếu đề cũ dùng MathType, thầy mở Word bấm <strong>MathType → Convert Equations → Word Equations</strong> rồi lưu lại để đạt độ chính xác 100%.</p>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              <!-- 1-Row Action Toolbar (Larger Crisp Text) -->
-              <div class="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar w-full p-1.5 rounded-2xl modern-tab-dock border border-slate-200/80 shadow-sm">
-                <button id="btn-normalize-math-latex" type="button" class="modern-tab shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50 hover:from-amber-100 hover:to-orange-100 text-amber-900 border border-amber-200/90 text-[13px] font-bold whitespace-nowrap transition" title="Chuẩn hóa ký hiệu Toán Unicode sang LaTeX và tách phương án A, B, C, D (0 tốn API)">
-                  <i data-lucide="wand-2" class="w-4 h-4 shrink-0"></i>
-                  <span>Chuẩn hóa LaTeX</span>
-                </button>
-                <button id="btn-preview-raw-katex" type="button" class="modern-tab shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-sky-50 to-cyan-50 hover:from-sky-100 hover:to-cyan-100 text-sky-900 border border-sky-200/90 text-[13px] font-bold whitespace-nowrap transition">
-                  <i data-lucide="eye" class="w-4 h-4 shrink-0"></i>
-                  <span>Xem trước KaTeX</span>
-                </button>
-                <button id="btn-parse-raw" type="button" class="modern-tab shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-sm shadow-blue-500/20 text-[13px] font-bold whitespace-nowrap transition">
-                  <i data-lucide="cpu" class="w-4 h-4 shrink-0"></i>
-                  <span>Phân tích 4 phần</span>
-                </button>
-                <button id="btn-ai-parse-latex" type="button" class="modern-tab shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-700 hover:to-fuchsia-700 text-white shadow-sm shadow-violet-500/20 text-[13px] font-bold whitespace-nowrap transition">
-                  <i data-lucide="scan-text" class="w-4 h-4 shrink-0"></i>
-                  <span>AI OCR LaTeX</span>
-                </button>
-                <div class="ml-auto shrink-0 inline-flex items-center rounded-xl border border-emerald-300/90 bg-gradient-to-r from-emerald-50 to-teal-50 overflow-hidden shadow-sm">
-                  <select id="clone-matrix-mode" class="bg-transparent text-[13px] font-bold text-emerald-900 px-2.5 py-1.5 outline-none border-r border-emerald-200 max-w-[205px] truncate" title="Chế độ soạn đề từ file mẫu">
-                    <option value="exact_image">Giữ nguyên gốc (Xuất ảnh)</option>
-                    <option value="isomorphic">Đổi số liệu (Chuẩn cấu trúc)</option>
-                    <option value="harder">Nâng nhẹ độ khó (+1 bậc)</option>
-                  </select>
-                  <button id="btn-ai-clone-matrix" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-[13px] font-bold whitespace-nowrap transition">
-                    <i data-lucide="copy-plus" class="w-4 h-4 shrink-0"></i>
-                    <span>AI Soạn giống file</span>
-                  </button>
-                </div>
-              </div>
+              <!-- Hidden file input for attaching/replacing image on any question -->
+              <input id="dx3-img-picker" type="file" accept="image/*" class="hidden" />
 
-              <div id="ocr-status-banner" class="hidden text-[13px] bg-violet-50 text-violet-900 border border-violet-200 rounded-xl px-3 py-1.5 font-semibold"></div>
-
-              <!-- Textarea + Inline Next Step Header -->
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-between gap-2">
-                  <label for="raw-exam-text" class="text-[13.5px] font-extrabold text-slate-800">Nội dung đề Toán (nhận OMML Word, PDF &amp; LaTeX $...$)</label>
-                  <button type="button" onclick="window.switchCreateStep && window.switchCreateStep(2)" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-[13px] font-bold shadow-sm transition">
-                    Bước 2: Xem &amp; sửa câu hỏi →
-                  </button>
-                </div>
-                <textarea id="raw-exam-text" placeholder="Dán đề Toán 4 phần vào đây (hỗ trợ [P1], [P2], [P3], [P4] và công thức LaTeX $...$)..." class="w-full h-[calc(100dvh-335px)] min-h-[190px] max-h-[360px] p-3.5 rounded-xl border border-slate-200 focus:border-blue-500 outline-none text-[14.5px] font-mono leading-relaxed custom-scroll"></textarea>
-                <div id="raw-katex-preview-box" class="hidden p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-[15px] text-slate-800 space-y-1.5 max-h-64 overflow-y-auto custom-scroll"></div>
+              <!-- Hidden compatibility stubs so legacy JS listeners never throw null errors -->
+              <div class="hidden" aria-hidden="true">
+                <input id="exam-file-input" type="file" />
+                <span id="upload-file-status"></span>
+                <div id="import-diagnostic-bar"></div>
+                <div id="docx-extracted-figures"><span id="docx-figures-label"></span><div id="docx-figures-list"></div></div>
+                <div id="upload-image-preview"><span id="upload-image-label"></span><button id="btn-clear-uploaded-media" type="button"></button><div id="upload-image-thumbs"></div></div>
+                <select id="img-import-part-sel"><option value="p1">p1</option></select>
+                <button id="btn-import-pages-as-images" type="button"></button>
+                <button id="btn-open-question-cropper" type="button"></button>
+                <button id="btn-export-exact-images" type="button"></button>
+                <button id="btn-normalize-math-latex" type="button"></button>
+                <button id="btn-preview-raw-katex" type="button"></button>
+                <button id="btn-parse-raw" type="button"></button>
+                <button id="btn-ai-parse-latex" type="button"></button>
+                <select id="clone-matrix-mode"><option value="exact_image">exact_image</option></select>
+                <button id="btn-ai-clone-matrix" type="button"></button>
+                <div id="ocr-status-banner"></div>
+                <textarea id="raw-exam-text"></textarea>
+                <div id="raw-katex-preview-box"></div>
               </div>
             </div>
           </div>
@@ -1235,40 +1259,40 @@
 
                 <!-- Export & Publish Actions -->
                 <div class="p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm space-y-2">
-                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                    <button id="btn-preview-shuffle" type="button" class="py-2 px-2.5 rounded-xl border border-blue-200 bg-white hover:bg-blue-50 text-blue-700 text-[13px] font-bold transition flex items-center justify-center gap-1.5">
+                  <div class="relative flex flex-wrap lg:flex-nowrap items-stretch gap-2">
+                    <button id="btn-preview-shuffle" type="button" class="flex-1 min-w-[116px] py-2.5 px-2.5 rounded-xl border border-blue-200 bg-white hover:bg-blue-50 text-blue-700 text-[12.5px] font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap">
                       <i data-lucide="eye" class="w-4 h-4 shrink-0"></i>
                       <span>Xem mã đề</span>
                     </button>
-                    <button id="btn-export-draft-word" type="button" class="py-2 px-2.5 rounded-xl border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-[13px] font-bold transition flex items-center justify-center gap-1.5">
-                      <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
-                      <span>Xuất Word</span>
-                    </button>
-                    <button id="btn-export-draft-pdf" type="button" class="py-2 px-2.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-800 text-[13px] font-bold transition flex items-center justify-center gap-1.5">
-                      <i data-lucide="file-down" class="w-4 h-4 shrink-0"></i>
-                      <span>Xuất PDF</span>
-                    </button>
-                    <button id="btn-export-draft-zip" type="button" class="py-2 px-2.5 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[13px] font-bold transition flex items-center justify-center gap-1.5">
-                      <i data-lucide="package" class="w-4 h-4 shrink-0"></i>
-                      <span>Hồ sơ .ZIP</span>
-                    </button>
-                    <button id="btn-export-draft-omr" type="button" class="py-2 px-2.5 rounded-xl border border-violet-200 bg-violet-50 hover:bg-violet-100 text-violet-800 text-[13px] font-bold transition flex items-center justify-center gap-1.5">
-                      <i data-lucide="file-spreadsheet" class="w-4 h-4 shrink-0"></i>
-                      <span>Phiếu OMR</span>
-                    </button>
-                    <button id="btn-export-draft-worksheet" type="button" class="py-2 px-2.5 rounded-xl border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-[13px] font-bold transition flex items-center justify-center gap-1.5">
-                      <i data-lucide="notebook-pen" class="w-4 h-4 shrink-0"></i>
-                      <span>Đề cương</span>
-                    </button>
-                  </div>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <button id="btn-normalize-all-draft" type="button" class="py-2.5 px-3 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-[13.5px] font-bold transition flex items-center justify-center gap-1.5">
+
+                    <div class="relative flex-1 min-w-[138px]">
+                      <button id="btn-export-word-pdf-menu" type="button" class="w-full h-full py-2.5 px-2.5 rounded-xl border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-900 text-[12.5px] font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="file-down" class="w-4 h-4 shrink-0 text-sky-700"></i>
+                        <span>Xuất Word / PDF</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 shrink-0 text-sky-600"></i>
+                      </button>
+                      <div id="export-word-pdf-dropdown" class="hidden absolute left-0 right-0 bottom-full mb-1.5 z-50 bg-white rounded-xl border border-slate-200 shadow-xl p-1.5 space-y-1 min-w-[168px]">
+                        <button type="button" onclick="document.getElementById('export-word-pdf-dropdown').classList.add('hidden'); document.getElementById('btn-export-draft-word')?.click();" class="w-full px-3 py-2 rounded-lg text-left text-[12.5px] font-bold text-sky-800 hover:bg-sky-50 flex items-center gap-2 whitespace-nowrap">
+                          <i data-lucide="file-text" class="w-4 h-4 text-sky-600 shrink-0"></i>
+                          <span>Xuất Word (.docx)</span>
+                        </button>
+                        <button type="button" onclick="document.getElementById('export-word-pdf-dropdown').classList.add('hidden'); document.getElementById('btn-export-draft-pdf')?.click();" class="w-full px-3 py-2 rounded-lg text-left text-[12.5px] font-bold text-rose-800 hover:bg-rose-50 flex items-center gap-2 whitespace-nowrap">
+                          <i data-lucide="file-down" class="w-4 h-4 text-rose-600 shrink-0"></i>
+                          <span>Xuất PDF (.pdf)</span>
+                        </button>
+                      </div>
+                      <button id="btn-export-draft-word" type="button" class="hidden" aria-hidden="true"></button>
+                      <button id="btn-export-draft-pdf" type="button" class="hidden" aria-hidden="true"></button>
+                    </div>
+
+                    <button id="btn-normalize-all-draft" type="button" class="flex-1 min-w-[152px] py-2.5 px-2.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-[12.5px] font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap">
                       <i data-lucide="sigma" class="w-4 h-4 shrink-0"></i>
-                      <span>Chuẩn hóa Ký hiệu Toán</span>
+                      <span>Chuẩn hóa Toán</span>
                     </button>
-                    <button id="btn-publish-exam" type="button" class="py-2.5 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-[14.5px] font-extrabold shadow-md shadow-blue-500/20 transition flex items-center justify-center gap-1.5">
+
+                    <button id="btn-publish-exam" type="button" class="flex-[1.2] min-w-[158px] py-2.5 px-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-[13px] font-extrabold shadow-md shadow-blue-500/20 transition flex items-center justify-center gap-1.5 whitespace-nowrap">
                       <i data-lucide="rocket" class="w-4 h-4 shrink-0"></i>
-                      <span>Xuất bản đề thi online</span>
+                      <span>Xuất bản online</span>
                     </button>
                   </div>
                 </div>
@@ -2590,12 +2614,18 @@
                 Lời giải chi tiết KaTeX &amp; Bẫy sai thường gặp
               </h3>
             </div>
-            <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
-              <button data-sol-filter="all" type="button" class="sol-filter-btn modern-tab px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25 border border-transparent">Tất cả</button>
-              <button data-sol-filter="wrong" type="button" class="sol-filter-btn modern-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100">Câu chưa trọn điểm</button>
-              <button data-sol-filter="correct" type="button" class="sol-filter-btn modern-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100">Câu đúng trọn điểm</button>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-res-ai-explain-wrong" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-rose-600 via-fuchsia-600 to-indigo-600 hover:brightness-105 text-white shadow-md shadow-rose-500/20 transition flex items-center gap-1.5">
+                <span>✨ A.I giải thích tất cả lỗi sai</span>
+              </button>
+              <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+                <button data-sol-filter="all" type="button" class="sol-filter-btn modern-tab px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25 border border-transparent">Tất cả</button>
+                <button data-sol-filter="wrong" type="button" class="sol-filter-btn modern-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100">Câu chưa trọn điểm</button>
+                <button data-sol-filter="correct" type="button" class="sol-filter-btn modern-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100">Câu đúng trọn điểm</button>
+              </div>
             </div>
           </div>
+          <div id="res-ai-batch-status" class="hidden px-3.5 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-semibold text-indigo-900"></div>
           <div id="res-solutions-list" class="space-y-4"></div>
         </div>
       </section>
@@ -4884,9 +4914,19 @@ Yêu cầu bắt buộc:
 
         if (cfg.shuffleOptions) {
           outP1 = outP1.map((q, idx) => {
-            const indexed = q.options.map((opt, oi) => ({ opt, ok: oi === q.answerIndex }));
+            const hasOptImgs = Array.isArray(q.optionImages) && q.optionImages.length === q.options.length;
+            const indexed = q.options.map((opt, oi) => ({
+              opt,
+              img: hasOptImgs ? q.optionImages[oi] : null,
+              ok: oi === q.answerIndex
+            }));
             const mixed = shuffleSeeded(indexed, seed + idx * 11);
-            return { ...q, options: mixed.map((m) => m.opt), answerIndex: mixed.findIndex((m) => m.ok) };
+            return {
+              ...q,
+              options: mixed.map((m) => m.opt),
+              ...(hasOptImgs ? { optionImages: mixed.map((m) => m.img) } : {}),
+              answerIndex: mixed.findIndex((m) => m.ok)
+            };
           });
           outP2 = outP2.map((q, idx) => ({
             ...q,
@@ -6446,37 +6486,40 @@ Mọi công thức viết bằng LaTeX chuẩn trong $...$ (tự kiểm tra tín
       }
 
       function splitInlineMathOptions(line) {
-        // Detects multiple options on one line e.g. "A. $1$.   B. $2$.   C. $3$.   D. $4$."
-        // Only splits outside $...$
+        // Normalizes non-breaking spaces & detects multiple options on one line:
+        // e.g. "A. $1$. B. $2$. C. $3$. D. $4$." OR "A.$x=1$  *B.$x=2$  C: $x=3$  D) $x=4$"
+        const src = String(line || '').replace(/\u00A0/g, ' ');
         const positions = [];
         let inMath = false;
-        for (let i = 0; i < line.length; i++) {
-          if (line[i] === '$' && line[i - 1] !== '\\') { inMath = !inMath; continue; }
+        for (let i = 0; i < src.length; i++) {
+          if (src[i] === '$' && src[i - 1] !== '\\') { inMath = !inMath; continue; }
           if (inMath) continue;
-          const rest = line.slice(i);
-          const m = rest.match(/^(\*?)\s*([A-D])[\.\)]\s+/);
-          if (m && (i === 0 || /\s/.test(line[i - 1]))) {
-            positions.push({ idx: i, letter: m[2] });
+          const rest = src.slice(i);
+          const m = rest.match(/^(\*?)(?:\()?([A-D])(?:\s*[\.\)\:])(?:\s+|(?=\$|\[|\d|-|\(|\+|[a-zA-Z]|$))/);
+          if (m && (i === 0 || /[\s\t\.;,\]]/.test(src[i - 1]))) {
+            // Avoid double-matching inside the same token
+            if (!positions.length || i > positions[positions.length - 1].idx + 1) {
+              positions.push({ idx: i, letter: m[2] });
+            }
           }
         }
         if (positions.length >= 2) {
-          // Ensure letters are in increasing order A->B->C->D
           const seq = positions.map((p) => p.letter).join('');
-          if (/^(?:AB|ABC|ABCD|CD|BC|BCD)$/.test(seq)) {
+          if (/^(?:AB|ABC|ABCD|CD|BC|BCD|AC|BD)$/.test(seq)) {
             const parts = [];
             if (positions[0].idx > 0) {
-              const prefix = line.slice(0, positions[0].idx).trim();
+              const prefix = src.slice(0, positions[0].idx).trim();
               if (prefix) parts.push(prefix);
             }
             for (let k = 0; k < positions.length; k++) {
               const start = positions[k].idx;
-              const end = k + 1 < positions.length ? positions[k + 1].idx : line.length;
-              parts.push(line.slice(start, end).trim());
+              const end = k + 1 < positions.length ? positions[k + 1].idx : src.length;
+              parts.push(src.slice(start, end).trim());
             }
             return parts;
           }
         }
-        return [line];
+        return [src];
       }
 
       function detectVietnameseMathTopic(text) {
@@ -6775,6 +6818,76 @@ Mọi công thức viết bằng LaTeX chuẩn trong $...$ (tự kiểm tra tín
         const parser = new DOMParser();
         const xmlDoc = parser.parseFromString(xmlStr, 'application/xml');
 
+        // Parse word/numbering.xml so auto-numbered "Câu 1.", "Câu 2.", "A.", "B." are preserved 100%
+        const numIdToAbstract = {};
+        const abstractLvlFmt = {};
+        const numCounters = {};
+        const numFile = zip.file('word/numbering.xml');
+        if (numFile) {
+          try {
+            const numStr = await numFile.async('string');
+            const numDoc = new DOMParser().parseFromString(numStr, 'application/xml');
+            const absNodes = numDoc.getElementsByTagNameNS('*', 'abstractNum');
+            for (let i = 0; i < absNodes.length; i++) {
+              const absId = getAttrVal(absNodes[i], 'abstractNumId');
+              if (!absId) continue;
+              abstractLvlFmt[absId] = {};
+              const lvls = getDirectChildren(absNodes[i], 'lvl');
+              lvls.forEach((lv) => {
+                const ilvl = getAttrVal(lv, 'ilvl') || '0';
+                const startEl = getDirectChild(lv, 'start');
+                const lvlTextEl = getDirectChild(lv, 'lvlText');
+                const numFmtEl = getDirectChild(lv, 'numFmt');
+                abstractLvlFmt[absId][ilvl] = {
+                  start: Number((startEl && getAttrVal(startEl, 'val')) || 1),
+                  text: (lvlTextEl && getAttrVal(lvlTextEl, 'val')) || '%1.',
+                  fmt: (numFmtEl && getAttrVal(numFmtEl, 'val')) || 'decimal'
+                };
+              });
+            }
+            const numNodes = numDoc.getElementsByTagNameNS('*', 'num');
+            for (let i = 0; i < numNodes.length; i++) {
+              const numId = getAttrVal(numNodes[i], 'numId');
+              const absRef = getDirectChild(numNodes[i], 'abstractNumId');
+              const absId = absRef ? getAttrVal(absRef, 'val') : '';
+              if (numId && absId) numIdToAbstract[numId] = absId;
+            }
+          } catch (e) {}
+        }
+
+        function formatNumVal(val, fmt) {
+          if (fmt === 'upperLetter') return String.fromCharCode(64 + Math.max(1, Math.min(26, val)));
+          if (fmt === 'lowerLetter') return String.fromCharCode(96 + Math.max(1, Math.min(26, val)));
+          if (fmt === 'upperRoman') {
+            const r = [['X',10],['IX',9],['V',5],['IV',4],['I',1]];
+            let n = val, s = '';
+            for (const [ch, v] of r) { while (n >= v) { s += ch; n -= v; } }
+            return s || String(val);
+          }
+          return String(val);
+        }
+
+        function getAutoNumberPrefix(pNode) {
+          const pPr = getDirectChild(pNode, 'pPr');
+          if (!pPr) return '';
+          const numPr = getDirectChild(pPr, 'numPr');
+          if (!numPr) return '';
+          const ilvlEl = getDirectChild(numPr, 'ilvl');
+          const numIdEl = getDirectChild(numPr, 'numId');
+          const ilvl = (ilvlEl && getAttrVal(ilvlEl, 'val')) || '0';
+          const numId = (numIdEl && getAttrVal(numIdEl, 'val')) || '';
+          if (!numId || numId === '0') return '';
+          const absId = numIdToAbstract[numId];
+          const spec = absId && abstractLvlFmt[absId] && abstractLvlFmt[absId][ilvl];
+          if (!spec) return '';
+          const key = `${numId}:${ilvl}`;
+          if (numCounters[key] === undefined) numCounters[key] = spec.start;
+          else numCounters[key]++;
+          const token = formatNumVal(numCounters[key], spec.fmt);
+          return spec.text.replace('%' + (Number(ilvl) + 1), token).replace(/%\d+/g, token) + ' ';
+        }
+
+        const oleCount = Object.keys(zip.files).filter((k) => /^word\/embeddings\/oleObject/i.test(k) || /^word\/media\/.+\.wmf$/i.test(k)).length;
         let ommlCount = 0;
         let markedAnswers = 0;
         const paragraphs = [];
@@ -6876,23 +6989,42 @@ Mọi công thức viết bằng LaTeX chuẩn trong $...$ (tự kiểm tra tín
             const node = container.childNodes[i];
             const ln = getXmlLocalName(node);
             if (ln === 'p') {
-              const txt = extractParagraph(node);
-              if (txt) paragraphs.push(txt);
+              const rawTxt = extractParagraph(node);
+              if (rawTxt) {
+                const autoPrefix = getAutoNumberPrefix(node);
+                if (autoPrefix && !/^(?:Câu|Bài|Question|[A-Da-d][\.\)]|\*[A-Da-d][\.\)]|\d+[\.\)])/i.test(rawTxt)) {
+                  paragraphs.push((autoPrefix + rawTxt).trim());
+                } else {
+                  paragraphs.push(rawTxt);
+                }
+              }
             } else if (ln === 'tbl') {
               const rows = getDirectChildren(node, 'tr');
-              rows.forEach((tr) => {
-                const cells = getDirectChildren(tr, 'tc').map((tc) => {
+              const parsedRows = rows.map((tr) =>
+                getDirectChildren(tr, 'tc').map((tc) => {
                   const cellPs = getDirectChildren(tc, 'p').map((cp) => extractParagraph(cp)).filter(Boolean);
-                  return cellPs.join(' ');
-                }).filter(Boolean);
-                if (cells.length) paragraphs.push(cells.join('   '));
-              });
+                  return cellPs.join(' ').replace(/\|/g, '/').trim();
+                })
+              ).filter((r) => r.some((c) => c.length > 0));
+              const maxCols = parsedRows.reduce((m, r) => Math.max(m, r.length), 0);
+              if (maxCols >= 2 && parsedRows.length >= 2) {
+                parsedRows.forEach((r, ri) => {
+                  while (r.length < maxCols) r.push('');
+                  paragraphs.push('| ' + r.join(' | ') + ' |');
+                  if (ri === 0) paragraphs.push('| ' + Array(maxCols).fill('---').join(' | ') + ' |');
+                });
+              } else {
+                parsedRows.forEach((r) => {
+                  const clean = r.filter(Boolean);
+                  if (clean.length) paragraphs.push(clean.join('   '));
+                });
+              }
             }
           }
         }
         walkContainer(body);
 
-        return { text: paragraphs.join('\n'), ommlCount, markedAnswers, figures, relsMediaMap };
+        return { text: paragraphs.join('\n'), ommlCount, markedAnswers, figures, relsMediaMap, oleCount };
       }
 
       // ---------- STRUCTURED LINE-AWARE PDF EXTRACTOR + THUMBNAILS ----------
@@ -6956,7 +7088,51 @@ Mọi công thức viết bằng LaTeX chuẩn trong $...$ (tự kiểm tra tín
       }
 
       // ---------- PARSER FOR 4-PART VIETNAMESE MATH EXAMS + ANSWER KEY TABLE ----------
-      function parseMathRawText(rawText) {
+      function renderQuestionTextWithTables(raw, darkTheme) {
+        const s = String(raw || '').replace(/\r\n?/g, '\n');
+        if (!s.includes('|')) return escapeHtml(s).replace(/\n/g, '<br>');
+        const lines = s.split('\n');
+        const out = [];
+        let tblRows = [];
+
+        const flushTbl = () => {
+          if (!tblRows.length) return;
+          const borderCls = darkTheme ? 'border-slate-500' : 'border-slate-300';
+          const headCls = darkTheme ? 'bg-slate-700/80 text-white' : 'bg-slate-100 text-slate-900';
+          const bodyCls = darkTheme ? 'bg-slate-800/60 text-slate-100' : 'bg-white text-slate-800';
+          const maxCols = tblRows.reduce((m, r) => Math.max(m, r.length), 0);
+          let htmlTbl = `<div class="overflow-x-auto my-2"><table class="min-w-full border-collapse border ${borderCls} rounded-lg overflow-hidden text-xs sm:text-sm">`;
+          tblRows.forEach((cells, ri) => {
+            while (cells.length < maxCols) cells.push('');
+            const tag = ri === 0 ? 'th' : 'td';
+            const rowCls = ri === 0 ? headCls : bodyCls;
+            htmlTbl += `<tr class="${rowCls}">` + cells.map((c, ci) =>
+              `<${tag} class="border ${borderCls} px-2.5 py-1.5 ${ci === 0 ? 'text-left font-bold whitespace-nowrap' : 'text-center'}">${escapeHtml(c)}</${tag}>`
+            ).join('') + '</tr>';
+          });
+          htmlTbl += '</table></div>';
+          out.push(htmlTbl);
+          tblRows = [];
+        };
+
+        lines.forEach((ln) => {
+          const t = ln.trim();
+          const isPipeRow = /^\|.+\|$/.test(t) || (t.split('|').length >= 3 && !t.includes('||'));
+          if (isPipeRow) {
+            if (/^\|?[\s:\-\|]+\|?$/.test(t) && t.includes('-')) return; // skip separator |---|---|
+            const stripped = t.replace(/^\|/, '').replace(/\|$/, '');
+            const cells = stripped.split('|').map((c) => c.trim());
+            tblRows.push(cells);
+          } else {
+            flushTbl();
+            if (t) out.push(escapeHtml(t));
+          }
+        });
+        flushTbl();
+        return out.join('<br>');
+      }
+
+            function parseMathRawText(rawText) {
         const preNormalized = String(rawText || '').replace(/\r\n?/g, '\n');
         const rawLines = preNormalized.split('\n');
         const lines = [];
@@ -6994,7 +7170,8 @@ Mọi công thức viết bằng LaTeX chuẩn trong $...$ (tự kiểm tra tín
           if (!cur.topic || cur.topic === 'Toán THPT') cur.topic = detectVietnameseMathTopic(cur.text + ' ' + cur.explanation);
           if (cur.part === 'p1') {
             if (cur.options.length >= 2) {
-              while (cur.options.length < 4) cur.options.push('(Bổ sung)');
+              cur.options = cur.options.map((o, idx) => o && o.trim() ? o.trim() : `Đáp án ${LETTERS[idx] || (idx + 1)}`);
+              while (cur.options.length < 4) cur.options.push(`Đáp án ${LETTERS[cur.options.length] || (cur.options.length + 1)}`);
               if (cur.answerIndex < 0) cur.answerIndex = 0;
               out.push(cur);
             } else if (cur.statements.length >= 2) {
@@ -7099,11 +7276,33 @@ Mọi công thức viết bằng LaTeX chuẩn trong $...$ (tự kiểm tra tín
             return;
           }
 
-          // P2 statements: a) ... [Đ]/[S] or (Đúng)/(Sai) or *a) ...
-          const stM = line.match(/^(\*?)\s*([a-d])[\.\)]\s*(?:\[(Đ|S|Đúng|Sai|T|F)\]\s*)?(.+)$/i);
-          if (stM && (cur.part === 'p2' || (!cur.options.length && /^[a-d][\.\)]/.test(line.replace(/^\*\s*/, ''))))) {
+          // P1 options: *A. ... | A. ... | A) ... | A: ... | A.$...$ | empty "A." (MathType OLE/image)
+          // MUST check uppercase A-D BEFORE lowercase a-d so A./B./C./D. is NEVER hijacked as P2 statement!
+          const normLine = line.replace(/\u00A0/g, ' ').trim();
+          const optM = normLine.match(/^(\*?)\s*\(?([A-D])\s*[\.\)\:]\s*(.*)$/);
+          if (optM && (cur.part === 'p1' || !cur.statements.length)) {
+            const optLetter = optM[2];
+            const optIdx = LETTERS.indexOf(optLetter);
+            // Only treat as a P1 option if it matches expected sequence OR we are explicitly in p1
+            if (cur.part === 'p1' || optIdx === cur.options.length || optLetter === 'A') {
+              cur.part = 'p1';
+              if (optM[1] === '*') cur.answerIndex = optIdx >= 0 ? optIdx : cur.options.length;
+              const optBody = (optM[3] || '').trim();
+              if (cur.options.length <= optIdx) {
+                while (cur.options.length < optIdx) cur.options.push('');
+                cur.options.push(optBody);
+              } else {
+                cur.options[optIdx] = optBody || cur.options[optIdx];
+              }
+              return;
+            }
+          }
+
+          // P2 statements: STRICTLY lowercase a) / b) / c) / d) so uppercase A-D is never swallowed
+          const stM = normLine.match(/^(\*?)\s*([a-d])[\.\)]\s*(?:\[(Đ|S|Đúng|Sai|T|F)\]\s*)?(.*)$/);
+          if (stM && (cur.part === 'p2' || !cur.options.length)) {
             cur.part = 'p2';
-            let stText = stM[4].trim();
+            let stText = (stM[4] || '').trim();
             let isTrue = stM[1] === '*';
             if (stM[3]) {
               const flag = stM[3].toUpperCase();
@@ -7120,16 +7319,6 @@ Mọi công thức viết bằng LaTeX chuẩn trong $...$ (tự kiểm tra tín
             cur.statements.push({ text: stText, isTrue });
             return;
           }
-
-          // P1 options: *A. ... or A. ...
-          if (cur.part === 'p1') {
-            const optM = line.match(/^(\*?)\s*([A-D])[\.\)]\s*(.+)$/);
-            if (optM) {
-              if (optM[1] === '*') cur.answerIndex = cur.options.length;
-              cur.options.push(optM[3].trim());
-              return;
-            }
-          }
           const imgOnlyM = line.match(/^\[\[DOCX_IMG:([^\]]+)\]\]$/);
           if (imgOnlyM) {
             if (!cur.imgDataUrl && lastDocxRelsMediaMap && lastDocxRelsMediaMap[imgOnlyM[1]]) {
@@ -7138,7 +7327,9 @@ Mọi công thức viết bằng LaTeX chuẩn trong $...$ (tự kiểm tra tín
             return;
           }
           if (cur.explanation) cur.explanation += ' ' + line;
-          else cur.text += ' ' + line;
+          else if (cur.part === 'p1' && cur.options.length > 0 && cur.options.length <= 4 && !cur.options[cur.options.length - 1]) {
+            cur.options[cur.options.length - 1] = line.trim();
+          } else cur.text += (line.includes('|') || cur.text.includes('|') ? '\n' : ' ') + line;
         });
         flush();
 
@@ -7659,7 +7850,7 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
         const raw = $('raw-exam-text').value.trim();
         if (!raw) { showToast('Hãy dán nội dung hoặc tải file đề Toán trước.', 'warning'); return; }
         const qs = parseMathRawText(normalizeVietnameseMathText(raw));
-        if (!qs.length) { showToast('Chưa nhận diện được câu hỏi. Hãy dùng định dạng Câu 1: ... A. ... B. ... C. ... D. ...', 'warning'); return; }
+        if (!qs.length) { showToast('Chưa thấy mốc "Câu 1., Câu 2." (file có thể dùng MathType cũ). Hãy lưu Word sang PDF rồi bấm "⚡ Tự động tách kiểu Azota", hoặc thêm chữ "Câu 1." vào đầu mỗi câu!', 'warning'); return; }
         state.draftQuestions = qs;
         renderDraftQuestions();
         showToast(`Đã nhận diện ${qs.length} câu hỏi Toán chuẩn 4 phần!`, 'success');
@@ -7724,12 +7915,14 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
             diagParts.push(`${docxRes.ommlCount} công thức OMML → LaTeX`);
             if (docxRes.markedAnswers) diagParts.push(`${docxRes.markedAnswers} đáp án gạch chân/đỏ`);
             if (extractedDocxFigures.length) diagParts.push(`${extractedDocxFigures.length} hình vẽ tách sẵn`);
+            if (docxRes.oleCount > 0) diagParts.push(`<span class="text-amber-700 font-extrabold">⚠️ Có ${docxRes.oleCount} công thức MathType cũ — nên lưu Word sang PDF rồi bấm "⚡ Tự động tách kiểu Azota" để giữ nguyên 100%!</span>`);
           } else if (ext === 'doc') {
             const buf = await f.arrayBuffer();
             txt = normalizeVietnameseMathText(await extractTextFromLegacyDoc(buf));
             diagParts.push(`<strong>Word cũ .doc</strong>`);
           } else if (ext === 'pdf' && window.pdfjsLib) {
             const buf = await f.arrayBuffer();
+            window._lastUploadedPdfBytes = new Uint8Array(buf.slice(0));
             if (f.size <= 12 * 1024 * 1024) lastMathPdfBase64 = arrayBufferToBase64(buf);
             const pdfRes = await extractMathPdfStructured(buf);
             txt = normalizeVietnameseMathText(pdfRes.text);
@@ -7855,7 +8048,16 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
           }
         }
 
-        list.innerHTML = state.draftQuestions.map((q, idx) => `
+        const dqPartOrder = ['p1', 'p2', 'p3', 'p4'];
+        const dqRoman = ['I', 'II', 'III', 'IV'];
+        const dqPartMeta = {
+          p1: { title: 'TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN', cls: 'from-blue-600 to-indigo-600' },
+          p2: { title: 'TRẮC NGHIỆM ĐÚNG SAI', cls: 'from-emerald-600 to-teal-600' },
+          p3: { title: 'TRẮC NGHIỆM TRẢ LỜI NGẮN', cls: 'from-amber-500 to-orange-500' },
+          p4: { title: 'TỰ LUẬN', cls: 'from-violet-600 to-purple-600' }
+        };
+        const dqActiveParts = dqPartOrder.filter((pk) => state.draftQuestions.some((q) => (q.part || 'p1') === pk));
+        const renderDqCard = (q, idx, localNum) => `
           <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5" data-dq-idx="${idx}">
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <div class="flex items-center gap-1.5 flex-wrap">
@@ -7866,7 +8068,7 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
                   <option value="p4" class="bg-white text-slate-900" ${q.part === 'p4' ? 'selected' : ''}>Phần IV (Tự luận)</option>
                 </select>
                 ${q.part !== 'p4' ? '<button type="button" class="dq-to-essay px-2 py-0.5 rounded bg-violet-100 hover:bg-violet-200 text-violet-800 border border-violet-300 text-[11px] font-bold transition" title="Chuyển nhanh câu này sang Phần IV (Tự luận)">→ Tự luận</button>' : ''}
-                <span class="text-xs font-bold text-slate-800">Câu ${idx + 1}</span>
+                <span class="text-xs font-bold text-slate-800">Câu ${localNum}</span>
                 <input type="text" class="dq-topic px-2 py-0.5 rounded border border-slate-200 bg-white text-[11px] font-semibold text-slate-600 w-32" value="${escapeHtml(q.topic || '')}" />
                 <select class="dq-level px-2 py-0.5 rounded border border-slate-200 bg-white text-[11px] font-bold text-slate-700">
                   ${['Nhận biết', 'Thông hiểu', 'Vận dụng'].map((lv) => `<option value="${lv}" ${(q.level || 'Thông hiểu') === lv ? 'selected' : ''}>${lv}</option>`).join('')}
@@ -7910,7 +8112,7 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
                 })()}
               </div>
               <div class="dq-preview">${escapeHtml(normalizeMathEquationText(q.text))}</div>
-              <div class="dq-svg-wrap">${q.svg || ''}${q.imgDataUrl ? `<img src="${q.imgDataUrl}" alt="Ảnh đề gốc" class="${q.isFullImageQuestion ? 'max-h-80 w-auto max-w-full' : 'max-h-44'} mx-auto rounded-lg border border-slate-200 shadow-sm"/>` : ''}</div>
+              <div class="dq-svg-wrap">${q.svg || ''}${q.imgDataUrl ? `<img src="${q.imgDataUrl}" alt="Ảnh đề gốc" class="${q.isFullImageQuestion ? 'w-full max-w-3xl h-auto max-h-[540px] object-contain bg-white' : 'max-h-44'} mx-auto rounded-lg border border-slate-200 shadow-sm block"/>` : ''}</div>
               <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-1.5">
                 <input type="text" class="dq-fn-expr px-2 py-1 rounded border border-slate-200 text-[11px] font-mono w-32" placeholder="VD: x^3 - 3*x + 1" />
                 <button type="button" class="dq-plot-btn px-2 py-1 rounded bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold">Vẽ nhanh</button>
@@ -7957,7 +8159,28 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
             `}
             <input type="text" class="dq-exp w-full px-3 py-1.5 rounded-lg border border-blue-100 bg-blue-50/40 text-xs text-blue-950" placeholder="Lời giải chi tiết (hỗ trợ LaTeX $...$)..." value="${escapeHtml(q.explanation || '')}" />
           </div>
-        `).join('');
+        `;
+
+        list.innerHTML = dqActiveParts.map((pk, pPos) => {
+          const items = state.draftQuestions
+            .map((q, idx) => ({ q, idx }))
+            .filter((it) => (it.q.part || 'p1') === pk);
+          const meta = dqPartMeta[pk];
+          const rNum = dqRoman[pPos] || String(pPos + 1);
+          return `
+            <div class="space-y-2.5">
+              <div class="px-3.5 py-2 rounded-xl bg-gradient-to-r ${meta.cls} text-white shadow-sm flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md bg-white/20 text-xs font-black">PHẦN ${rNum}</span>
+                  <span class="text-xs sm:text-[13.5px] font-extrabold">${meta.title}</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-white/20 text-[11px] font-extrabold">${items.length} câu</span>
+              </div>
+              <div class="space-y-2.5">
+                ${items.map((it, localIdx) => renderDqCard(it.q, it.idx, localIdx + 1)).join('')}
+              </div>
+            </div>`;
+        }).join('');
 
         renderMath(list);
 
@@ -8356,7 +8579,84 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
         <style>
           @page { size: A4; margin: 1.5cm 1.5cm 1.5cm 1.8cm; }
           body, p, td, th, span, div { font-family: 'Times New Roman', Times, serif; font-size: 13pt; line-height: 1.3; color: #000; }
-        </style></head><body>${bodyHtml}</body></html>`;
+        </style></head><body>${bodyHtml}
+  <!-- ==================== AZOTA-STYLE SPLIT-VIEW PDF EDITOR (100% LOSSLESS) ==================== -->
+  <div id="azota-split-overlay" class="fixed inset-0 z-[75] hidden bg-slate-900 flex flex-col w-screen h-[100dvh] overflow-hidden select-none">
+    <!-- Top Control Bar -->
+    <div class="shrink-0 bg-slate-950 border-b border-slate-700/80 px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-white">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-500 to-rose-500 flex items-center justify-center font-black text-base shadow shrink-0">⚡</span>
+        <div class="min-w-0">
+          <div class="text-sm sm:text-base font-extrabold leading-tight truncate">Trình cắt đề kiểu Azota (Giữ nguyên 100%)</div>
+          <div class="text-[11px] sm:text-xs text-slate-300 flex items-center gap-2 flex-wrap">
+            <span id="azota-file-label" class="truncate max-w-[200px] sm:max-w-[280px]">Chưa chọn PDF</span>
+            <span id="azota-summary-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold">0 câu</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <label class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-bold cursor-pointer border border-slate-700 transition">
+          <input id="azota-direct-pdf-input" type="file" accept=".pdf,image/*" multiple class="hidden" />
+          📂 Đổi PDF
+        </label>
+        <button id="azota-btn-redetect" type="button" class="px-2.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow-sm transition">
+          🔄 Tự dò lại câu
+        </button>
+        <button id="azota-btn-add-box" type="button" class="px-2.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold shadow-sm transition">
+          ➕ Thêm khung câu
+        </button>
+        <div class="hidden sm:inline-flex items-center bg-slate-800 rounded-xl border border-slate-700 overflow-hidden text-xs font-bold">
+          <button id="azota-zoom-out" type="button" class="px-2.5 py-1.5 hover:bg-slate-700 transition">−</button>
+          <span id="azota-zoom-lbl" class="px-2 text-slate-200">100%</span>
+          <button id="azota-zoom-in" type="button" class="px-2.5 py-1.5 hover:bg-slate-700 transition">+</button>
+        </div>
+        <button id="azota-btn-apply" type="button" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-105 text-white text-xs sm:text-[13px] font-extrabold shadow-md transition">
+          ✓ Tạo đề ngay
+        </button>
+        <button id="azota-btn-close" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-600 text-slate-200 hover:text-white text-xs font-bold transition">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Split Body: Left PDF Canvas Stack | Right Answer Key Editor -->
+    <div class="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
+      <!-- LEFT PANE: PDF Pages with Draggable/Resizable Bounding Boxes -->
+      <div id="azota-left-scroll" class="flex-1 lg:w-[62%] min-h-0 overflow-y-auto overflow-x-auto bg-slate-700/70 p-3 sm:p-4 custom-scroll">
+        <div id="azota-pages-stack" class="mx-auto space-y-5 flex flex-col items-center">
+          <div class="bg-white/95 text-slate-700 rounded-2xl p-7 text-center max-w-md shadow-xl mt-10 space-y-3.5">
+            <div class="text-4xl">📄</div>
+            <div class="text-lg font-extrabold text-slate-900">Chọn file PDF hoặc Ảnh đề Toán</div>
+            <p class="text-[13px] text-slate-600 leading-relaxed">Mẹo: Mở file Word trên máy → <strong>Save As → PDF</strong> rồi tải lên đây. Công thức MathType, đồ thị, hình vẽ và bảng tần số sẽ giữ nguyên 100%.</p>
+            <label for="azota-direct-pdf-input" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:brightness-105 text-white text-sm font-extrabold shadow-lg cursor-pointer transition">
+              📂 Chọn file PDF / Ảnh từ máy
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANE: Fast Answer Key & Part Panel -->
+      <div class="lg:w-[38%] lg:max-w-[500px] h-[42vh] lg:h-auto shrink-0 bg-white border-t lg:border-t-0 lg:border-l border-slate-200 flex flex-col min-h-0">
+        <!-- Quick Paste Answer Key Bar -->
+        <div class="shrink-0 p-2.5 bg-slate-50 border-b border-slate-200 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs sm:text-[13px] font-extrabold text-slate-800">Bảng đáp án nhanh</span>
+            <span class="text-[11px] text-slate-500">Kéo khung bên trái để chỉnh nét cắt</span>
+          </div>
+          <div class="flex gap-1.5">
+            <input id="azota-quick-key-input" type="text" placeholder="Dán nhanh: 1A 2B 3C 4D..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold outline-none focus:border-blue-500" />
+            <button id="azota-btn-apply-quick-key" type="button" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">Áp dụng</button>
+          </div>
+        </div>
+
+        <!-- Scrollable Answer Cards -->
+        <div id="azota-key-list" class="flex-1 min-h-0 overflow-y-auto p-2.5 space-y-2 custom-scroll"></div>
+      </div>
+    </div>
+  </div>
+
+</body></html>`;
 
         const blob = new Blob(['\ufeff', html], { type: 'application/msword;charset=utf-8' });
         const url = URL.createObjectURL(blob);
@@ -8596,7 +8896,7 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
           const v = buildExamVariant(exam, vIdx);
           return v.questions.map((q, i) => `
             <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
-              <div class="text-xs font-bold text-slate-900"><span class="text-blue-700">[${q.part.toUpperCase()}]</span> Câu ${i + 1}: ${escapeHtml(q.text)}</div>
+              <div class="text-xs font-bold text-slate-900"><span class="text-blue-700">[${q.part.toUpperCase()}]</span> Câu ${i + 1}: ${renderQuestionTextWithTables(q.text)}</div>
               ${q.part === 'p1' ? `<div class="grid grid-cols-2 gap-1 text-xs">${q.options.map((o, oi) => `<div class="${oi === q.answerIndex ? 'font-bold text-emerald-700' : 'text-slate-600'}">${LETTERS[oi]}. ${escapeHtml(o)}</div>`).join('')}</div>` : ''}
               ${q.part === 'p2' ? `<div class="space-y-0.5 text-xs">${q.statements.map((st, si) => `<div><strong>${TF_LETTERS[si]})</strong> ${escapeHtml(st.text)} <span class="font-bold ${st.isTrue ? 'text-emerald-700' : 'text-rose-700'}">[${st.isTrue ? 'Đúng' : 'Sai'}]</span></div>`).join('')}</div>` : ''}
               ${q.part === 'p3' ? `<div class="text-xs font-bold text-amber-800">Đáp số: ${escapeHtml(q.shortAnswer)}</div>` : ''}
@@ -13216,7 +13516,9 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
                 return `<div class="flex items-stretch gap-1">
                   <button type="button" data-q="${idx}" data-o="${oi}" class="pick-p1 flex-1 text-left p-3 rounded-xl border text-sm transition flex items-center gap-2.5 ${sel ? 'border-blue-600 bg-blue-50 text-blue-950 font-semibold ring-2 ring-blue-100' : 'border-slate-200 hover:border-blue-300 bg-white text-slate-700'} ${isStruck ? 'opacity-40 line-through' : ''}">
                     <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${sel ? 'bg-blue-700 text-white' : 'bg-slate-100 text-slate-600'}">${LETTERS[oi]}</span>
-                    <span>${escapeHtml(opt)}</span>
+                    ${Array.isArray(q.optionImages) && q.optionImages[oi]
+                      ? `<img src="${q.optionImages[oi]}" alt="${LETTERS[oi]}" class="max-h-12 w-auto max-w-full object-contain rounded bg-white block" />`
+                      : `<span>${escapeHtml(opt)}</span>`}
                   </button>
                   <button type="button" data-sq="${idx}" data-so="${oi}" class="strike-opt-btn px-2 rounded-xl border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-400 text-xs font-bold transition" title="Gạch loại trừ đáp án nhiễu">${isStruck ? '↺' : '✕'}</button>
                 </div>`;
@@ -13273,7 +13575,7 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
                 </div>
               </div>
               ${att.exam.allowTutor === true && att.tutorSteps && att.tutorSteps[idx] ? renderSocraticTutorBox(q, idx, att.tutorSteps[idx]) : ''}
-              <div class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed">${escapeHtml(q.text)}</div>
+              <div class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed">${renderQuestionTextWithTables(q.text)}</div>
               ${q.svg || ''}${q.imgDataUrl ? `<img src="${q.imgDataUrl}" alt="Nội dung đề gốc" onclick="window.openExamImageZoom && window.openExamImageZoom(this.src)" title="Bấm vào ảnh để phóng to" class="${q.isFullImageQuestion ? 'w-full max-w-3xl' : 'max-h-60'} mx-auto rounded-xl border border-slate-200 shadow-sm my-2 cursor-zoom-in bg-white"/>` : ''}
               ${body}
             </div>`;
@@ -13428,7 +13730,7 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
             const pts = ok ? 0.25 : 0;
             if (ok) p1Ok++;
             earnedRaw += pts; topicStats[tp][0] += pts;
-            return { part: 'p1', topic: tp, text: q.text, svg: q.svg || '', options: q.options, answerIndex: q.answerIndex, chosen, pts, maxPts: 0.25, fullCredit: ok, explanation: q.explanation , timeSec: qSec };
+            return { part: 'p1', topic: tp, text: q.text, svg: q.svg || '', imgDataUrl: q.imgDataUrl || '', options: q.options, answerIndex: q.answerIndex, chosen, pts, maxPts: 0.25, fullCredit: ok, explanation: q.explanation || '', timeSec: qSec };
           }
           if (q.part === 'p2') {
             p2Max += 1.0; maxRaw += 1.0; topicStats[tp][1] += 1.0;
@@ -13438,7 +13740,7 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
             stmts.forEach((st, si) => { if (map[si] === st.isTrue) subOk++; });
             const pts = scorePart2Progressive(subOk);
             p2Pts += pts; earnedRaw += pts; topicStats[tp][0] += pts;
-            return { part: 'p2', topic: tp, text: q.text, svg: q.svg || '', statements: stmts, chosenMap: map, subOk, pts, maxPts: 1.0, fullCredit: stmts.length > 0 && subOk === stmts.length, explanation: q.explanation, timeSec: qSec };
+            return { part: 'p2', topic: tp, text: q.text, svg: q.svg || '', imgDataUrl: q.imgDataUrl || '', statements: stmts, chosenMap: map, subOk, pts, maxPts: 1.0, fullCredit: stmts.length > 0 && subOk === stmts.length, explanation: q.explanation || '', timeSec: qSec };
           }
           if (q.part === 'p3') {
             p3Tot++; maxRaw += 0.5; topicStats[tp][1] += 0.5;
@@ -13447,14 +13749,14 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
             const pts = ok ? 0.5 : 0;
             if (ok) p3Ok++;
             earnedRaw += pts; topicStats[tp][0] += pts;
-            return { part: 'p3', topic: tp, text: q.text, svg: q.svg || '', shortAnswer: q.shortAnswer, studentAnswer: ansStr, pts, maxPts: 0.5, fullCredit: ok, explanation: q.explanation , timeSec: qSec };
+            return { part: 'p3', topic: tp, text: q.text, svg: q.svg || '', imgDataUrl: q.imgDataUrl || '', shortAnswer: q.shortAnswer, studentAnswer: ansStr, pts, maxPts: 0.5, fullCredit: ok, explanation: q.explanation || '', timeSec: qSec };
           }
           p4Max += 1.0; maxRaw += 1.0; topicStats[tp][1] += 1.0;
           const p4 = att.answers[idx] || { text: '', img: '' };
           const hasWork = Boolean(p4.img) || (p4.text && p4.text.trim().length >= 15);
           const pts = hasWork ? 0.75 : 0;
           p4Pts += pts; earnedRaw += pts; topicStats[tp][0] += pts;
-          return { part: 'p4', topic: tp, text: q.text, svg: q.svg || '', studentText: p4.text || '', studentImg: p4.img || '', pts, maxPts: 1.0, fullCredit: hasWork, explanation: q.explanation , timeSec: qSec };
+          return { part: 'p4', topic: tp, text: q.text, svg: q.svg || '', imgDataUrl: q.imgDataUrl || '', studentText: p4.text || '', studentImg: p4.img || '', pts, maxPts: 1.0, fullCredit: hasWork, explanation: q.explanation || '', timeSec: qSec };
         });
 
         const score10 = maxRaw > 0 ? Math.round((earnedRaw / maxRaw) * 100) / 10 : 0;
@@ -13735,11 +14037,103 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
           list.innerHTML = '<div class="text-xs text-slate-400 py-4 text-center">Bản ghi thống kê mẫu không lưu chi tiết từng câu. Hãy làm một đề thi để xem bài giải KaTeX đầy đủ.</div>';
           return;
         }
+
+        // Sync latest AI explanation & imgDataUrl from linkedExam if sub.details was missing them
+        if (linkedExam && Array.isArray(linkedExam.questions)) {
+          sub.details.forEach((d, idx) => {
+            const eq = linkedExam.questions[idx] || linkedExam.questions.find((q) => q.text === d.text);
+            if (eq) {
+              if (!d.explanation && eq.explanation) d.explanation = eq.explanation;
+              if (!d.imgDataUrl && eq.imgDataUrl) d.imgDataUrl = eq.imgDataUrl;
+            }
+          });
+        }
+
+        const renderRichMathText = (raw) => {
+          if (typeof renderQuestionTextWithTables === 'function') return renderQuestionTextWithTables(raw || '');
+          return escapeHtml(raw || '');
+        };
+
+        // Extract specific relevant reasoning from the official AI detailed solution (d.explanation) for error correction
+        const buildSolutionBasedErrorFix = (d) => {
+          const exp = String(d.explanation || '').trim();
+          const hasExp = exp.length > 0 && exp !== 'Áp dụng công thức trong chương trình Toán THPT.';
+          if (d.part === 'p1') {
+            const chosenOpt = (d.chosen !== undefined && d.chosen !== null && d.chosen >= 0 && Array.isArray(d.options)) ? d.options[d.chosen] : '';
+            const rightOpt = (Array.isArray(d.options) && d.options[d.answerIndex] !== undefined) ? d.options[d.answerIndex] : '';
+            const compareLine = (d.chosen === undefined || d.chosen === null || d.chosen < 0)
+              ? `Em đã <strong>bỏ trống</strong> câu này, trong khi đáp án đúng là <strong>${LETTERS[d.answerIndex]}</strong> (${escapeHtml(rightOpt)}).`
+              : `Em chọn <strong>${LETTERS[d.chosen]}</strong> (${escapeHtml(chosenOpt)}), nhưng kết quả đúng theo bài giải là <strong>${LETTERS[d.answerIndex]}</strong> (${escapeHtml(rightOpt)}).`;
+            const whyFromSol = hasExp
+              ? `Đối chiếu bài giải chi tiết bên dưới: phương án <strong>${LETTERS[d.chosen >= 0 ? d.chosen : 0]}</strong> ${d.chosen >= 0 ? 'không thỏa mãn kết quả biến đổi chuẩn' : 'chưa được chọn'} — thầy/em xem trực tiếp bước tính ra <strong>${LETTERS[d.answerIndex]}</strong> trong lời giải:`
+              : `Chưa có bài giải chi tiết cho câu này — bấm <strong>🔍 A.I giải thích tại sao sai</strong> để A.I tự tạo lời giải và chỉ rõ nguyên nhân chọn nhầm ${d.chosen >= 0 ? LETTERS[d.chosen] : 'bỏ trống'}.`;
+            return { compareLine, whyFromSol, excerpt: hasExp ? exp : '' };
+          }
+          if (d.part === 'p2') {
+            const wrongItems = (d.statements || []).map((st, si) => {
+              const picked = (d.chosenMap || {})[si];
+              if (picked === st.isTrue) return null;
+              return { si, letter: TF_LETTERS[si], text: st.text, picked, correct: st.isTrue };
+            }).filter(Boolean);
+            const compareLine = wrongItems.length
+              ? `Em chọn sai ${wrongItems.length} ý: ` + wrongItems.map((w) => `<strong>${w.letter})</strong> (chọn ${w.picked === undefined ? 'Trống' : (w.picked ? 'Đúng' : 'Sai')} → đúng là <strong>${w.correct ? 'Đúng' : 'Sai'}</strong>)`).join('; ') + '.'
+              : `Em chưa chọn đủ 4 ý Đúng/Sai.`;
+            // Try to pull only the lines in d.explanation matching the wrong statement letters a), b), c), d)
+            let matchedLines = '';
+            if (hasExp && wrongItems.length) {
+              const expLines = exp.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+              const picks = [];
+              wrongItems.forEach((w) => {
+                const reL = new RegExp(`^(?:[•\\-\\*\\s]*)?(?:Ý\\s*)?${w.letter}\\s*[\\)\\.\\:]`, 'i');
+                const found = expLines.find((l) => reL.test(l));
+                if (found) picks.push(found);
+              });
+              matchedLines = picks.length ? picks.join('\n') : exp;
+            }
+            const whyFromSol = hasExp
+              ? `Lý do sai theo từng ý trích từ bài giải chi tiết:`
+              : `Chưa có bài giải chi tiết cho câu này — bấm <strong>🔍 A.I giải thích tại sao sai</strong> để A.I phân tích từng ý ${wrongItems.map((w) => w.letter + ')').join(', ')}.`;
+            return { compareLine, whyFromSol, excerpt: matchedLines };
+          }
+          if (d.part === 'p3') {
+            const stuRaw = String(d.studentAnswer || '').trim().replace(',', '.');
+            const ansRaw = String(d.shortAnswer || '').trim().replace(',', '.');
+            const stuNum = Number(stuRaw), ansNum = Number(ansRaw);
+            let diag = '';
+            if (!stuRaw) diag = 'Em bỏ trống chưa điền đáp số.';
+            else if (Number.isFinite(stuNum) && Number.isFinite(ansNum) && Math.abs(stuNum + ansNum) <= 0.05 && ansNum !== 0) diag = 'Đáp số bị <strong>ngược dấu (+/-)</strong> so với kết quả đúng.';
+            else if (Number.isFinite(stuNum) && Number.isFinite(ansNum) && Math.abs(stuNum - ansNum) <= Math.max(0.5, Math.abs(ansNum) * 0.05)) diag = 'Kết quả rất sát — có thể lệch bước <strong>làm tròn thập phân</strong> hoặc đổi đơn vị.';
+            else diag = 'Sai lệch giá trị tính toán hoặc áp dụng nhầm công thức.';
+            const compareLine = `Em nhập: <strong>${escapeHtml(d.studentAnswer || '(Bỏ trống)')}</strong> | Đáp số chuẩn: <strong>${escapeHtml(d.shortAnswer || '—')}</strong>. ${diag}`;
+            const whyFromSol = hasExp
+              ? `Đối chiếu từng bước trong bài giải chi tiết để tìm đúng bước tính lệch:`
+              : `Bấm <strong>🔍 A.I giải thích tại sao sai</strong> để A.I giải chi tiết và chỉ rõ vì sao ra "${escapeHtml(d.studentAnswer || 'Trống')}" thay vì "${escapeHtml(d.shortAnswer || '')}".`;
+            return { compareLine, whyFromSol, excerpt: hasExp ? exp : '' };
+          }
+          return {
+            compareLine: 'So sánh bài tự luận của em với lời giải chi tiết và thang điểm chuẩn.',
+            whyFromSol: hasExp ? 'Đối chiếu các bước lập luận trọng tâm trong bài giải:' : 'Bấm nút A.I Vision hoặc A.I giải thích để chấm chi tiết từng bước.',
+            excerpt: hasExp ? exp : ''
+          };
+        };
+
         const filtered = sub.details.map((d, i) => ({ ...d, num: i + 1 })).filter((d) => {
           if (state.solutionFilter === 'wrong') return !d.fullCredit;
           if (state.solutionFilter === 'correct') return d.fullCredit;
           return true;
         });
+
+        // Update batch AI button visibility/count
+        const wrongAll = sub.details.map((d, i) => ({ d, i })).filter(({ d }) => !d.fullCredit);
+        const batchBtn = $('btn-res-ai-explain-wrong');
+        if (batchBtn) {
+          if (wrongAll.length > 0) {
+            batchBtn.classList.remove('hidden');
+            batchBtn.innerHTML = `<span>✨ A.I giải thích tất cả lỗi sai (${wrongAll.length} câu)</span>`;
+          } else {
+            batchBtn.classList.add('hidden');
+          }
+        }
 
         list.innerHTML = filtered.map((d) => {
           let detailHtml = '';
@@ -13749,7 +14143,7 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
                 let cls = 'bg-white border-slate-200 text-slate-600';
                 if (oi === d.answerIndex) cls = 'bg-emerald-100 border-emerald-400 text-emerald-900 font-bold';
                 else if (oi === d.chosen && !d.fullCredit) cls = 'bg-rose-100 border-rose-400 text-rose-900 line-through';
-                return `<div class="px-3 py-2 rounded-xl border ${cls}">${LETTERS[oi]}. ${escapeHtml(o)} ${oi === d.answerIndex ? '✓' : ''}</div>`;
+                return `<div class="px-3 py-2 rounded-xl border ${cls}">${LETTERS[oi]}. ${escapeHtml(o)} ${oi === d.answerIndex ? '✓ (Đáp án đúng)' : (oi === d.chosen && !d.fullCredit ? '✕ (Em chọn)' : '')}</div>`;
               }).join('')}
             </div>`;
           } else if (d.part === 'p2') {
@@ -13759,13 +14153,13 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
                 const ok = picked === st.isTrue;
                 return `<div class="px-3 py-2 rounded-xl border ${ok ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'} flex items-center justify-between gap-2">
                   <div><strong>${TF_LETTERS[si]})</strong> ${escapeHtml(st.text)}</div>
-                  <div class="shrink-0 font-bold ${ok ? 'text-emerald-700' : 'text-rose-700'}">Chọn: ${picked === undefined ? '—' : (picked ? 'Đ' : 'S')} | Đáp án: ${st.isTrue ? 'Đúng' : 'Sai'}</div>
+                  <div class="shrink-0 font-bold ${ok ? 'text-emerald-700' : 'text-rose-700'}">Chọn: ${picked === undefined ? '—' : (picked ? 'Đ' : 'S')} | Đáp án: ${st.isTrue ? 'Đúng' : 'Sai'} ${ok ? '✓' : '✕'}</div>
                 </div>`;
               }).join('')}
             </div>`;
           } else if (d.part === 'p3') {
             detailHtml = `<div class="text-xs flex flex-wrap gap-3">
-              <span class="px-3 py-1.5 rounded-lg bg-slate-100">Bạn nhập: <strong>${escapeHtml(d.studentAnswer || '(Bỏ trống)')}</strong></span>
+              <span class="px-3 py-1.5 rounded-lg ${d.fullCredit ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">Em nhập: <strong>${escapeHtml(d.studentAnswer || '(Bỏ trống)')}</strong></span>
               <span class="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-800">Đáp số đúng: <strong>${escapeHtml(d.shortAnswer)}</strong></span>
             </div>`;
           } else {
@@ -13777,6 +14171,40 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
             </div>`;
           }
 
+          const fb = buildPerQuestionAIFeedback(d);
+          const errFix = !d.fullCredit ? buildSolutionBasedErrorFix(d) : null;
+          const hasRealExp = Boolean(d.explanation && d.explanation.trim() && d.explanation.trim() !== 'Áp dụng công thức trong chương trình Toán THPT.');
+
+          const errorCorrectionHtml = !d.fullCredit ? `
+            <div class="p-3.5 rounded-xl bg-rose-50/80 border-2 border-rose-200 text-xs space-y-2 leading-relaxed">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-extrabold text-rose-900 flex items-center gap-1.5"><span>❌ Sửa lỗi &amp; Giải thích tại sao sai</span></span>
+                <button type="button" data-ai-q-idx="${d.num - 1}" class="btn-ai-q-deep px-2.5 py-1 rounded-lg bg-gradient-to-r from-rose-600 to-indigo-600 hover:brightness-105 text-white text-[11px] font-extrabold transition shadow-sm">🔍 A.I giải thích tại sao sai</button>
+              </div>
+              <div class="text-slate-900">${errFix.compareLine}</div>
+              ${d.aiWhyWrong ? `
+                <div class="p-2.5 rounded-lg bg-white border border-rose-300 text-slate-900 space-y-1">
+                  <div class="text-[11px] font-extrabold text-rose-700">🤖 Phân tích nguyên nhân sai (A.I đối chiếu bài giải):</div>
+                  <div class="whitespace-pre-line leading-relaxed">${renderRichMathText(d.aiWhyWrong)}</div>
+                </div>` : `
+                <div class="text-rose-900/90 font-medium">${errFix.whyFromSol}</div>
+                ${errFix.excerpt ? `<div class="p-2.5 rounded-lg bg-white/95 border border-rose-200 text-slate-800 whitespace-pre-line leading-relaxed">${renderRichMathText(errFix.excerpt)}</div>` : ''}
+              `}
+              <div class="text-indigo-950"><strong>Kiến thức cần củng cố:</strong> ${escapeHtml(fb.target)}</div>
+              <div id="q-ai-deep-${d.num - 1}" class="hidden mt-1.5 p-2.5 rounded-lg bg-white border border-indigo-200 text-indigo-950 whitespace-pre-line leading-relaxed"></div>
+            </div>
+          ` : `
+            <div class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200 text-xs space-y-1.5 leading-relaxed">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-emerald-800">✅ Làm chính xác! Nhận xét &amp; Kiến thức đạt được</span>
+                <button type="button" data-ai-q-idx="${d.num - 1}" class="btn-ai-q-deep px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold transition-colors">✨ A.I phân tích sâu</button>
+              </div>
+              <div class="text-slate-800">${fb.comment}</div>
+              <div class="text-indigo-950"><strong>Kiến thức cốt lõi (GDPT 2018):</strong> ${escapeHtml(fb.target)}</div>
+              <div id="q-ai-deep-${d.num - 1}" class="hidden mt-1.5 p-2.5 rounded-lg bg-white border border-indigo-200 text-indigo-950 whitespace-pre-line leading-relaxed"></div>
+            </div>
+          `;
+
           return `<div class="p-4 rounded-2xl border ${d.fullCredit ? 'border-emerald-200 bg-emerald-50/20' : 'border-rose-200 bg-rose-50/20'} space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
@@ -13785,66 +14213,176 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
               </div>
               <span class="text-xs font-bold text-slate-800">+${Number(d.pts || 0).toFixed(2)} / ${Number(d.maxPts || 0).toFixed(2)}đ</span>
             </div>
-            <div class="text-sm font-semibold text-slate-900">${escapeHtml(d.text)}</div>
+            <div class="text-sm font-semibold text-slate-900 leading-relaxed">${renderRichMathText(d.text)}</div>
+            ${d.imgDataUrl ? `<div class="p-2 rounded-xl bg-white border border-slate-200 flex justify-center"><img src="${d.imgDataUrl}" alt="Hình câu ${d.num}" class="max-h-60 w-auto max-w-full object-contain rounded-lg block"/></div>` : ''}
             ${d.svg || ''}
             ${detailHtml}
-            ${(() => {
-              const fb = buildPerQuestionAIFeedback(d);
-              return `
-                <div class="p-3 rounded-xl ${d.fullCredit ? 'bg-emerald-50/60 border-emerald-200' : 'bg-amber-50/70 border-amber-200'} border text-xs space-y-1.5 leading-relaxed">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="font-bold ${d.fullCredit ? 'text-emerald-800' : 'text-amber-900'}">🤖 AI Nhận xét bài làm &amp; Định hướng kiến thức</span>
-                    <button type="button" data-ai-q-idx="${d.num - 1}" class="btn-ai-q-deep px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold transition-colors">AI Phân tích sâu câu này</button>
-                  </div>
-                  <div class="text-slate-800"><strong>Nhận xét:</strong> ${fb.comment}</div>
-                  <div class="text-indigo-950"><strong>Kiến thức cần đạt (GDPT 2018):</strong> ${escapeHtml(fb.target)}</div>
-                  <div class="text-slate-700"><strong>Định hướng khắc phục:</strong> ${escapeHtml(fb.actionTip)}</div>
-                  <div id="q-ai-deep-${d.num - 1}" class="hidden mt-1.5 p-2.5 rounded-lg bg-white border border-indigo-200 text-indigo-950 whitespace-pre-wrap leading-relaxed"></div>
-                </div>
-              `;
-            })()}
-            <div class="p-3 rounded-xl bg-white border border-blue-100 text-xs text-slate-700 leading-relaxed"><strong class="text-blue-700">Lời giải chi tiết:</strong> ${escapeHtml(d.explanation || 'Áp dụng công thức trong chương trình Toán THPT.')}</div>
+            ${errorCorrectionHtml}
+            <div class="p-3 rounded-xl bg-white border border-blue-200 text-xs text-slate-800 leading-relaxed space-y-1">
+              <div class="font-extrabold text-blue-800">📘 Bài giải chi tiết &amp; Đáp án chuẩn:</div>
+              <div class="whitespace-pre-line">${hasRealExp ? renderRichMathText(d.explanation) : '<span class="text-slate-500 italic">Chưa có bài giải chi tiết — bấm nút A.I ở trên để tự động tạo bài giải chuẩn KaTeX.</span>'}</div>
+            </div>
           </div>`;
         }).join('') || '<div class="text-center py-6 text-xs text-slate-400">Không có câu hỏi nào thuộc bộ lọc này.</div>';
 
         renderMath(list);
+
+        const buildStudentAnsSummary = (item) => {
+          if (item.part === 'p1') {
+            return item.chosen !== undefined && item.chosen !== null && item.chosen >= 0
+              ? `Học sinh chọn ${LETTERS[item.chosen]} ("${(item.options || [])[item.chosen] || ''}") | Đáp án đúng: ${LETTERS[item.answerIndex]} ("${(item.options || [])[item.answerIndex] || ''}")`
+              : `Học sinh bỏ trống | Đáp án đúng: ${LETTERS[item.answerIndex]} ("${(item.options || [])[item.answerIndex] || ''}")`;
+          }
+          if (item.part === 'p2') {
+            return (item.statements || []).map((st, si) => `${TF_LETTERS[si]}) HS chọn ${(item.chosenMap || {})[si] === undefined ? 'Trống' : ((item.chosenMap || {})[si] ? 'Đúng' : 'Sai')} (Đáp án chuẩn: ${st.isTrue ? 'Đúng' : 'Sai'}) — "${st.text}"`).join(' | ');
+          }
+          if (item.part === 'p3') {
+            return `Học sinh nhập: "${item.studentAnswer || 'Bỏ trống'}" | Đáp số chuẩn: "${item.shortAnswer}"`;
+          }
+          return `Bài tự luận của HS: ${item.studentText || '(Ảnh/Trống)'}`;
+        };
+
+        const getResultApiKey = () => {
+          const inp = document.getElementById('ai-gemini-apikey');
+          if (inp && inp.value.trim()) return inp.value.trim();
+          try { return localStorage.getItem(LOCAL_GEMINI_KEY) || ''; } catch (e) { return ''; }
+        };
+
+        // Per-question AI "Giải thích tại sao sai" (uses official solution d.explanation & generates one if missing)
         list.querySelectorAll('.btn-ai-q-deep').forEach((btn) => btn.addEventListener('click', async () => {
           const i = Number(btn.dataset.aiQIdx), item = sub.details[i], out = $('q-ai-deep-' + i);
           if (!item || !out) return;
           out.classList.remove('hidden');
-          out.textContent = 'AI đang phân tích sâu bài làm & định hướng kiến thức chuẩn GDPT 2018...';
-          let apiKey = '';
-          try { apiKey = localStorage.getItem(LOCAL_GEMINI_KEY) || ''; } catch (e) {}
-          const studentAnsSummary = item.part === 'p1'
-            ? (item.chosen !== undefined && item.chosen >= 0 ? `Chọn ${LETTERS[item.chosen]} (${(item.options || [])[item.chosen] || ''}) | Đáp án đúng: ${LETTERS[item.answerIndex]}` : `Bỏ trống | Đáp án đúng: ${LETTERS[item.answerIndex]}`)
-            : item.part === 'p2'
-              ? (item.statements || []).map((st, si) => `${TF_LETTERS[si]}) HS chọn ${(item.chosenMap || {})[si] === undefined ? 'Trống' : ((item.chosenMap || {})[si] ? 'Đ' : 'S')} (Đáp án: ${st.isTrue ? 'Đ' : 'S'})`).join('; ')
-              : item.part === 'p3'
-                ? `HS nhập: "${item.studentAnswer || 'Trống'}" | Đáp số: "${item.shortAnswer}"`
-                : `Bài tự luận HS: ${item.studentText || '(Ảnh/Trống)'}`;
-          if (apiKey) {
-            const prompt = `Bạn là giáo viên Toán THPT tâm huyết (chuẩn GDPT 2018). Hãy nhận xét riêng cho học sinh về câu hỏi sau thật hay, súc tích, truyền cảm hứng và định hướng rõ kiến thức cần đạt:
-- Chuyên đề: ${item.topic}
+          out.textContent = item.fullCredit
+            ? '⏳ A.I đang phân tích sâu & chốt kiến thức cốt lõi...'
+            : '⏳ A.I đang đối chiếu bài giải chi tiết để giải thích chính xác tại sao em làm sai...';
+          const apiKey = getResultApiKey();
+          const studentAnsSummary = buildStudentAnsSummary(item);
+          if (apiKey && typeof callGeminiMathModels === 'function') {
+            const hasExp = Boolean(item.explanation && item.explanation.trim() && item.explanation.trim() !== 'Áp dụng công thức trong chương trình Toán THPT.');
+            const prompt = !item.fullCredit
+              ? `Bạn là giáo viên Toán THPT giàu kinh nghiệm (chuẩn GDPT 2018). Học sinh vừa làm SAI câu sau.
 - Đề bài: ${item.text}
-- Bài làm của HS: ${studentAnsSummary} (Điểm: ${item.pts.toFixed(2)}/${item.maxPts.toFixed(2)})
-- Lời giải chuẩn: ${item.explanation}
+- Bài làm của HS & Đáp án đúng: ${studentAnsSummary} (Điểm: ${item.pts.toFixed(2)}/${item.maxPts.toFixed(2)})
+- Bài giải chi tiết chuẩn hiện có: ${hasExp ? item.explanation : '(Chưa có — hãy tự giải chi tiết chuẩn xác)'}
 
-Hãy trả lời đúng 3 mục ngắn gọn (dùng LaTeX $...$ chuẩn):
-1. Nhận xét bài làm của em (chỉ ra điểm làm tốt hoặc chỗ dễ vấp/bẫy cụ thể trong câu này).
-2. Kiến thức cốt lõi cần đạt (chuẩn GDPT 2018).
-3. Mẹo ghi nhớ & 1 bước thực hành tiếp theo.`;
-            const aiRes = await callGeminiMathModels(apiKey, [{ text: prompt }], false);
-            if (aiRes.ok && aiRes.text) {
-              out.textContent = `[AI Giáo viên Toán — ${aiRes.model}]
-${aiRes.text}`;
-              renderMath(out);
-              return;
+Hãy trả về MẢNG JSON 1 phần tử DUY NHẤT [{"whyWrong":"...","explanation":"..."}] (dùng LaTeX $...$ chuẩn):
+- "whyWrong": Giải thích rõ TẠI SAO đáp án học sinh chọn là SAI (chỉ đúng chỗ dễ nhầm dấu, nhầm công thức, bẫy phương án nhiễu hoặc mệnh đề sai) và nêu bước sửa ngắn gọn theo bài giải chuẩn.
+- "explanation": ${hasExp ? 'Giữ nguyên hoặc làm rõ hơn bài giải chi tiết chuẩn từng bước' : 'Viết bài giải chi tiết đầy đủ từng bước và kết luận đáp án chuẩn'}.`
+              : `Bạn là giáo viên Toán THPT (chuẩn GDPT 2018). Học sinh đã làm ĐÚNG câu sau:
+- Đề bài: ${item.text}
+- Đáp án: ${studentAnsSummary}
+- Lời giải chuẩn: ${item.explanation || ''}
+Hãy trả lời ngắn gọn (LaTeX $...$): 1. Khen ngợi & xác nhận tư duy đúng; 2. Kiến thức cốt lõi cần nhớ; 3. Một biến thể bẫy thường gặp cần tránh.`;
+
+            const parts = [{ text: prompt }];
+            if (item.imgDataUrl && item.imgDataUrl.includes(',')) {
+              const [meta, b64] = item.imgDataUrl.split(',');
+              const mime = (meta.match(/data:([^;]+)/) || [])[1] || 'image/png';
+              parts.push({ inline_data: { mime_type: mime, data: b64 } });
+            }
+
+            if (!item.fullCredit) {
+              const aiRes = await callGeminiMathModels(apiKey, parts, true);
+              if (aiRes.ok && aiRes.items && aiRes.items[0]) {
+                const r0 = aiRes.items[0];
+                if (r0.whyWrong) item.aiWhyWrong = String(r0.whyWrong).trim();
+                if (r0.explanation && !hasExp) item.explanation = String(r0.explanation).trim();
+                try { saveState(); } catch (e) {}
+                renderResultView(sub);
+                return;
+              }
+            } else {
+              const aiRes = await callGeminiMathModels(apiKey, parts, false);
+              if (aiRes.ok && aiRes.text) {
+                out.textContent = `[AI Giáo viên Toán — ${aiRes.model}]\n${aiRes.text}`;
+                renderMath(out);
+                return;
+              }
             }
           }
           const fb = buildPerQuestionAIFeedback(item);
-          out.innerHTML = `<strong>Phân tích chuyên sâu (Chế độ cục bộ):</strong><br/>• <em>Tình trạng:</em> ${item.fullCredit ? 'Đạt trọn điểm' : 'Chưa trọn điểm'} (${escapeHtml(studentAnsSummary)}).<br/>• <em>Kiến thức cần đạt:</em> ${escapeHtml(fb.target)}<br/>• <em>Mẹo ôn luyện:</em> ${escapeHtml(fb.actionTip)}<br/><span class="text-[11px] text-slate-500">(Nhập Gemini API Key ở Cổng Giáo viên để AI phân tích cá nhân hóa theo từng phép biến đổi riêng của câu này.)</span>`;
+          const solNote = item.explanation ? `<br/>• <em>Đối chiếu bài giải chuẩn:</em> ${renderRichMathText(item.explanation)}` : '';
+          out.innerHTML = `<strong>Phân tích sửa lỗi (Chế độ cục bộ):</strong><br/>• <em>So sánh:</em> ${escapeHtml(studentAnsSummary)}.${solNote}<br/>• <em>Kiến thức cần đạt:</em> ${escapeHtml(fb.target)}<br/><span class="text-[11px] text-slate-500">(Nhập Gemini API Key ở tab Tạo bằng A.I để A.I chẩn đoán chính xác lỗi tính toán của riêng em.)</span>`;
           renderMath(out);
         }));
+
+        // Batch AI "Giải thích tất cả lỗi sai" button
+        if (batchBtn && !batchBtn.dataset.boundSubId || (batchBtn && batchBtn.dataset.boundSubId !== String(sub.id || 'cur'))) {
+          batchBtn.dataset.boundSubId = String(sub.id || 'cur');
+          batchBtn.onclick = async () => {
+            const wrongs = sub.details.map((d, i) => ({ d, i })).filter(({ d }) => !d.fullCredit);
+            if (!wrongs.length) { showToast('Học sinh đã làm đúng toàn bộ các câu!', 'success'); return; }
+            const apiKey = getResultApiKey();
+            const stEl = $('res-ai-batch-status');
+            if (!apiKey) {
+              if (stEl) { stEl.classList.remove('hidden'); stEl.textContent = '⚠️ Chưa có Gemini API Key. Thầy nhập API Key ở tab "Tạo bằng A.I" để A.I giải thích tất cả lỗi sai nhé!'; }
+              showToast('Vui lòng nhập Gemini API Key ở tab "Tạo bằng A.I" trước!', 'warning');
+              return;
+            }
+            batchBtn.disabled = true;
+            batchBtn.classList.add('opacity-60', 'cursor-not-allowed');
+            const BATCH = 4;
+            let done = 0;
+            try {
+              for (let s = 0; s < wrongs.length; s += BATCH) {
+                const chunk = wrongs.slice(s, s + BATCH);
+                if (stEl) {
+                  stEl.classList.remove('hidden');
+                  stEl.textContent = `⏳ A.I đang đối chiếu bài giải & giải thích lỗi sai câu ${s + 1}–${Math.min(s + BATCH, wrongs.length)} / ${wrongs.length}...`;
+                }
+                const payload = chunk.map(({ d, i }) => ({
+                  idx: i,
+                  part: d.part,
+                  text: d.text,
+                  studentVsKey: buildStudentAnsSummary(d),
+                  officialSolution: (d.explanation && d.explanation !== 'Áp dụng công thức trong chương trình Toán THPT.') ? d.explanation : ''
+                }));
+                const prompt = `Bạn là giáo viên Toán THPT (GDPT 2018). Hãy phân tích lỗi sai cho từng câu học sinh làm sai dưới đây, DỰA TRÊN nội dung bài giải chi tiết chuẩn (nếu câu nào chưa có bài giải chuẩn thì tự viết luôn bài giải chuẩn).
+Mọi công thức dùng LaTeX $...$ sạch đẹp.
+CHỈ trả về MẢNG JSON thuần, mỗi phần tử có dạng:
+{"idx":0,"whyWrong":"Giải thích cụ thể TẠI SAO đáp án em chọn bị sai (nhầm dấu, nhầm công thức, rơi vào bẫy nào...) và chỉ bước sửa theo bài giải chuẩn.","explanation":"Bài giải chi tiết chuẩn từng bước (nếu đã có officialSolution thì giữ/làm gọn rõ)."}
+
+DANH SÁCH CÂU SAI:
+${JSON.stringify(payload, null, 2)}`;
+
+                const parts = [{ text: prompt }];
+                chunk.forEach(({ d, i }) => {
+                  if (d.imgDataUrl && d.imgDataUrl.includes(',')) {
+                    const [meta, b64] = d.imgDataUrl.split(',');
+                    const mime = (meta.match(/data:([^;]+)/) || [])[1] || 'image/png';
+                    parts.push({ text: `Hình minh họa câu idx=${i}:` });
+                    parts.push({ inline_data: { mime_type: mime, data: b64 } });
+                  }
+                });
+
+                const aiRes = await callGeminiMathModels(apiKey, parts, true);
+                if (aiRes.ok && Array.isArray(aiRes.items)) {
+                  aiRes.items.forEach((r, ri) => {
+                    const target = chunk.find((x) => x.i === Number(r.idx)) || chunk[ri];
+                    if (!target) return;
+                    if (r.whyWrong) target.d.aiWhyWrong = String(r.whyWrong).trim();
+                    if (r.explanation && (!target.d.explanation || target.d.explanation === 'Áp dụng công thức trong chương trình Toán THPT.')) {
+                      target.d.explanation = String(r.explanation).trim();
+                    }
+                    done++;
+                  });
+                }
+              }
+              try { saveState(); } catch (e) {}
+              if (stEl) stEl.textContent = `✓ A.I đã giải thích chi tiết nguyên nhân sai cho ${done}/${wrongs.length} câu chưa trọn điểm!`;
+              showToast(`✓ Đã hoàn tất giải thích lỗi sai cho ${done} câu!`, 'success');
+              renderResultView(sub);
+            } catch (err) {
+              console.error('Batch AI error explain failed:', err);
+              if (stEl) stEl.textContent = `✕ Lỗi kết nối A.I: ${err.message || ''}`;
+            } finally {
+              batchBtn.disabled = false;
+              batchBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+            }
+          };
+        }
+
         list.querySelectorAll('.btn-vision-grade').forEach((btn) => btn.addEventListener('click', async () => {
           const i = Number(btn.dataset.visIdx), item = sub.details[i], out = $('vis-out-' + i);
           if (!item || !out) return;
@@ -14781,7 +15319,7 @@ Câu gốc: ${JSON.stringify(q)}`;
               <span class="px-3 py-1 rounded-xl bg-slate-800 text-slate-300 text-sm font-semibold">${escapeHtml(q.topic || 'Toán THPT')}</span>
               ${mStat ? `<span class="px-3 py-1 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-400/40 text-sm font-bold">⚠ Sai ${mStat.wrongRate}%${mStat.topDistractor ? ' • Hay nhầm ' + escapeHtml(mStat.topDistractor) : ''}</span>` : ''}
             </div>
-            <div class="font-medium text-white">${escapeHtml(q.text)}</div>
+            <div class="font-medium text-white">${renderQuestionTextWithTables(q.text, true)}</div>
             ${q.svg ? `<div class="bg-white rounded-2xl p-4 max-w-xl mx-auto">${q.svg}</div>` : ''}
             ${q.imgDataUrl ? `<img src="${q.imgDataUrl}" alt="Hình minh họa" class="max-h-72 mx-auto rounded-2xl bg-white p-2" />` : ''}
         `;
@@ -15113,7 +15651,7 @@ Trả về DUY NHẤT JSON: [{"p1":[...], "p2":[...], "p3":[...]}]`;
             const chosen = LETTERS.indexOf(chosenLetter);
             const ok = chosen === q.answerIndex;
             if (ok) { earned += 0.25; p1Ok++; }
-            details.push({ part: 'p1', topic: q.topic || 'Toán THPT', text: q.text, options: q.options, answerIndex: q.answerIndex, chosen: chosen >= 0 ? chosen : null, pts: ok ? 0.25 : 0, maxPts: 0.25, fullCredit: ok, explanation: q.explanation || '' });
+            details.push({ part: 'p1', topic: q.topic || 'Toán THPT', text: q.text, imgDataUrl: q.imgDataUrl || '', options: q.options, answerIndex: q.answerIndex, chosen: chosen >= 0 ? chosen : null, pts: ok ? 0.25 : 0, maxPts: 0.25, fullCredit: ok, explanation: q.explanation || '' });
           });
           p2Qs.forEach((q, i) => {
             maxPts += 1.0;
@@ -15127,7 +15665,7 @@ Trả về DUY NHẤT JSON: [{"p1":[...], "p2":[...], "p3":[...]}]`;
             const pts = subOk === 4 ? 1.0 : (subOk === 3 ? 0.5 : (subOk === 2 ? 0.25 : (subOk === 1 ? 0.1 : 0)));
             earned += pts;
             if (subOk === 4) p2Full++;
-            details.push({ part: 'p2', topic: q.topic || 'Toán THPT', text: q.text, statements: q.statements, chosenMap, subOk, pts, maxPts: 1.0, fullCredit: subOk === 4, explanation: q.explanation || '' });
+            details.push({ part: 'p2', topic: q.topic || 'Toán THPT', text: q.text, imgDataUrl: q.imgDataUrl || '', statements: q.statements, chosenMap, subOk, pts, maxPts: 1.0, fullCredit: subOk === 4, explanation: q.explanation || '' });
           });
           p3Qs.forEach((q, i) => {
             maxPts += 0.5;
@@ -15135,7 +15673,7 @@ Trả về DUY NHẤT JSON: [{"p1":[...], "p2":[...], "p3":[...]}]`;
             const numA = parseFloat(ansStr), numK = parseFloat(String(q.shortAnswer || '').replace(',', '.'));
             const ok = !isNaN(numA) && !isNaN(numK) && Math.abs(numA - numK) <= (q.tolerance || 0.01);
             if (ok) { earned += 0.5; p3Ok++; }
-            details.push({ part: 'p3', topic: q.topic || 'Toán THPT', text: q.text, shortAnswer: q.shortAnswer, studentAnswer: ansStr, pts: ok ? 0.5 : 0, maxPts: 0.5, fullCredit: ok, explanation: q.explanation || '' });
+            details.push({ part: 'p3', topic: q.topic || 'Toán THPT', text: q.text, imgDataUrl: q.imgDataUrl || '', shortAnswer: q.shortAnswer, studentAnswer: ansStr, pts: ok ? 0.5 : 0, maxPts: 0.5, fullCredit: ok, explanation: q.explanation || '' });
           });
 
           const score10 = maxPts > 0 ? Math.min(10, Math.round((earned / maxPts) * 100) / 10) : 0;
@@ -15893,379 +16431,6 @@ Trả về JSON mảng 3 chuỗi: ["Bước 1...", "Bước 2...", "Bước 3...
         return s.slice(0, Math.max(4, maxLen - 1)) + '…';
       }
 
-      function openClassroomToolkitModal() {
-        const classes = [...new Set(state.students.map((st) => st.className).filter(Boolean))].sort();
-        const savedCustom = getSavedCustomWheelList();
-        const defaultCls = classes.length ? classes[0] : (state.students.length ? 'ALL' : 'CUSTOM');
-        const body = `
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-            <!-- Lucky Wheel -->
-            <div class="lg:col-span-7 p-4 rounded-2xl bg-gradient-to-br from-amber-50/80 via-white to-orange-50/70 border border-amber-200 space-y-3">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div>
-                  <h4 class="text-sm font-extrabold text-amber-950">🎡 Vòng quay may mắn theo lớp</h4>
-                  <p id="tk-pool-meta" class="text-[11px] font-semibold text-amber-800/80">Sẵn sàng quay</p>
-                </div>
-                <select id="tk-class-sel" class="px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white text-xs font-bold text-slate-800 outline-none focus:border-amber-500">
-                  ${classes.map((c) => {
-                    const cnt = state.students.filter((st) => st.className === c).length;
-                    return `<option value="${escapeHtml(c)}" ${defaultCls === c ? 'selected' : ''}>Lớp ${escapeHtml(c)} (${cnt} HS)</option>`;
-                  }).join('')}
-                  <option value="ALL" ${defaultCls === 'ALL' ? 'selected' : ''}>Tất cả lớp (${state.students.length} HS)</option>
-                  <option value="CUSTOM" ${defaultCls === 'CUSTOM' ? 'selected' : ''}>✏️ Danh sách tự nhập</option>
-                </select>
-              </div>
-
-              <div id="tk-custom-wrap" class="${defaultCls === 'CUSTOM' ? '' : 'hidden'} space-y-1.5">
-                <textarea id="tk-custom-list" rows="3" placeholder="Dán danh sách tên học sinh (mỗi dòng 1 em)..." class="w-full px-3 py-2 rounded-xl border border-amber-200 bg-white text-xs outline-none focus:border-amber-500 custom-scroll">${escapeHtml(savedCustom)}</textarea>
-                <div class="flex items-center justify-between text-[11px] text-slate-500">
-                  <span>Mỗi dòng 1 học sinh (tự lưu trên máy thầy/cô).</span>
-                  <button id="tk-apply-custom" type="button" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold">Cập nhật vòng</button>
-                </div>
-              </div>
-
-              <div class="relative flex items-center justify-center py-1">
-                <!-- Pointer arrow at top (12 o'clock) -->
-                <div class="absolute top-0 left-1/2 -translate-x-1/2 z-20 pointer-events-none drop-shadow-md">
-                  <svg width="28" height="24" viewBox="0 0 28 24">
-                    <polygon points="14,23 2,3 26,3" fill="#e11d48" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" />
-                  </svg>
-                </div>
-                <canvas id="tk-lucky-canvas" width="320" height="320" class="w-[260px] h-[260px] sm:w-[300px] sm:h-[300px] rounded-full shadow-lg border-4 border-white cursor-pointer select-none"></canvas>
-              </div>
-
-              <div id="tk-winner-banner" class="min-h-[58px] rounded-2xl bg-white border-2 border-amber-300 flex flex-col items-center justify-center p-2.5 text-center shadow-inner">
-                <div class="text-xs text-slate-500 font-semibold">Bấm <strong>Quay ngay</strong> hoặc chạm giữa vòng quay để chọn ngẫu nhiên</div>
-              </div>
-
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 cursor-pointer">
-                  <input id="tk-no-repeat" type="checkbox" checked class="accent-amber-600" />
-                  Không quay trùng (tự loại người đã trúng)
-                </label>
-                <button id="tk-reset-called" type="button" class="text-[11px] font-bold text-blue-700 hover:underline">Đặt lại vòng quay</button>
-              </div>
-
-              <button id="tk-spin-btn" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs font-extrabold shadow-sm transition">🎲 Quay vòng quay may mắn</button>
-
-              <div id="tk-called-history" class="hidden pt-2 border-t border-amber-200/70">
-                <div class="text-[11px] font-bold text-slate-600 mb-1">Đã gọi trong lượt:</div>
-                <div id="tk-called-chips" class="flex flex-wrap gap-1.5 max-h-20 overflow-y-auto custom-scroll"></div>
-              </div>
-            </div>
-
-            <!-- Group Discussion Countdown Timer -->
-            <div class="lg:col-span-5 p-4 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-3">
-              <h4 class="text-sm font-extrabold text-blue-950">⏱️ Đồng hồ thảo luận nhóm trên lớp</h4>
-              <div id="tk-timer-display" class="h-28 rounded-2xl bg-slate-900 text-white flex flex-col items-center justify-center font-mono text-4xl font-black tracking-wider shadow-inner">
-                05:00
-              </div>
-              <div class="flex items-center gap-1.5 flex-wrap justify-center">
-                ${[1, 3, 5, 10, 15].map((m) => `<button type="button" data-tk-min="${m}" class="tk-preset px-2.5 py-1 rounded-lg bg-white hover:bg-blue-100 border border-blue-200 text-blue-800 text-xs font-bold">${m} phút</button>`).join('')}
-              </div>
-              <div class="flex gap-2">
-                <button id="tk-timer-toggle" type="button" class="flex-1 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-extrabold transition">Bắt đầu</button>
-                <button id="tk-timer-reset" type="button" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold transition">Đặt lại</button>
-              </div>
-              <div class="p-3 rounded-xl bg-white/80 border border-blue-100 text-[11px] text-slate-600 space-y-1">
-                <div class="font-bold text-blue-900">Mẹo sử dụng nhanh trên lớp:</div>
-                <div>• Chọn đúng lớp trong mục <strong>Quản lý học sinh</strong> hoặc chọn <strong>Danh sách tự nhập</strong> để dán tên trực tiếp từ Excel/Zalo.</div>
-                <div>• Bật <em>Không quay trùng</em> để mỗi học sinh chỉ được mời 1 lần trong tiết học.</div>
-              </div>
-            </div>
-          </div>
-        `;
-        openModal('Bộ công cụ Dạy học trên lớp — Vòng quay may mắn', body, [
-          { label: 'Đóng', variant: 'ghost', onClick: () => { if (toolkitTimerId) { clearInterval(toolkitTimerId); toolkitTimerId = null; toolkitRunning = false; } luckyWheelSpinning = false; closeModal(); } }
-        ]);
-
-        // --- Timer controls ---
-        const updateTimerUI = () => {
-          const el = $('tk-timer-display');
-          if (!el) return;
-          const m = Math.floor(Math.max(0, toolkitRemainSec) / 60);
-          const s = Math.max(0, toolkitRemainSec) % 60;
-          el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-          el.classList.toggle('text-rose-400', toolkitRemainSec <= 15 && toolkitRemainSec > 0);
-        };
-        updateTimerUI();
-
-        document.querySelectorAll('.tk-preset').forEach((b) => b.addEventListener('click', () => {
-          if (toolkitTimerId) { clearInterval(toolkitTimerId); toolkitTimerId = null; toolkitRunning = false; }
-          toolkitRemainSec = Number(b.dataset.tkMin) * 60;
-          if ($('tk-timer-toggle')) $('tk-timer-toggle').textContent = 'Bắt đầu';
-          updateTimerUI();
-        }));
-        $('tk-timer-toggle').addEventListener('click', () => {
-          if (toolkitRunning) {
-            clearInterval(toolkitTimerId); toolkitTimerId = null; toolkitRunning = false;
-            $('tk-timer-toggle').textContent = 'Tiếp tục';
-          } else {
-            if (toolkitRemainSec <= 0) toolkitRemainSec = 300;
-            toolkitRunning = true;
-            $('tk-timer-toggle').textContent = 'Tạm dừng';
-            toolkitTimerId = setInterval(() => {
-              toolkitRemainSec--;
-              updateTimerUI();
-              if (toolkitRemainSec <= 0) {
-                clearInterval(toolkitTimerId); toolkitTimerId = null; toolkitRunning = false;
-                if ($('tk-timer-toggle')) $('tk-timer-toggle').textContent = 'Bắt đầu';
-                playToolkitTone(660, 0.25);
-                setTimeout(() => playToolkitTone(880, 0.35), 260);
-                showToast('Hết giờ thảo luận nhóm!', 'warning');
-              }
-            }, 1000);
-          }
-        });
-        $('tk-timer-reset').addEventListener('click', () => {
-          if (toolkitTimerId) { clearInterval(toolkitTimerId); toolkitTimerId = null; toolkitRunning = false; }
-          toolkitRemainSec = 300;
-          $('tk-timer-toggle').textContent = 'Bắt đầu';
-          updateTimerUI();
-        });
-
-        // --- Lucky Wheel logic ---
-        const getStudentDisplayName = (st) => String((st && (st.fullName || st.name)) || '').trim();
-        const getAllPoolForSelectedClass = () => {
-          const cls = $('tk-class-sel') ? $('tk-class-sel').value : 'ALL';
-          if (cls === 'CUSTOM') {
-            const raw = $('tk-custom-list') ? $('tk-custom-list').value : '';
-            return raw.split(/\r?\n|,|;/).map((s) => s.trim()).filter(Boolean).map((name, idx) => ({
-              key: `custom:${name.toLowerCase()}`,
-              fullName: name,
-              className: 'Tự chọn'
-            }));
-          }
-          return state.students
-            .filter((st) => cls === 'ALL' || st.className === cls)
-            .map((st) => ({
-              key: st.id || `${st.className}:${getStudentDisplayName(st).toLowerCase()}`,
-              fullName: getStudentDisplayName(st),
-              className: st.className || ''
-            }))
-            .filter((st) => st.fullName);
-        };
-
-        const getActiveWheelPool = () => {
-          const fullPool = getAllPoolForSelectedClass();
-          const noRepeat = $('tk-no-repeat') ? $('tk-no-repeat').checked : true;
-          if (!noRepeat) return fullPool;
-          const calledKeys = new Set(calledStudentsList.map((x) => x.key));
-          return fullPool.filter((st) => !calledKeys.has(st.key));
-        };
-
-        const renderCalledHistory = () => {
-          const wrap = $('tk-called-history');
-          const chips = $('tk-called-chips');
-          if (!wrap || !chips) return;
-          if (!calledStudentsList.length) {
-            wrap.classList.add('hidden');
-            chips.innerHTML = '';
-            return;
-          }
-          wrap.classList.remove('hidden');
-          chips.innerHTML = calledStudentsList.map((c, i) => `
-            <span class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">${i + 1}. ${escapeHtml(c.fullName)}</span>
-          `).join('');
-        };
-
-        const drawLuckyWheel = () => {
-          const canvas = $('tk-lucky-canvas');
-          if (!canvas) return;
-          const ctx = canvas.getContext('2d');
-          const W = canvas.width;
-          const H = canvas.height;
-          const cx = W / 2;
-          const cy = H / 2;
-          const radius = W / 2 - 10;
-          const fullPool = getAllPoolForSelectedClass();
-          const pool = getActiveWheelPool();
-          const meta = $('tk-pool-meta');
-          if (meta) {
-            meta.textContent = fullPool.length
-              ? `Đang có ${pool.length}/${fullPool.length} học sinh trên vòng quay`
-              : 'Chưa có học sinh — chọn lớp khác hoặc dán danh sách tự nhập';
-          }
-          ctx.clearRect(0, 0, W, H);
-
-          if (!pool.length) {
-            ctx.beginPath();
-            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-            ctx.fillStyle = '#f8fafc';
-            ctx.fill();
-            ctx.lineWidth = 4;
-            ctx.strokeStyle = '#cbd5e1';
-            ctx.stroke();
-            ctx.fillStyle = '#64748b';
-            ctx.font = 'bold 14px system-ui, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(fullPool.length ? 'Đã quay hết cả lớp!' : 'Chưa có danh sách', cx, cy);
-            return;
-          }
-
-          const n = pool.length;
-          const arc = (Math.PI * 2) / n;
-          for (let i = 0; i < n; i++) {
-            const start = luckyWheelAngle + i * arc;
-            const end = start + arc;
-            ctx.beginPath();
-            ctx.moveTo(cx, cy);
-            ctx.arc(cx, cy, radius, start, end);
-            ctx.closePath();
-            ctx.fillStyle = LUCKY_WHEEL_PALETTE[i % LUCKY_WHEEL_PALETTE.length];
-            ctx.fill();
-            ctx.lineWidth = n > 24 ? 1 : 2;
-            ctx.strokeStyle = '#ffffff';
-            ctx.stroke();
-
-            // Draw slice text
-            ctx.save();
-            ctx.translate(cx, cy);
-            ctx.rotate(start + arc / 2);
-            ctx.textAlign = 'right';
-            ctx.textBaseline = 'middle';
-            ctx.fillStyle = '#ffffff';
-            const fontSize = n <= 8 ? 14 : n <= 16 ? 12 : n <= 26 ? 10 : n <= 38 ? 8.5 : 7.5;
-            const maxChars = n <= 8 ? 18 : n <= 16 ? 16 : n <= 28 ? 14 : 11;
-            ctx.font = `700 ${fontSize}px system-ui, sans-serif`;
-            ctx.shadowColor = 'rgba(0,0,0,0.3)';
-            ctx.shadowBlur = 2;
-            ctx.fillText(formatShortWheelLabel(pool[i].fullName, maxChars), radius - 12, 0);
-            ctx.restore();
-          }
-
-          // Center hub button
-          ctx.beginPath();
-          ctx.arc(cx, cy, 26, 0, Math.PI * 2);
-          ctx.fillStyle = '#0f172a';
-          ctx.fill();
-          ctx.lineWidth = 4;
-          ctx.strokeStyle = '#ffffff';
-          ctx.stroke();
-          ctx.fillStyle = '#ffffff';
-          ctx.font = '800 10px system-ui, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText('QUAY', cx, cy);
-        };
-
-        const spinLuckyWheel = () => {
-          if (luckyWheelSpinning) return;
-          const fullPool = getAllPoolForSelectedClass();
-          if (!fullPool.length) {
-            showToast('Danh sách lớp đang trống. Hãy chọn lớp khác hoặc dán danh sách tự nhập!', 'warning');
-            return;
-          }
-          let pool = getActiveWheelPool();
-          if (!pool.length) {
-            calledStudentsList = [];
-            renderCalledHistory();
-            drawLuckyWheel();
-            pool = getActiveWheelPool();
-            showToast('Đã quay hết cả lớp — tự động bắt đầu vòng quay mới!', 'info');
-          }
-          const n = pool.length;
-          const arc = (Math.PI * 2) / n;
-          const winnerIdx = Math.floor(Math.random() * n);
-
-          // Pointer sits at top (-PI / 2). Compute target angle so center of winnerIdx aligns with -PI / 2.
-          const currentMod = ((luckyWheelAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-          const sliceCenterOffset = winnerIdx * arc + arc / 2;
-          const desiredMod = ((-Math.PI / 2 - sliceCenterOffset) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-          let delta = desiredMod - currentMod;
-          if (delta < 0) delta += Math.PI * 2;
-          const extraTurns = (5 + Math.floor(Math.random() * 2)) * Math.PI * 2;
-          const startAngle = luckyWheelAngle;
-          const totalDelta = extraTurns + delta;
-          const duration = 3800;
-          const startTime = performance.now();
-          let lastTickSlice = -1;
-
-          luckyWheelSpinning = true;
-          if ($('tk-spin-btn')) $('tk-spin-btn').disabled = true;
-          const banner = $('tk-winner-banner');
-          if (banner) {
-            banner.innerHTML = `<div class="text-xs font-bold text-amber-700 animate-pulse">Đang quay chọn ngẫu nhiên...</div>`;
-          }
-
-          const animate = (now) => {
-            if (!$('tk-lucky-canvas')) {
-              luckyWheelSpinning = false;
-              return;
-            }
-            const elapsed = now - startTime;
-            const t = Math.min(1, elapsed / duration);
-            const eased = 1 - Math.pow(1 - t, 3);
-            luckyWheelAngle = startAngle + totalDelta * eased;
-            drawLuckyWheel();
-
-            // Subtle tick sound when crossing slice boundary under top pointer
-            const pointerAngle = ((-Math.PI / 2 - luckyWheelAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-            const activeSlice = Math.floor(pointerAngle / arc) % n;
-            if (activeSlice !== lastTickSlice) {
-              lastTickSlice = activeSlice;
-              playToolkitTone(520 + (t < 0.7 ? 80 : 0), 0.03);
-            }
-
-            if (t < 1) {
-              requestAnimationFrame(animate);
-            } else {
-              luckyWheelSpinning = false;
-              if ($('tk-spin-btn')) $('tk-spin-btn').disabled = false;
-              const winner = pool[winnerIdx];
-              if ($('tk-no-repeat') && $('tk-no-repeat').checked) {
-                calledStudentsList.push(winner);
-              }
-              playToolkitTone(660, 0.14);
-              setTimeout(() => playToolkitTone(880, 0.18), 140);
-              setTimeout(() => playToolkitTone(1046, 0.28), 300);
-              if (banner) {
-                banner.innerHTML = `
-                  <div class="text-[10px] font-bold uppercase tracking-wide text-emerald-600">🎉 Chúc mừng học sinh may mắn:</div>
-                  <div class="text-xl sm:text-2xl font-black text-slate-900 leading-tight">${escapeHtml(winner.fullName)}</div>
-                  <div class="text-[11px] font-bold text-blue-700">${escapeHtml(winner.className ? 'Lớp ' + winner.className : '')}</div>
-                `;
-              }
-              renderCalledHistory();
-              drawLuckyWheel();
-            }
-          };
-          requestAnimationFrame(animate);
-        };
-
-        $('tk-class-sel').addEventListener('change', () => {
-          const isCustom = $('tk-class-sel').value === 'CUSTOM';
-          $('tk-custom-wrap').classList.toggle('hidden', !isCustom);
-          calledStudentsList = [];
-          luckyWheelAngle = 0;
-          renderCalledHistory();
-          drawLuckyWheel();
-        });
-        $('tk-apply-custom').addEventListener('click', () => {
-          const val = $('tk-custom-list').value;
-          try { localStorage.setItem(LUCKY_CUSTOM_STORAGE_KEY, val); } catch (e) {}
-          calledStudentsList = [];
-          luckyWheelAngle = 0;
-          renderCalledHistory();
-          drawLuckyWheel();
-          showToast('Đã cập nhật danh sách vòng quay may mắn!', 'success');
-        });
-        $('tk-no-repeat').addEventListener('change', () => drawLuckyWheel());
-        $('tk-reset-called').addEventListener('click', () => {
-          calledStudentsList = [];
-          renderCalledHistory();
-          drawLuckyWheel();
-          showToast('Đã đặt lại toàn bộ danh sách trên vòng quay.', 'info');
-        });
-        $('tk-spin-btn').addEventListener('click', spinLuckyWheel);
-        $('tk-lucky-canvas').addEventListener('click', spinLuckyWheel);
-
-        renderCalledHistory();
-        drawLuckyWheel();
-      }
-
-      if ($('btn-classroom-toolkit')) $('btn-classroom-toolkit').addEventListener('click', openClassroomToolkitModal);
 
       // --- 2. MEGA-MIXER (CROSS-EXAM SHUFFLER FROM EXAM BANK, 0 API) ---
       function openMegaMixerModal() {
@@ -16529,9 +16694,6 @@ Trả về JSON mảng 3 chuỗi: ["Bước 1...", "Bước 2...", "Bước 3...
               <button type="button" id="tm-go-settings" class="w-full py-3 px-4 rounded-xl bg-slate-100 text-slate-800 font-bold text-sm text-left flex items-center justify-between">
                 <span>⚙️ Cài đặt &amp; Google Sheet</span><span>→</span>
               </button>
-              <button type="button" id="tm-go-toolkit" class="w-full py-3 px-4 rounded-xl bg-amber-50 text-amber-900 font-bold text-sm text-left flex items-center justify-between">
-                <span>⏱️ Dạy học trên lớp (Vòng quay &amp; Đồng hồ)</span><span>→</span>
-              </button>
               <button type="button" id="tm-go-student" class="w-full py-3 px-4 rounded-xl bg-emerald-50 text-emerald-900 font-bold text-sm text-left flex items-center justify-between">
                 <span>▶️ Thi thử (Giao diện Học sinh)</span><span>→</span>
               </button>
@@ -16547,7 +16709,6 @@ Trả về JSON mảng 3 chuỗi: ["Bước 1...", "Bước 2...", "Bước 3...
           if ($('tm-go-analytics')) $('tm-go-analytics').addEventListener('click', () => { closeModal(); switchTeacherTab('analytics'); syncMobileBottomBars(); });
           if ($('tm-go-resources')) $('tm-go-resources').addEventListener('click', () => { closeModal(); switchTeacherTab('resources'); syncMobileBottomBars(); });
           if ($('tm-go-settings')) $('tm-go-settings').addEventListener('click', () => { closeModal(); switchTeacherTab('settings'); syncMobileBottomBars(); });
-          if ($('tm-go-toolkit')) $('tm-go-toolkit').addEventListener('click', () => { closeModal(); $('btn-classroom-toolkit')?.click(); });
           if ($('tm-go-student')) $('tm-go-student').addEventListener('click', () => { closeModal(); $('t-switch-student-btn')?.click(); });
           if ($('tm-go-install')) $('tm-go-install').addEventListener('click', () => { closeModal(); openMobileInstallGuideModal(); });
           if ($('tm-go-desktop')) $('tm-go-desktop').addEventListener('click', () => { closeModal(); applyMobileAppMode(!document.body.classList.contains('mobile-app-mode')); });
@@ -21186,6 +21347,1330 @@ Trả về JSON mảng 3 chuỗi: ["Bước 1...", "Bước 2...", "Bước 3...
             });
             renderTeacherExamBank();
           });
+        });
+      })();
+
+
+      // ==================== AZOTA-STYLE AUTO-SPLIT ENGINE (0 API, 100% LOSSLESS) ====================
+      (function initAzotaAutoSplit() {
+        function getPdfBytes() {
+          if (window._lastUploadedPdfBytes && window._lastUploadedPdfBytes.length) {
+            return window._lastUploadedPdfBytes.slice(0);
+          }
+          if (typeof lastMathPdfBase64 === 'string' && lastMathPdfBase64.length > 50) {
+            try {
+              const bin = atob(lastMathPdfBase64);
+              const bytes = new Uint8Array(bin.length);
+              for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+              return bytes;
+            } catch (e) {}
+          }
+          return null;
+        }
+
+        function groupTextItemsIntoLines(items, viewport) {
+          const rows = [];
+          for (const it of items) {
+            const str = (it.str || '').trim();
+            if (!str) continue;
+            const tx = window.pdfjsLib.Util.transform(viewport.transform, it.transform);
+            const x = tx[4];
+            const y = tx[5];
+            let row = rows.find((r) => Math.abs(r.y - y) < 8);
+            if (!row) {
+              row = { y, parts: [] };
+              rows.push(row);
+            }
+            row.parts.push({ x, str });
+          }
+          rows.sort((a, b) => a.y - b.y);
+          return rows.map((r) => {
+            r.parts.sort((a, b) => a.x - b.x);
+            return { y: r.y, text: r.parts.map((p) => p.str).join(' ').replace(/\s+/g, ' ').trim() };
+          });
+        }
+
+        function detectPartSwitch(text) {
+          const t = text.toUpperCase();
+          if (/^(PHẦN|PART)\s*(I|1)[\.\:\-\s]/i.test(t) || /TRẮC NGHIỆM.*NHIỀU PHƯƠNG ÁN/i.test(t)) return 'p1';
+          if (/^(PHẦN|PART)\s*(II|2)[\.\:\-\s]/i.test(t) || /TRẮC NGHIỆM.*ĐÚNG\s*[\/\-]?\s*SAI/i.test(t)) return 'p2';
+          if (/^(PHẦN|PART)\s*(III|3)[\.\:\-\s]/i.test(t) || /TRẢ LỜI NGẮN/i.test(t)) return 'p3';
+          if (/^(PHẦN|PART)\s*(IV|4)[\.\:\-\s]/i.test(t) || /TỰ LUẬN/i.test(t)) return 'p4';
+          return null;
+        }
+
+        function trimCanvasWhitespaceBottom(canvas) {
+          const ctx = canvas.getContext('2d');
+          const { width, height } = canvas;
+          const imgData = ctx.getImageData(0, 0, width, height).data;
+          let bottom = height - 1;
+          for (; bottom > 24; bottom--) {
+            let hasInk = false;
+            for (let x = 0; x < width; x += 4) {
+              const idx = (bottom * width + x) * 4;
+              if (imgData[idx] < 245 || imgData[idx + 1] < 245 || imgData[idx + 2] < 245) {
+                hasInk = true;
+                break;
+              }
+            }
+            if (hasInk) break;
+          }
+          const finalH = Math.min(height, bottom + 14);
+          if (finalH >= height - 6) return canvas;
+          const out = document.createElement('canvas');
+          out.width = width;
+          out.height = finalH;
+          out.getContext('2d').drawImage(canvas, 0, 0, width, finalH, 0, 0, width, finalH);
+          return out;
+        }
+
+        async function runAzotaAutoSplitPdf() {
+          const pdfBytes = getPdfBytes();
+          if (!pdfBytes || !window.pdfjsLib) {
+            showToast('Hãy tải lên file PDF đề gốc có chứa chữ ("Câu 1.", "Câu 2."...) để tự động tách kiểu Azota! Nếu là ảnh chụp, dùng nút "✂️ Cắt từng câu".', 'warning');
+            return;
+          }
+          const btn = document.getElementById('btn-azota-auto-split-pdf');
+          const oldTxt = btn ? btn.innerHTML : '';
+          if (btn) { btn.disabled = true; btn.innerHTML = '⏳ Đang tự cắt câu PDF...'; }
+
+          try {
+            const doc = await window.pdfjsLib.getDocument({ data: pdfBytes }).promise;
+            const scale = 2.0;
+            const newQuestions = [];
+            let currentPart = ($('img-import-part-sel') && $('img-import-part-sel').value) || 'p1';
+            let stopAtKey = false;
+            const qMarkerRe = /^(?:Câu|Bài|Question)\s*(\d{1,3})\s*[\.\:\)\-]?\s*/i;
+
+            for (let pNum = 1; pNum <= doc.numPages && !stopAtKey; pNum++) {
+              const page = await doc.getPage(pNum);
+              const viewport = page.getViewport({ scale });
+              const textContent = await page.getTextContent();
+              const lines = groupTextItemsIntoLines(textContent.items || [], viewport);
+
+              const markers = [];
+              for (const ln of lines) {
+                if (/^(?:BẢNG\s*ĐÁP\s*ÁN|ĐÁP\s*ÁN\s*THAM\s*KHẢO|HƯỚNG\s*DẪN\s*CHẤM)/i.test(ln.text)) {
+                  stopAtKey = ln.y;
+                  break;
+                }
+                const sw = detectPartSwitch(ln.text);
+                if (sw) {
+                  markers.push({ type: 'part', part: sw, y: ln.y, text: ln.text });
+                  continue;
+                }
+                const m = ln.text.match(qMarkerRe);
+                if (m) {
+                  markers.push({ type: 'q', num: m[1], y: ln.y, text: ln.text });
+                }
+              }
+
+              const qMarkers = markers.filter((m) => m.type === 'q');
+              if (!qMarkers.length) continue;
+
+              // Render full page once at crisp 2x scale
+              const pageCanvas = document.createElement('canvas');
+              pageCanvas.width = Math.ceil(viewport.width);
+              pageCanvas.height = Math.ceil(viewport.height);
+              const pageCtx = pageCanvas.getContext('2d');
+              pageCtx.fillStyle = '#ffffff';
+              pageCtx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+              await page.render({ canvasContext: pageCtx, viewport }).promise;
+
+              const padX = Math.round(viewport.width * 0.025);
+              const cropW = pageCanvas.width - padX * 2;
+              const pageBottom = typeof stopAtKey === 'number' ? Math.max(0, stopAtKey - 12) : pageCanvas.height - 20;
+
+              for (let i = 0; i < markers.length; i++) {
+                const mk = markers[i];
+                if (mk.type === 'part') {
+                  currentPart = mk.part;
+                  continue;
+                }
+                const topY = Math.max(0, Math.floor(mk.y - 28));
+                let nextY = pageBottom;
+                for (let j = i + 1; j < markers.length; j++) {
+                  if (markers[j].y > mk.y + 18) {
+                    nextY = Math.max(topY + 40, Math.floor(markers[j].y - 30));
+                    break;
+                  }
+                }
+                const cropH = Math.max(48, Math.min(pageCanvas.height - topY, nextY - topY));
+                let slice = document.createElement('canvas');
+                slice.width = cropW;
+                slice.height = cropH;
+                slice.getContext('2d').drawImage(pageCanvas, padX, topY, cropW, cropH, 0, 0, cropW, cropH);
+                slice = trimCanvasWhitespaceBottom(slice);
+
+                const imgDataUrl = slice.toDataURL('image/png', 0.92);
+                const qTitle = `Câu ${mk.num} (Trang ${pNum} — giữ nguyên 100% ảnh gốc)`;
+                const qObj = {
+                  id: 'q-azota-' + Date.now() + '-' + newQuestions.length,
+                  part: currentPart,
+                  topic: 'Đề gốc PDF (Kiểu Azota)',
+                  level: 'Thông hiểu',
+                  text: qTitle,
+                  imgDataUrl,
+                  explanation: ''
+                };
+                if (currentPart === 'p1') {
+                  qObj.options = ['A', 'B', 'C', 'D'];
+                  qObj.answerIndex = 0;
+                } else if (currentPart === 'p2') {
+                  qObj.statements = [
+                    { text: 'Mệnh đề a)', isTrue: true },
+                    { text: 'Mệnh đề b)', isTrue: false },
+                    { text: 'Mệnh đề c)', isTrue: true },
+                    { text: 'Mệnh đề d)', isTrue: false }
+                  ];
+                } else if (currentPart === 'p3') {
+                  qObj.shortAnswer = '';
+                }
+                newQuestions.push(qObj);
+              }
+            }
+
+            if (!newQuestions.length) {
+              showToast('Không tìm thấy mốc chữ "Câu 1., Câu 2." trong PDF (có thể là PDF scan ảnh). Thầy dùng nút "✂️ Cắt từng câu" hoặc "AI OCR LaTeX" nhé!', 'warning');
+              return;
+            }
+
+            state.draftQuestions = newQuestions;
+            renderDraftQuestions();
+            if (typeof window.switchCreateStep === 'function') window.switchCreateStep(2);
+            const c1 = newQuestions.filter((q) => q.part === 'p1').length;
+            const c2 = newQuestions.filter((q) => q.part === 'p2').length;
+            const c3 = newQuestions.filter((q) => q.part === 'p3').length;
+            const c4 = newQuestions.filter((q) => q.part === 'p4').length;
+            showToast(`⚡ Đã tự tách ${newQuestions.length} câu kiểu Azota (P1:${c1}, P2:${c2}, P3:${c3}, P4:${c4}) — giữ nguyên 100% hình vẽ & công thức!`, 'success');
+          } catch (err) {
+            console.error('Azota PDF split error:', err);
+            showToast('Có lỗi khi tách PDF tự động. Thầy thử dùng nút "✂️ Cắt từng câu" nhé.', 'error');
+          } finally {
+            if (btn) { btn.disabled = false; btn.innerHTML = oldTxt; }
+          }
+        }
+
+        function runAutoAttachDocxFigs() {
+          if (!extractedDocxFigures.length || !state.draftQuestions.length) {
+            showToast('Hãy tải file Word có hình vẽ và bấm "Phân tích 4 phần" trước nhé!', 'warning');
+            return;
+          }
+          let attached = 0;
+          const emptyQs = state.draftQuestions.filter((q) => !q.imgDataUrl);
+          extractedDocxFigures.forEach((fig, i) => {
+            const target = emptyQs[i] || state.draftQuestions[i];
+            if (target && !target.imgDataUrl) {
+              target.imgDataUrl = fig.dataUrl;
+              attached++;
+            }
+          });
+          renderDraftQuestions();
+          showToast(`⚡ Đã tự gắn ${attached} hình vẽ / bảng biến thiên từ file Word vào đúng câu hỏi!`, 'success');
+        }
+
+        const azotaBtn = document.getElementById('btn-azota-auto-split-pdf');
+        if (azotaBtn) azotaBtn.addEventListener('click', () => { if (typeof window.openAzotaSplitEditor === 'function') window.openAzotaSplitEditor(); else runAzotaAutoSplitPdf(); });
+        const docxAttachBtn = document.getElementById('btn-auto-attach-docx-figs');
+        if (docxAttachBtn) docxAttachBtn.addEventListener('click', runAutoAttachDocxFigs);
+      })();
+
+
+
+      // Merged Xuất Word / PDF dropdown toggle
+      document.addEventListener('click', (e) => {
+        const btn = document.getElementById('btn-export-word-pdf-menu');
+        const dd = document.getElementById('export-word-pdf-dropdown');
+        if (!btn || !dd) return;
+        if (btn.contains(e.target)) {
+          dd.classList.toggle('hidden');
+        } else if (!dd.contains(e.target)) {
+          dd.classList.add('hidden');
+        }
+      });
+
+
+
+      // ==================== WAY 3: DIRECT WORD .DOCX OMML → LATEX + RED/UNDERLINED ANSWER DETECTOR + AI SOLVER ====================
+      (function initDocxOmmlImporterWay3() {
+        const PART_ORDER = ['p1', 'p2', 'p3', 'p4'];
+        const ROMAN = ['I', 'II', 'III', 'IV'];
+        const LETTERS = ['A', 'B', 'C', 'D'];
+        const TF_L = ['a', 'b', 'c', 'd'];
+        const MARK_TOKEN = '[[DX3_CORRECT]]';
+        const PART_META = {
+          p1: { short: 'Trắc nghiệm', title: 'TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN', badge: 'bg-blue-600 text-white', headerBg: 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white', border: 'border-blue-200' },
+          p2: { short: 'Đúng sai', title: 'TRẮC NGHIỆM ĐÚNG SAI', badge: 'bg-emerald-600 text-white', headerBg: 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white', border: 'border-emerald-200' },
+          p3: { short: 'Trả lời ngắn', title: 'TRẮC NGHIỆM TRẢ LỜI NGẮN', badge: 'bg-amber-500 text-white', headerBg: 'bg-gradient-to-r from-amber-500 to-orange-500 text-white', border: 'border-amber-200' },
+          p4: { short: 'Tự luận', title: 'TỰ LUẬN', badge: 'bg-violet-600 text-white', headerBg: 'bg-gradient-to-r from-violet-600 to-purple-600 text-white', border: 'border-violet-200' }
+        };
+
+        const dx3 = {
+          fileName: '',
+          questions: [],
+          manualParts: {},
+          activePart: 'p1',
+          imgTargetQId: null,
+          editingExpId: null,
+          aiBusy: false,
+          solvingQId: null,
+          stats: { omml: 0, images: 0, wmf: 0, tables: 0, redKeys: 0 }
+        };
+
+        const SYM_MAP = {
+          '≤': '\\le ', '≥': '\\ge ', '≠': '\\ne ', '≈': '\\approx ', '∞': '\\infty ',
+          '±': '\\pm ', '∓': '\\mp ', '×': '\\times ', '·': '\\cdot ', '÷': '\\div ',
+          '∈': '\\in ', '∉': '\\notin ', '⊂': '\\subset ', '⊆': '\\subseteq ',
+          '∪': '\\cup ', '∩': '\\cap ', '∅': '\\varnothing ', '∀': '\\forall ', '∃': '\\exists ',
+          '⇒': '\\Rightarrow ', '⇔': '\\Leftrightarrow ', '→': '\\to ', '°': '^\\circ ',
+          'π': '\\pi ', 'Δ': '\\Delta ', 'α': '\\alpha ', 'β': '\\beta ', 'γ': '\\gamma ',
+          'θ': '\\theta ', 'φ': '\\varphi ', 'ω': '\\omega ', 'λ': '\\lambda ', 'μ': '\\mu ',
+          'σ': '\\sigma ', '∑': '\\sum ', '∫': '\\int ', '√': '\\sqrt',
+          'ℝ': '\\mathbb{R}', 'ℤ': '\\mathbb{Z}', 'ℕ': '\\mathbb{N}', 'ℚ': '\\mathbb{Q}', 'ℂ': '\\mathbb{C}',
+          '−': '-', '–': '-', '—': '-'
+        };
+
+        function mapMathSymbols(str) {
+          let out = '';
+          for (const ch of String(str || '')) out += (SYM_MAP[ch] !== undefined ? SYM_MAP[ch] : ch);
+          return out;
+        }
+
+        function localName(el) {
+          return el && el.localName ? el.localName : (el && el.nodeName ? el.nodeName.split(':').pop() : '');
+        }
+
+        function childByLocal(el, name) {
+          if (!el || !el.childNodes) return null;
+          for (let i = 0; i < el.childNodes.length; i++) {
+            if (el.childNodes[i].nodeType === 1 && localName(el.childNodes[i]) === name) return el.childNodes[i];
+          }
+          return null;
+        }
+
+        function childrenByLocal(el, name) {
+          const out = [];
+          if (!el || !el.childNodes) return out;
+          for (let i = 0; i < el.childNodes.length; i++) {
+            if (el.childNodes[i].nodeType === 1 && localName(el.childNodes[i]) === name) out.push(el.childNodes[i]);
+          }
+          return out;
+        }
+
+        function getAttrVal(el, attrName) {
+          if (!el || !el.attributes) return '';
+          for (let i = 0; i < el.attributes.length; i++) {
+            const a = el.attributes[i];
+            if (a.localName === attrName || a.name === attrName || a.name.endsWith(':' + attrName)) return a.value || '';
+          }
+          return '';
+        }
+
+        // Convert OMML XML element (<m:oMath> / <m:oMathPara>) into clean KaTeX-ready LaTeX
+        function ommlNodeToLatex(node) {
+          if (!node) return '';
+          if (node.nodeType === 3) return mapMathSymbols(node.nodeValue || '');
+          if (node.nodeType !== 1) return '';
+          const tag = localName(node);
+
+          const walkChildren = (parent) => {
+            let s = '';
+            for (let i = 0; i < parent.childNodes.length; i++) s += ommlNodeToLatex(parent.childNodes[i]);
+            return s;
+          };
+
+          if (tag === 'oMath' || tag === 'oMathPara' || tag === 'e' || tag === 'num' || tag === 'den' || tag === 'deg' || tag === 'sub' || tag === 'sup' || tag === 'lim' || tag === 'fName' || tag === 'box') {
+            return walkChildren(node);
+          }
+          if (tag === 'r') {
+            const tNodes = childrenByLocal(node, 't');
+            return tNodes.map((tn) => mapMathSymbols(tn.textContent || '')).join('');
+          }
+          if (tag === 't') return mapMathSymbols(node.textContent || '');
+          if (tag === 'f') {
+            const num = ommlNodeToLatex(childByLocal(node, 'num')).trim();
+            const den = ommlNodeToLatex(childByLocal(node, 'den')).trim();
+            return `\\frac{${num}}{${den}}`;
+          }
+          if (tag === 'rad') {
+            const deg = ommlNodeToLatex(childByLocal(node, 'deg')).trim();
+            const body = ommlNodeToLatex(childByLocal(node, 'e')).trim();
+            return deg ? `\\sqrt[${deg}]{${body}}` : `\\sqrt{${body}}`;
+          }
+          if (tag === 'sSup') {
+            const b = ommlNodeToLatex(childByLocal(node, 'e')).trim();
+            const sup = ommlNodeToLatex(childByLocal(node, 'sup')).trim();
+            return `${b}^{${sup}}`;
+          }
+          if (tag === 'sSub') {
+            const b = ommlNodeToLatex(childByLocal(node, 'e')).trim();
+            const sub = ommlNodeToLatex(childByLocal(node, 'sub')).trim();
+            return `${b}_{${sub}}`;
+          }
+          if (tag === 'sSubSup') {
+            const b = ommlNodeToLatex(childByLocal(node, 'e')).trim();
+            const sub = ommlNodeToLatex(childByLocal(node, 'sub')).trim();
+            const sup = ommlNodeToLatex(childByLocal(node, 'sup')).trim();
+            return `${b}_{${sub}}^{${sup}}`;
+          }
+          if (tag === 'nary') {
+            const pr = childByLocal(node, 'naryPr');
+            const chrEl = pr ? childByLocal(pr, 'chr') : null;
+            const chr = chrEl ? getAttrVal(chrEl, 'val') : '∫';
+            let op = '\\int';
+            if (chr === '∑') op = '\\sum';
+            else if (chr === '∏') op = '\\prod';
+            else if (chr === '⋃') op = '\\bigcup';
+            else if (chr === '⋂') op = '\\bigcap';
+            const sub = ommlNodeToLatex(childByLocal(node, 'sub')).trim();
+            const sup = ommlNodeToLatex(childByLocal(node, 'sup')).trim();
+            const body = ommlNodeToLatex(childByLocal(node, 'e')).trim();
+            return `${op}${sub ? `_{${sub}}` : ''}${sup ? `^{${sup}}` : ''} ${body}`;
+          }
+          if (tag === 'acc') {
+            const pr = childByLocal(node, 'accPr');
+            const chrEl = pr ? childByLocal(pr, 'chr') : null;
+            const chr = chrEl ? getAttrVal(chrEl, 'val') : '';
+            const body = ommlNodeToLatex(childByLocal(node, 'e')).trim();
+            if (chr === '→' || chr === '\u20D7' || chr === '⃗') return `\\overrightarrow{${body}}`;
+            if (chr === '^' || chr === '̂') return `\\widehat{${body}}`;
+            if (chr === '~' || chr === '̃') return `\\widetilde{${body}}`;
+            if (chr === '¯' || chr === '̄') return `\\overline{${body}}`;
+            return `\\overrightarrow{${body}}`;
+          }
+          if (tag === 'bar') {
+            const pr = childByLocal(node, 'barPr');
+            const posEl = pr ? childByLocal(pr, 'pos') : null;
+            const pos = posEl ? getAttrVal(posEl, 'val') : 'top';
+            const body = ommlNodeToLatex(childByLocal(node, 'e')).trim();
+            return pos === 'bot' ? `\\underline{${body}}` : `\\overline{${body}}`;
+          }
+          if (tag === 'func') {
+            const fn = ommlNodeToLatex(childByLocal(node, 'fName')).trim();
+            const arg = ommlNodeToLatex(childByLocal(node, 'e')).trim();
+            const known = ['sin', 'cos', 'tan', 'cot', 'log', 'ln', 'lim', 'max', 'min', 'exp'];
+            const fnLatex = known.includes(fn.toLowerCase()) ? `\\${fn.toLowerCase()} ` : `${fn} `;
+            return `${fnLatex}${arg}`;
+          }
+          if (tag === 'limLow') {
+            const e = ommlNodeToLatex(childByLocal(node, 'e')).trim();
+            const lim = ommlNodeToLatex(childByLocal(node, 'lim')).trim();
+            return `${e === 'lim' ? '\\lim' : e}_{${lim}}`;
+          }
+          if (tag === 'limUpp') {
+            const e = ommlNodeToLatex(childByLocal(node, 'e')).trim();
+            const lim = ommlNodeToLatex(childByLocal(node, 'lim')).trim();
+            return `\\overset{${lim}}{${e}}`;
+          }
+          if (tag === 'd') {
+            const pr = childByLocal(node, 'dPr');
+            const beg = pr && childByLocal(pr, 'begChr') ? getAttrVal(childByLocal(pr, 'begChr'), 'val') : '(';
+            const end = pr && childByLocal(pr, 'endChr') ? getAttrVal(childByLocal(pr, 'endChr'), 'val') : ')';
+            const sep = pr && childByLocal(pr, 'sepChr') ? getAttrVal(childByLocal(pr, 'sepChr'), 'val') : ',';
+            const es = childrenByLocal(node, 'e').map((ce) => ommlNodeToLatex(ce).trim());
+            const mapDelim = (ch) => {
+              if (!ch) return '.';
+              if (ch === '{') return '\\{';
+              if (ch === '}') return '\\}';
+              return ch;
+            };
+            if (beg === '{' && !end && es.length === 1 && /\\\\/.test(es[0])) {
+              return `\\begin{cases} ${es[0]} \\end{cases}`;
+            }
+            return `\\left${mapDelim(beg)}${es.join(sep + ' ')}\\right${mapDelim(end)}`;
+          }
+          if (tag === 'eqArr') {
+            const es = childrenByLocal(node, 'e').map((ce) => ommlNodeToLatex(ce).trim());
+            return es.join(' \\\\ ');
+          }
+          if (tag === 'm') {
+            const rows = childrenByLocal(node, 'mr').map((mr) =>
+              childrenByLocal(mr, 'e').map((ce) => ommlNodeToLatex(ce).trim()).join(' & ')
+            );
+            return `\\begin{matrix} ${rows.join(' \\\\ ')} \\end{matrix}`;
+          }
+          if (tag === 'oMathPr' || tag === 'rPr' || tag === 'fPr' || tag === 'radPr' || tag === 'naryPr' || tag === 'dPr' || tag === 'accPr' || tag === 'barPr' || tag === 'mPr' || tag === 'ctrlPr') {
+            return '';
+          }
+          return walkChildren(node);
+        }
+
+        // Detect red text color, highlight, or underline on a Word run <w:r>
+        function isMarkedCorrectRun(rNode) {
+          const rPr = childByLocal(rNode, 'rPr');
+          if (!rPr) return false;
+          const uEl = childByLocal(rPr, 'u');
+          if (uEl) {
+            const uVal = getAttrVal(uEl, 'val').toLowerCase();
+            if (uVal && uVal !== 'none') return true;
+          }
+          const hlEl = childByLocal(rPr, 'highlight');
+          if (hlEl) {
+            const hVal = getAttrVal(hlEl, 'val').toLowerCase();
+            if (hVal && hVal !== 'none') return true;
+          }
+          const colEl = childByLocal(rPr, 'color');
+          if (colEl) {
+            const hex = getAttrVal(colEl, 'val').replace(/^#/, '').toUpperCase();
+            if (/^[0-9A-F]{6}$/.test(hex)) {
+              const r = parseInt(hex.slice(0, 2), 16);
+              const g = parseInt(hex.slice(2, 4), 16);
+              const b = parseInt(hex.slice(4, 6), 16);
+              if (r >= 155 && g <= 95 && b <= 95) return true;
+            }
+          }
+          return false;
+        }
+
+        function extractParagraph(pNode, relMap, mediaMap, stats) {
+          let text = '';
+          const imgs = [];
+          let hasCorrectMark = false;
+
+          const walkP = (node) => {
+            for (let i = 0; i < node.childNodes.length; i++) {
+              const ch = node.childNodes[i];
+              if (ch.nodeType !== 1) continue;
+              const tag = localName(ch);
+              if (tag === 'oMath' || tag === 'oMathPara') {
+                const ltx = ommlNodeToLatex(ch).replace(/\s+/g, ' ').trim();
+                if (ltx) {
+                  stats.omml++;
+                  text += ` $${ltx}$ `;
+                }
+              } else if (tag === 'r') {
+                const marked = isMarkedCorrectRun(ch);
+                let runText = '';
+                const blips = ch.getElementsByTagName ? Array.from(ch.getElementsByTagName('*')).filter((el) => {
+                  const ln = localName(el);
+                  return ln === 'blip' || ln === 'imagedata';
+                }) : [];
+                blips.forEach((bEl) => {
+                  const rid = getAttrVal(bEl, 'embed') || getAttrVal(bEl, 'id');
+                  const target = rid && relMap[rid];
+                  if (target) {
+                    if (/\.(wmf|emf)$/i.test(target)) {
+                      stats.wmf++;
+                    } else if (mediaMap[target]) {
+                      imgs.push(mediaMap[target]);
+                      stats.images++;
+                    }
+                  }
+                });
+
+                for (let j = 0; j < ch.childNodes.length; j++) {
+                  const rc = ch.childNodes[j];
+                  if (rc.nodeType !== 1) continue;
+                  const rtag = localName(rc);
+                  if (rtag === 't') runText += rc.textContent || '';
+                  else if (rtag === 'tab') runText += '   ';
+                  else if (rtag === 'br' || rtag === 'cr') runText += '\n';
+                }
+                if (marked && runText.trim()) {
+                  hasCorrectMark = true;
+                  text += MARK_TOKEN + runText;
+                } else {
+                  text += runText;
+                }
+              } else if (tag === 'hyperlink' || tag === 'ins' || tag === 'sdt' || tag === 'sdtContent') {
+                walkP(ch);
+              }
+            }
+          };
+
+          walkP(pNode);
+          return {
+            text: text.normalize('NFC').replace(/[ \t]+/g, ' ').replace(/ \n/g, '\n').trim(),
+            imgs,
+            hasCorrectMark
+          };
+        }
+
+        function foldVi(str) {
+          return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().trim();
+        }
+
+        function isBoilerplateLine(text) {
+          const f = foldVi(text.replaceAll(MARK_TOKEN, ''));
+          if (!f) return true;
+          if (/(?:ubnd\s*(?:tinh|thanh\s*pho|quan|huyen)|so\s*giao\s*duc|so\s*gd\s*(&|va)\s*dt|truong\s*thpt|phong\s*giao\s*duc|de\s*kiem\s*tra|de\s*thi\s*(?:thu|chinh\s*thuc|hk|cuoi|giua|hoc\s*ky|hoc\s*ki)|nam\s*hoc\s*\d{4}|thoi\s*gian\s*lam\s*bai|khong\s*ke\s*thoi\s*gian\s*phat\s*de|ho\s*,?\s*va?\s*ten\s*thi\s*sinh|so\s*bao\s*danh|ma\s*de\s*(?:thi)?\s*\d+|\(\s*de\s*(?:thi\s*)?co\s*\d+\s*trang\s*\))/.test(f)) return true;
+          if (/^(?:thi\s*sinh\s*khong\s*duoc\s*su\s*dung|can\s*bo\s*coi\s*thi|giam\s*thi\s*khong\s*giai\s*thich)/.test(f)) return true;
+          return false;
+        }
+
+        function isEndOrAnswerSection(text) {
+          const f = foldVi(text.replaceAll(MARK_TOKEN, ''));
+          const stripped = f.replace(/[\s\-\u2010-\u2015\u2212\u2500-\u2503_=*·•\.]+/g, '');
+          if (stripped === 'het') return true;
+          if (/^(?:bang\s*dap\s*an|dap\s*an\s*(?:tham\s*khao|chi\s*tiet|va\s*huong\s*dan|chinh\s*thuc|\-\s*thang\s*diem)?|huong\s*dan\s*cham|phan\s*loi\s*giai|loi\s*giai\s*chi\s*tiet)\b/.test(f)) return true;
+          return false;
+        }
+
+        function detectPartHeading(text) {
+          const f = foldVi(text.replaceAll(MARK_TOKEN, ''));
+          if (!f || f.length > 180 || isBoilerplateLine(text)) return null;
+          const isHdr = /^(?:[•\-\*\s]*)?(?:phan|part|muc|[ivx]{1,4}\s*[\.\:\-\)]|[a-d]\s*[\.\:\-\)])/.test(f)
+            || /^(?:trac\s*nghiem|tu\s*luan|cau\s*trac\s*nghiem|tra\s*loi\s*ngan)/.test(f);
+          if (!isHdr) return null;
+          if (/tu\s*luan/.test(f)) return 'p4';
+          if (/tra\s*loi\s*ngan|dien\s*khuyet|dien\s*dap\s*so/.test(f)) return 'p3';
+          if (/dung\s*[\/\-\s]*sai/.test(f)) return 'p2';
+          if (/nhieu\s*phuong\s*an|trac\s*nghiem/.test(f)) return 'p1';
+          if (/^(?:phan|part)\s*(?:iv|4)\b/.test(f)) return 'p4';
+          if (/^(?:phan|part)\s*(?:iii|3)\b/.test(f)) return 'p3';
+          if (/^(?:phan|part)\s*(?:ii|2)\b/.test(f)) return 'p2';
+          if (/^(?:phan|part)\s*(?:i|1)\b/.test(f)) return 'p1';
+          return null;
+        }
+
+        function splitOptionsFromBlock(rawBlock) {
+          const text = String(rawBlock || '');
+          const escTok = MARK_TOKEN.replace(/[\[\]]/g, '\\$&');
+          const re = new RegExp(`(?:^|\\s|\\n)(?:${escTok})?([A-D])\\s*[\\.\\)\\:]\\s*`, 'g');
+          const matches = [];
+          let m;
+          while ((m = re.exec(text)) !== null) {
+            matches.push({ letter: m[1], idx: m.index, end: m.index + m[0].length, full: m[0] });
+          }
+          let best = null;
+          for (let i = matches.length - 1; i >= 0; i--) {
+            if (matches[i].letter !== 'D') continue;
+            const d = matches[i];
+            const c = matches.slice(0, i).reverse().find((x) => x.letter === 'C');
+            const b = c && matches.slice(0, matches.indexOf(c)).reverse().find((x) => x.letter === 'B');
+            const a = b && matches.slice(0, matches.indexOf(b)).reverse().find((x) => x.letter === 'A');
+            if (a && b && c && d) { best = [a, b, c, d]; break; }
+          }
+          if (!best) return null;
+
+          const stem = text.slice(0, best[0].idx).replaceAll(MARK_TOKEN, '').trim();
+          let answerIndex = 0;
+          let foundMark = false;
+          const options = best.map((cur, idx) => {
+            const nextIdx = idx < 3 ? best[idx + 1].idx : text.length;
+            const rawOpt = cur.full + text.slice(cur.end, nextIdx);
+            if (rawOpt.includes(MARK_TOKEN)) { answerIndex = idx; foundMark = true; }
+            return text.slice(cur.end, nextIdx).replaceAll(MARK_TOKEN, '').replace(/\s+/g, ' ').trim();
+          });
+          return { stem, options, answerIndex, foundMark };
+        }
+
+        function splitStatementsFromBlock(rawBlock) {
+          const text = String(rawBlock || '');
+          const escTok = MARK_TOKEN.replace(/[\[\]]/g, '\\$&');
+          const re = new RegExp(`(?:^|\\n|\\s{2,})(?:${escTok})?([a-d])\\s*[\\)\\.]\\s*`, 'g');
+          const matches = [];
+          let m;
+          while ((m = re.exec(text)) !== null) {
+            matches.push({ letter: m[1], idx: m.index, end: m.index + m[0].length, full: m[0] });
+          }
+          let best = null;
+          for (let i = matches.length - 1; i >= 0; i--) {
+            if (matches[i].letter !== 'd') continue;
+            const d = matches[i];
+            const c = matches.slice(0, i).reverse().find((x) => x.letter === 'c');
+            const b = c && matches.slice(0, matches.indexOf(c)).reverse().find((x) => x.letter === 'b');
+            const a = b && matches.slice(0, matches.indexOf(b)).reverse().find((x) => x.letter === 'a');
+            if (a && b && c && d) { best = [a, b, c, d]; break; }
+          }
+          if (!best) return null;
+          const stem = text.slice(0, best[0].idx).replaceAll(MARK_TOKEN, '').trim();
+          const statements = best.map((cur, idx) => {
+            const nextIdx = idx < 3 ? best[idx + 1].idx : text.length;
+            const rawSt = cur.full + text.slice(cur.end, nextIdx);
+            const isTrue = rawSt.includes(MARK_TOKEN);
+            const clean = text.slice(cur.end, nextIdx).replaceAll(MARK_TOKEN, '').replace(/\s+/g, ' ').trim();
+            return { text: clean, isTrue };
+          });
+          return { stem, statements };
+        }
+
+        async function parseDocxOmmlExam(arrayBuffer) {
+          if (!window.JSZip) throw new Error('Thư viện JSZip chưa sẵn sàng');
+          const zip = await window.JSZip.loadAsync(arrayBuffer);
+          const docXmlFile = zip.file('word/document.xml');
+          if (!docXmlFile) throw new Error('File .docx không hợp lệ (thiếu word/document.xml)');
+
+          const stats = { omml: 0, images: 0, wmf: 0, tables: 0, redKeys: 0 };
+
+          const relMap = {};
+          const relsFile = zip.file('word/_rels/document.xml.rels');
+          if (relsFile) {
+            const relsXml = await relsFile.async('string');
+            const relDoc = new DOMParser().parseFromString(relsXml, 'application/xml');
+            Array.from(relDoc.getElementsByTagName('*')).forEach((el) => {
+              if (localName(el) === 'Relationship') {
+                const id = getAttrVal(el, 'Id');
+                const tgt = getAttrVal(el, 'Target');
+                if (id && tgt) relMap[id] = tgt.replace(/^\.\//, '').replace(/^\//, '');
+              }
+            });
+          }
+
+          const mediaMap = {};
+          const mediaEntries = Object.keys(zip.files).filter((k) => k.startsWith('word/media/') && !zip.files[k].dir);
+          for (const path of mediaEntries) {
+            const relPath = path.replace(/^word\//, '');
+            const ext = (path.split('.').pop() || '').toLowerCase();
+            if (ext === 'wmf' || ext === 'emf') continue;
+            const mime = ext === 'png' ? 'image/png' : (ext === 'jpg' || ext === 'jpeg') ? 'image/jpeg' : ext === 'gif' ? 'image/gif' : ext === 'webp' ? 'image/webp' : ext === 'svg' ? 'image/svg+xml' : 'image/png';
+            const b64 = await zip.file(path).async('base64');
+            mediaMap[relPath] = `data:${mime};base64,${b64}`;
+          }
+
+          const docXmlStr = await docXmlFile.async('string');
+          const docXml = new DOMParser().parseFromString(docXmlStr, 'application/xml');
+          const body = Array.from(docXml.getElementsByTagName('*')).find((el) => localName(el) === 'body');
+          if (!body) throw new Error('Không tìm thấy nội dung <w:body>');
+
+          const blocks = [];
+          for (let i = 0; i < body.childNodes.length; i++) {
+            const ch = body.childNodes[i];
+            if (ch.nodeType !== 1) continue;
+            const tag = localName(ch);
+            if (tag === 'p') {
+              const pRes = extractParagraph(ch, relMap, mediaMap, stats);
+              if (pRes.text || pRes.imgs.length) blocks.push(pRes);
+            } else if (tag === 'tbl') {
+              const rows = childrenByLocal(ch, 'tr').map((tr) =>
+                childrenByLocal(tr, 'tc').map((tc) => {
+                  const ps = childrenByLocal(tc, 'p').map((p) => extractParagraph(p, relMap, mediaMap, stats));
+                  return {
+                    text: ps.map((x) => x.text).filter(Boolean).join(' ').trim(),
+                    imgs: ps.flatMap((x) => x.imgs)
+                  };
+                })
+              );
+              const flatText = rows.flat().map((c) => c.text).join(' ');
+              const allImgs = rows.flat().flatMap((c) => c.imgs);
+              if (isBoilerplateLine(flatText) && !/(?:Câu|Bài)\s*\d+/i.test(flatText)) continue;
+              const optCells = rows.flat().filter((c) => /(?:^|\s)(?:\[\[DX3_CORRECT\]\])?[A-D]\s*[\.\)\:]/.test(c.text));
+              if (optCells.length >= 2 && optCells.length <= 4) {
+                rows.flat().forEach((c) => {
+                  if (c.text || c.imgs.length) blocks.push({ text: c.text, imgs: c.imgs });
+                });
+              } else {
+                const maxCols = Math.max(...rows.map((r) => r.length), 0);
+                if (maxCols >= 2 && rows.length >= 2) {
+                  stats.tables++;
+                  const mdLines = [];
+                  rows.forEach((r, rIdx) => {
+                    const cells = Array.from({ length: maxCols }, (_, ci) => (r[ci] ? r[ci].text.replaceAll(MARK_TOKEN, '').replace(/\|/g, '/') : ''));
+                    mdLines.push('| ' + cells.join(' | ') + ' |');
+                    if (rIdx === 0) mdLines.push('| ' + cells.map(() => '---').join(' | ') + ' |');
+                  });
+                  blocks.push({ text: mdLines.join('\n'), imgs: allImgs, isTable: true });
+                } else if (flatText || allImgs.length) {
+                  blocks.push({ text: flatText, imgs: allImgs });
+                }
+              }
+            }
+          }
+
+          const questions = [];
+          const seenKeys = new Set();
+          const answerKeyMap = {};
+          let curPart = 'p1';
+          let curQ = null;
+          let inAnswerSection = false;
+          let inInlineSol = false;
+
+          const flushQ = () => {
+            if (!curQ) return;
+            const rawBody = curQ.lines.join('\n').trim();
+            const qObj = {
+              id: 'dx3-' + Date.now() + '-' + questions.length,
+              num: curQ.num,
+              part: curQ.part,
+              text: rawBody.replaceAll(MARK_TOKEN, '').trim(),
+              options: ['A', 'B', 'C', 'D'],
+              answerIndex: 0,
+              statements: TF_L.map((l) => ({ text: `Ý ${l})`, isTrue: false })),
+              shortAnswer: '',
+              explanation: '',
+              imgDataUrl: curQ.imgs[0] || ''
+            };
+            if (curQ.part === 'p1') {
+              const sp = splitOptionsFromBlock(rawBody);
+              if (sp) {
+                qObj.text = sp.stem;
+                qObj.options = sp.options;
+                qObj.answerIndex = sp.answerIndex;
+                if (sp.foundMark) stats.redKeys++;
+              }
+            } else if (curQ.part === 'p2') {
+              const sp2 = splitStatementsFromBlock(rawBody);
+              if (sp2) {
+                qObj.text = sp2.stem;
+                qObj.statements = sp2.statements;
+                if (sp2.statements.some((s) => s.isTrue)) stats.redKeys++;
+              }
+            }
+            questions.push(qObj);
+            curQ = null;
+          };
+
+          for (const b of blocks) {
+            const cleanLine = b.text.replaceAll(MARK_TOKEN, '').trim();
+            if (!cleanLine && b.imgs.length && curQ && !inInlineSol && !inAnswerSection) {
+              curQ.imgs.push(...b.imgs);
+              continue;
+            }
+            if (!cleanLine) continue;
+
+            if (isEndOrAnswerSection(cleanLine)) {
+              flushQ();
+              inAnswerSection = true;
+              continue;
+            }
+            if (inAnswerSection) {
+              const pairs = [...cleanLine.matchAll(/(?:Câu\s*)?(\d{1,3})\s*[\.\:\-\)]?\s*([A-D])\b/gi)];
+              pairs.forEach((m) => { answerKeyMap[String(Number(m[1]))] = m[2].toUpperCase(); });
+              continue;
+            }
+            if (!curQ && isBoilerplateLine(cleanLine)) continue;
+
+            const partSw = detectPartHeading(cleanLine);
+            if (partSw) {
+              flushQ();
+              curPart = partSw;
+              inInlineSol = false;
+              continue;
+            }
+
+            if (/^(?:Lời\s*giải|Hướng\s*dẫn\s*giải|Giải\s*chi\s*tiết|Đáp\s*án\s*đúng|Chọn\s*[A-D]\b)/i.test(cleanLine)) {
+              inInlineSol = true;
+              const chM = cleanLine.match(/Chọn\s*([A-D])\b/i);
+              if (chM && curQ && curQ.part === 'p1') answerKeyMap[curQ.num] = chM[1].toUpperCase();
+              continue;
+            }
+
+            const qM = cleanLine.match(/^(?:Câu|Bài|Question)\s*(\d{1,3})\s*(?:[\.\:\)\-]|\(\s*[\d,\.]+\s*điểm\s*\))\s*(.*)$/i);
+            if (qM) {
+              flushQ();
+              inInlineSol = false;
+              let num = String(Number(qM[1]));
+              let dk = `${curPart}:${num}`;
+              if (seenKeys.has(dk)) {
+                if (num === '1') {
+                  const nIdx = PART_ORDER.indexOf(curPart) + 1;
+                  if (nIdx > 0 && nIdx < PART_ORDER.length && !seenKeys.has(`${PART_ORDER[nIdx]}:1`)) {
+                    curPart = PART_ORDER[nIdx];
+                    dk = `${curPart}:1`;
+                  } else continue;
+                } else continue;
+              }
+              seenKeys.add(dk);
+              const bodyAfterPrefix = b.text.replace(/^(?:\[\[DX3_CORRECT\]\])?(?:Câu|Bài|Question)\s*\d{1,3}\s*(?:[\.\:\)\-]|\(\s*[\d,\.]+\s*điểm\s*\))\s*/i, '').trim();
+              curQ = { num, part: curPart, lines: bodyAfterPrefix ? [bodyAfterPrefix] : [], imgs: [...b.imgs] };
+              continue;
+            }
+
+            if (curQ && !inInlineSol) {
+              curQ.lines.push(b.text);
+              if (b.imgs.length) curQ.imgs.push(...b.imgs);
+            } else if (curQ && inInlineSol) {
+              const chM = cleanLine.match(/\bChọn\s*([A-D])\b/i);
+              if (chM && curQ.part === 'p1') answerKeyMap[curQ.num] = chM[1].toUpperCase();
+            }
+          }
+          flushQ();
+
+          questions.forEach((q) => {
+            if (q.part === 'p1' && answerKeyMap[q.num]) {
+              const idx = LETTERS.indexOf(answerKeyMap[q.num]);
+              if (idx >= 0) { q.answerIndex = idx; stats.redKeys++; }
+            }
+          });
+
+          return { questions, stats };
+        }
+
+        // ==================== AI DETAILED SOLUTION + ANSWER KEY GENERATOR ====================
+        function getDx3ApiKey() {
+          const inp = document.getElementById('ai-gemini-apikey');
+          if (inp && inp.value.trim()) return inp.value.trim();
+          try {
+            if (typeof LOCAL_GEMINI_KEY !== 'undefined') {
+              const k = localStorage.getItem(LOCAL_GEMINI_KEY);
+              if (k && k.trim()) return k.trim();
+            }
+          } catch (e) {}
+          return '';
+        }
+
+        function setDx3AiStatus(msg, isError = false) {
+          const el = document.getElementById('dx3-ai-status');
+          if (!el) return;
+          if (!msg) { el.classList.add('hidden'); el.textContent = ''; return; }
+          el.classList.remove('hidden');
+          el.className = isError
+            ? 'px-2.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-[11.5px] font-semibold text-rose-800 leading-snug'
+            : 'px-2.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-[11.5px] font-semibold text-indigo-900 leading-snug';
+          el.textContent = msg;
+        }
+
+        async function solveDx3QuestionsWithAI(targetQuestions) {
+          if (!targetQuestions.length) {
+            showToast('Chưa có câu hỏi nào để A.I giải!', 'warning');
+            return;
+          }
+          const apiKey = getDx3ApiKey();
+          if (!apiKey) {
+            setDx3AiStatus('Chưa có Gemini API Key. Thầy sang tab "Tạo bằng A.I" dán API Key trước rồi quay lại bấm nút này nhé!', true);
+            showToast('Vui lòng nhập Gemini API Key ở tab "Tạo bằng A.I" trước khi dùng A.I giải chi tiết!', 'warning');
+            return;
+          }
+          if (typeof callGeminiMathModels !== 'function') {
+            showToast('Hàm kết nối Gemini A.I chưa sẵn sàng!', 'error');
+            return;
+          }
+
+          dx3.aiBusy = true;
+          const allBtn = document.getElementById('dx3-btn-ai-solve-all');
+          if (allBtn) {
+            allBtn.disabled = true;
+            allBtn.classList.add('opacity-60', 'cursor-not-allowed');
+          }
+
+          const BATCH_SIZE = 5;
+          let solvedCount = 0;
+          let lastModel = '';
+          let failedCount = 0;
+
+          try {
+            for (let start = 0; start < targetQuestions.length; start += BATCH_SIZE) {
+              const batch = targetQuestions.slice(start, start + BATCH_SIZE);
+              const endIdx = Math.min(start + BATCH_SIZE, targetQuestions.length);
+              setDx3AiStatus(`⏳ A.I đang giải & kiểm tra đáp án câu ${start + 1}–${endIdx} / ${targetQuestions.length}...`);
+
+              const payloadList = batch.map((q, bi) => {
+                const item = {
+                  id: q.id,
+                  part: q.part,
+                  text: q.text,
+                  hasImage: Boolean(q.imgDataUrl)
+                };
+                if (q.part === 'p1') item.options = q.options;
+                if (q.part === 'p2') item.statements = q.statements.map((s, si) => `${TF_L[si]}) ${s.text}`);
+                if (q.part === 'p3' && q.shortAnswer) item.currentShortAnswer = q.shortAnswer;
+                return item;
+              });
+
+              const prompt = `Bạn là giáo viên Toán THPT giỏi (chương trình GDPT 2018 — Kết nối tri thức với cuộc sống).
+Hãy GIẢI CHI TIẾT và XÁC ĐỊNH ĐÁP ÁN CHÍNH XÁC 100% cho từng câu hỏi trong danh sách dưới đây.
+
+QUY TẮC BẮT BUỘC:
+1. Tự giải nháp và kiểm tra lại tính toán thật kỹ trước khi kết luận đáp án.
+2. Mọi công thức Toán viết bằng LaTeX chuẩn trong $...$ (KHÔNG dùng \\\\ thừa, KHÔNG viết lỗi kí hiệu).
+3. Tùy theo loại phần ("part"):
+   - "p1" (Trắc nghiệm 4 phương án A, B, C, D): trả về "answerIndex" là số nguyên 0 (A), 1 (B), 2 (C), hoặc 3 (D) khớp chính xác với mảng options đã cho; và "explanation" là bài giải chi tiết từng bước (kết thúc bằng "Chọn A/B/C/D.").
+   - "p2" (Đúng/Sai 4 ý a, b, c, d): trả về "statementResults" là mảng ĐÚNG 4 boolean [true/false, true/false, true/false, true/false] ứng với a, b, c, d; và "explanation" giải thích rõ từng ý a), b), c), d) vì sao Đúng hoặc Sai.
+   - "p3" (Trả lời ngắn): trả về "shortAnswer" là đáp số ngắn gọn chuẩn xác (VD: "12,5" hoặc "-3" hoặc "24"); và "explanation" là bài giải chi tiết từng bước ra đáp số đó.
+   - "p4" (Tự luận): trả về "explanation" là lời giải tự luận đầy đủ, rõ ràng từng ý và thang điểm gợi ý.
+4. Nếu câu hỏi có "hasImage": true, hãy xem hình ảnh đính kèm tương ứng theo đúng thứ tự.
+5. CHỈ trả về MẢNG JSON thuần hợp lệ (không thêm markdown ngoài JSON), mỗi phần tử có dạng:
+{"id":"<id gốc>","answerIndex":0,"statementResults":[true,false,true,false],"shortAnswer":"...","explanation":"..."}
+
+DANH SÁCH CÂU HỎI CẦN GIẢI:
+${JSON.stringify(payloadList, null, 2)}`;
+
+              const parts = [{ text: prompt }];
+              batch.forEach((q, bi) => {
+                if (q.imgDataUrl && q.imgDataUrl.includes(',')) {
+                  const [meta, b64] = q.imgDataUrl.split(',');
+                  const mime = (meta.match(/data:([^;]+)/) || [])[1] || 'image/png';
+                  parts.push({ text: `Hình minh họa của câu có id="${q.id}":` });
+                  parts.push({ inline_data: { mime_type: mime, data: b64 } });
+                }
+              });
+
+              const res = await callGeminiMathModels(apiKey, parts, true);
+              if (res && res.ok && Array.isArray(res.items)) {
+                lastModel = res.model || lastModel;
+                res.items.forEach((ans, ai) => {
+                  const q = batch.find((x) => x.id === ans.id) || batch[ai];
+                  if (!q) return;
+                  if (q.part === 'p1') {
+                    let idx = Number(ans.answerIndex);
+                    if (Number.isNaN(idx) && typeof ans.answer === 'string') {
+                      idx = LETTERS.indexOf(ans.answer.trim().toUpperCase()[0]);
+                    }
+                    if (idx >= 0 && idx <= 3) q.answerIndex = idx;
+                  } else if (q.part === 'p2') {
+                    const arr = Array.isArray(ans.statementResults) ? ans.statementResults : (Array.isArray(ans.statements) ? ans.statements : null);
+                    if (arr && q.statements) {
+                      q.statements.forEach((st, si) => {
+                        if (typeof arr[si] === 'boolean') st.isTrue = arr[si];
+                        else if (arr[si] && typeof arr[si].isTrue === 'boolean') st.isTrue = arr[si].isTrue;
+                      });
+                    }
+                  } else if (q.part === 'p3') {
+                    if (ans.shortAnswer !== undefined && ans.shortAnswer !== null && String(ans.shortAnswer).trim()) {
+                      q.shortAnswer = String(ans.shortAnswer).trim();
+                    }
+                  }
+                  if (ans.explanation && String(ans.explanation).trim()) {
+                    q.explanation = String(ans.explanation).trim();
+                  }
+                  solvedCount++;
+                });
+                renderDx3Cards();
+              } else {
+                failedCount += batch.length;
+              }
+            }
+
+            if (solvedCount > 0) {
+              setDx3AiStatus(`✓ A.I${lastModel ? ` [${lastModel}]` : ''} đã tạo đáp án & bài giải chi tiết cho ${solvedCount}/${targetQuestions.length} câu!`);
+              showToast(`✓ A.I đã tạo bài giải chi tiết & đáp án cho ${solvedCount} câu!`, 'success');
+            } else {
+              setDx3AiStatus('Không thể nhận kết quả từ Gemini A.I. Thầy kiểm tra lại API Key hoặc thử lại nhé!', true);
+              showToast('A.I chưa giải được lô câu hỏi này. Thầy kiểm tra lại API Key!', 'error');
+            }
+          } catch (err) {
+            console.error('DX3 AI Solver error:', err);
+            setDx3AiStatus(`Lỗi A.I: ${err.message || 'Không kết nối được Gemini'}`, true);
+            showToast('Có lỗi khi gọi Gemini A.I!', 'error');
+          } finally {
+            dx3.aiBusy = false;
+            dx3.solvingQId = null;
+            if (allBtn) {
+              allBtn.disabled = false;
+              allBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+            }
+            renderDx3Cards();
+          }
+        }
+
+        function getActiveParts() {
+          return PART_ORDER.filter((pk) => dx3.questions.some((q) => q.part === pk) || Boolean(dx3.manualParts[pk]));
+        }
+
+        function updateDx3Summary() {
+          const counts = { p1: 0, p2: 0, p3: 0, p4: 0 };
+          let solved = 0;
+          dx3.questions.forEach((q) => {
+            if (counts[q.part] !== undefined) counts[q.part]++;
+            if (q.explanation && q.explanation.trim()) solved++;
+          });
+          const active = getActiveParts();
+          const badge = document.getElementById('dx3-count-badge');
+          if (badge) badge.textContent = `${active.length} phần • ${dx3.questions.length} câu${solved ? ` • ${solved} lời giải` : ''}`;
+          PART_ORDER.forEach((pk, i) => {
+            const el = document.getElementById(`dx3-c${i + 1}`);
+            if (el) el.textContent = counts[pk];
+          });
+          const cBtn = document.getElementById('dx3-btn-commit');
+          if (cBtn) cBtn.innerHTML = `<span>✓ Chốt đề sang Bước 2 (${active.length} phần • ${dx3.questions.length} câu)</span>`;
+        }
+
+        function renderDx3Text(text) {
+          if (typeof renderQuestionTextWithTables === 'function') return renderQuestionTextWithTables(text || '');
+          return escapeHtml(text || '');
+        }
+
+        function renderDx3Cards() {
+          const list = document.getElementById('dx3-cards-list');
+          if (!list) return;
+          updateDx3Summary();
+
+          const activeParts = getActiveParts();
+          if (!activeParts.length) {
+            list.innerHTML = '<div class="h-full flex flex-col items-center justify-center text-center p-6 text-slate-400 space-y-2"><div class="text-4xl">📘</div><div class="text-sm font-bold text-slate-600">Chưa có câu hỏi nào</div><p class="text-xs text-slate-500 max-w-md">Thầy kéo thả file <strong>Word (.docx)</strong> chuẩn OMML vào cột trái để trích xuất tự động, sau đó bấm <strong>✨ A.I giải chi tiết &amp; tạo đáp án</strong> nếu cần.</p></div>';
+            return;
+          }
+
+          list.innerHTML = activeParts.map((pk, pPos) => {
+            const meta = PART_META[pk];
+            const items = dx3.questions.filter((q) => q.part === pk);
+            const rNum = ROMAN[pPos] || String(pPos + 1);
+            return `
+              <section id="dx3-sec-${pk}" class="space-y-2.5">
+                <div class="sticky top-0 z-10 px-3.5 py-2 rounded-xl ${meta.headerBg} shadow-sm flex items-center justify-between gap-2 flex-wrap">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="px-2 py-0.5 rounded-md bg-white/20 text-white text-xs font-black">PHẦN ${rNum}</span>
+                    <span class="text-[13px] font-extrabold truncate">${meta.title}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-extrabold">${items.length} câu</span>
+                  </div>
+                  <button type="button" data-dx3-add="${pk}" class="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white text-[11.5px] font-extrabold">➕ Thêm câu</button>
+                </div>
+                <div class="space-y-2.5 pl-0.5">
+                  ${items.map((q, li) => {
+                    let bodyHtml = '';
+                    if (q.part === 'p1') {
+                      const opts = Array.isArray(q.options) && q.options.length === 4 ? q.options : ['', '', '', ''];
+                      bodyHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">` +
+                        opts.map((opt, oi) => `
+                          <button type="button" data-dx3-ans="${q.id}:${oi}" class="text-left p-2 rounded-xl border text-xs transition flex items-start gap-2 ${q.answerIndex === oi ? 'bg-blue-50 border-blue-600 text-blue-950 font-semibold ring-1 ring-blue-200' : 'bg-white border-slate-200 text-slate-800 hover:bg-blue-50/50'}">
+                            <span class="w-5 h-5 rounded-md flex items-center justify-center text-[11px] font-extrabold shrink-0 ${q.answerIndex === oi ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'}">${LETTERS[oi]}</span>
+                            <span class="leading-relaxed">${escapeHtml(opt || '')}</span>
+                          </button>`).join('') + `</div>`;
+                    } else if (q.part === 'p2') {
+                      const stmts = Array.isArray(q.statements) && q.statements.length ? q.statements : TF_L.map(() => ({ text: '', isTrue: false }));
+                      bodyHtml = `<div class="space-y-1.5 pt-1">` +
+                        stmts.map((st, si) => `
+                          <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
+                            <div class="text-slate-800 leading-relaxed"><strong class="text-emerald-700 mr-1">${TF_L[si]})</strong>${escapeHtml(st.text || '')}</div>
+                            <button type="button" data-dx3-tf="${q.id}:${si}" class="shrink-0 px-2.5 py-1 rounded-lg font-extrabold border text-[11px] ${st.isTrue ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-rose-50 text-rose-700 border-rose-200'}">${st.isTrue ? 'Đúng' : 'Sai'}</button>
+                          </div>`).join('') + `</div>`;
+                    } else if (q.part === 'p3') {
+                      bodyHtml = `<div class="flex items-center gap-2 pt-1"><span class="text-xs font-extrabold text-amber-800">Đáp số ngắn:</span><input type="text" data-dx3-short="${q.id}" value="${escapeHtml(q.shortAnswer || '')}" placeholder="VD: 12,5" class="w-36 px-2.5 py-1 rounded-lg border border-amber-300 bg-white text-xs font-bold outline-none focus:border-amber-500"/></div>`;
+                    } else {
+                      bodyHtml = `<div class="text-[11.5px] font-bold text-violet-700 pt-1">Tự luận — Học sinh gõ lời giải hoặc chụp ảnh bài làm</div>`;
+                    }
+
+                    const isEditingExp = dx3.editingExpId === q.id;
+                    const isSolvingThis = dx3.solvingQId === q.id;
+                    const expBox = (q.explanation || isEditingExp) ? `
+                      <div class="mt-2 p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-200/90 space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="text-[11.5px] font-extrabold text-indigo-900">💡 Bài giải chi tiết</span>
+                          <button type="button" data-dx3-edit-exp="${q.id}" class="px-2 py-0.5 rounded-md bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[10.5px] font-bold">${isEditingExp ? '✓ Xong' : '✏️ Sửa lời giải'}</button>
+                        </div>
+                        ${isEditingExp
+                          ? `<textarea data-dx3-exp-ta="${q.id}" rows="4" class="w-full p-2 rounded-lg border border-indigo-300 bg-white text-xs font-medium text-slate-800 outline-none focus:border-indigo-500">${escapeHtml(q.explanation || '')}</textarea>`
+                          : `<div class="text-xs text-slate-800 leading-relaxed whitespace-pre-line">${renderDx3Text(q.explanation)}</div>`}
+                      </div>` : '';
+
+                    return `
+                      <div class="bg-white rounded-xl border ${meta.border} shadow-sm overflow-hidden">
+                        <div class="px-3 py-1.5 bg-slate-50 border-b border-slate-200/70 flex items-center justify-between gap-2 flex-wrap">
+                          <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="px-2 py-0.5 rounded-md text-xs font-extrabold ${meta.badge}">Câu ${li + 1}</span>
+                            <div class="flex items-center gap-1 ml-1">
+                              ${PART_ORDER.map((k2) => `<button type="button" data-dx3-part="${q.id}:${k2}" class="px-1.5 py-0.5 rounded text-[10.5px] font-extrabold border transition ${q.part === k2 ? PART_META[k2].badge + ' border-transparent' : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-100'}">${PART_META[k2].short}</button>`).join('')}
+                            </div>
+                          </div>
+                          <div class="flex items-center gap-1 flex-wrap">
+                            <button type="button" data-dx3-ai="${q.id}" ${dx3.aiBusy ? 'disabled' : ''} class="px-2 py-0.5 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-[11px] font-extrabold ${dx3.aiBusy ? 'opacity-50 cursor-not-allowed' : ''}">${isSolvingThis ? '⏳ Đang giải...' : (q.explanation ? '✨ Giải lại' : '✨ A.I giải')}</button>
+                            <button type="button" data-dx3-img="${q.id}" class="px-2 py-0.5 rounded bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-[11px] font-bold">🖼️ ${q.imgDataUrl ? 'Đổi ảnh' : 'Gắn ảnh'}</button>
+                            ${q.imgDataUrl ? `<button type="button" data-dx3-rmimg="${q.id}" class="px-1.5 py-0.5 rounded bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-bold">Bỏ ảnh</button>` : ''}
+                            <button type="button" data-dx3-del="${q.id}" class="px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-extrabold">✕</button>
+                          </div>
+                        </div>
+                        <div class="p-3 space-y-2 text-[13.5px] text-slate-900">
+                          <div class="leading-relaxed">${renderDx3Text(q.text)}</div>
+                          ${q.imgDataUrl ? `<div class="p-1.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-center"><img src="${q.imgDataUrl}" alt="Hình câu ${li + 1}" class="max-h-56 w-auto max-w-full object-contain rounded-lg bg-white block" /></div>` : ''}
+                          ${bodyHtml}
+                          ${expBox}
+                        </div>
+                      </div>`;
+                  }).join('')}
+                </div>
+              </section>`;
+          }).join('');
+
+          if (typeof renderMath === 'function') renderMath(list);
+
+          list.querySelectorAll('[data-dx3-add]').forEach((b) => b.addEventListener('click', () => {
+            const pk = b.dataset.dx3Add;
+            dx3.questions.push({
+              id: 'dx3-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+              num: String(dx3.questions.filter((x) => x.part === pk).length + 1),
+              part: pk, text: 'Nội dung câu hỏi (sửa ở Bước 2)',
+              options: ['A', 'B', 'C', 'D'], answerIndex: 0,
+              statements: TF_L.map((l) => ({ text: `Ý ${l})`, isTrue: false })), shortAnswer: '', explanation: '', imgDataUrl: ''
+            });
+            renderDx3Cards();
+          }));
+          list.querySelectorAll('[data-dx3-part]').forEach((b) => b.addEventListener('click', () => {
+            const [id, pk] = b.dataset.dx3Part.split(':');
+            const q = dx3.questions.find((x) => x.id === id);
+            if (q) { q.part = pk; renderDx3Cards(); }
+          }));
+          list.querySelectorAll('[data-dx3-ans]').forEach((b) => b.addEventListener('click', () => {
+            const [id, oi] = b.dataset.dx3Ans.split(':');
+            const q = dx3.questions.find((x) => x.id === id);
+            if (q) { q.answerIndex = Number(oi); renderDx3Cards(); }
+          }));
+          list.querySelectorAll('[data-dx3-tf]').forEach((b) => b.addEventListener('click', () => {
+            const [id, si] = b.dataset.dx3Tf.split(':');
+            const q = dx3.questions.find((x) => x.id === id);
+            if (q && q.statements && q.statements[Number(si)]) {
+              q.statements[Number(si)].isTrue = !q.statements[Number(si)].isTrue;
+              renderDx3Cards();
+            }
+          }));
+          list.querySelectorAll('[data-dx3-short]').forEach((inp) => inp.addEventListener('input', () => {
+            const q = dx3.questions.find((x) => x.id === inp.dataset.dx3Short);
+            if (q) q.shortAnswer = inp.value;
+          }));
+          list.querySelectorAll('[data-dx3-ai]').forEach((b) => b.addEventListener('click', () => {
+            if (dx3.aiBusy) return;
+            const q = dx3.questions.find((x) => x.id === b.dataset.dx3Ai);
+            if (q) {
+              dx3.solvingQId = q.id;
+              renderDx3Cards();
+              solveDx3QuestionsWithAI([q]);
+            }
+          }));
+          list.querySelectorAll('[data-dx3-edit-exp]').forEach((b) => b.addEventListener('click', () => {
+            const id = b.dataset.dx3EditExp;
+            dx3.editingExpId = (dx3.editingExpId === id) ? null : id;
+            renderDx3Cards();
+          }));
+          list.querySelectorAll('[data-dx3-exp-ta]').forEach((ta) => ta.addEventListener('input', () => {
+            const q = dx3.questions.find((x) => x.id === ta.dataset.dx3ExpTa);
+            if (q) q.explanation = ta.value;
+          }));
+          list.querySelectorAll('[data-dx3-img]').forEach((b) => b.addEventListener('click', () => {
+            dx3.imgTargetQId = b.dataset.dx3Img;
+            document.getElementById('dx3-img-picker')?.click();
+          }));
+          list.querySelectorAll('[data-dx3-rmimg]').forEach((b) => b.addEventListener('click', () => {
+            const q = dx3.questions.find((x) => x.id === b.dataset.dx3Rmimg);
+            if (q) { q.imgDataUrl = ''; renderDx3Cards(); }
+          }));
+          list.querySelectorAll('[data-dx3-del]').forEach((b) => b.addEventListener('click', () => {
+            dx3.questions = dx3.questions.filter((x) => x.id !== b.dataset.dx3Del);
+            renderDx3Cards();
+          }));
+        }
+
+        async function handleDocxFile(file) {
+          if (!file) return;
+          if (!/\.docx$/i.test(file.name)) {
+            showToast('Vui lòng chọn file Word chuẩn .docx (nếu là .doc cũ, thầy mở Word → Save As → .docx nhé)!', 'warning');
+            return;
+          }
+          const st = document.getElementById('dx3-file-status');
+          const diag = document.getElementById('dx3-diag-box');
+          const warn = document.getElementById('dx3-wmf-warn');
+          setDx3AiStatus('');
+          if (st) st.innerHTML = `⏳ Đang giải mã XML &amp; công thức OMML trong <strong>${escapeHtml(file.name)}</strong>...`;
+
+          try {
+            const buf = await file.arrayBuffer();
+            const res = await parseDocxOmmlExam(buf);
+            dx3.fileName = file.name;
+            dx3.questions = res.questions;
+            dx3.stats = res.stats;
+            dx3.manualParts = {};
+            dx3.editingExpId = null;
+
+            if (st) st.innerHTML = `✓ Đã nạp <strong>${escapeHtml(file.name)}</strong>`;
+            if (diag) {
+              diag.innerHTML = `<div>✓ <strong>${res.questions.length} câu hỏi</strong> • <strong>${res.stats.omml} công thức OMML</strong> → LaTeX</div>`
+                + `<div>✓ <strong>${res.stats.images} hình vẽ</strong> • <strong>${res.stats.tables} bảng số liệu</strong> • <strong>${res.stats.redKeys} đáp án tô đỏ/gạch chân</strong></div>`;
+              diag.classList.remove('hidden');
+            }
+            if (warn) {
+              if (res.stats.wmf > 0) {
+                warn.innerHTML = `⚠️ Phát hiện <strong>${res.stats.wmf} công thức MathType cũ (.wmf/.emf)</strong>. Để dịch đủ 100% kí hiệu, thầy mở Word chọn <strong>MathType → Convert Equations → Word Equations (OMML)</strong> rồi lưu lại và tải lên nhé!`;
+                warn.classList.remove('hidden');
+              } else {
+                warn.classList.add('hidden');
+              }
+            }
+            renderDx3Cards();
+            showToast(`✓ Đọc xong "${file.name}": ${res.questions.length} câu (${getActiveParts().length} Phần, ${res.stats.omml} công thức OMML)!`, 'success');
+          } catch (err) {
+            console.error('DOCX Way 3 error:', err);
+            if (st) st.innerHTML = `<span class="text-rose-600 font-bold">Lỗi đọc .docx: ${escapeHtml(err.message || '')}</span>`;
+            showToast('Không thể đọc file Word này. Thầy kiểm tra lại định dạng .docx nhé!', 'error');
+          }
+        }
+
+        // Bindings
+        const inp = document.getElementById('dx3-file-input');
+        if (inp) inp.addEventListener('change', (e) => { if (e.target.files && e.target.files[0]) handleDocxFile(e.target.files[0]); e.target.value = ''; });
+        const dz = document.getElementById('dx3-dropzone');
+        if (dz) {
+          ['dragenter', 'dragover'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); e.stopPropagation(); dz.classList.add('border-sky-600', 'bg-sky-100/60'); }));
+          ['dragleave', 'drop'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); e.stopPropagation(); dz.classList.remove('border-sky-600', 'bg-sky-100/60'); }));
+          dz.addEventListener('drop', (e) => { if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) handleDocxFile(e.dataTransfer.files[0]); });
+        }
+
+        const imgPicker = document.getElementById('dx3-img-picker');
+        if (imgPicker) imgPicker.addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          const q = dx3.questions.find((x) => x.id === dx3.imgTargetQId);
+          if (f && q) {
+            const reader = new FileReader();
+            reader.onload = () => { q.imgDataUrl = reader.result; renderDx3Cards(); showToast('✓ Đã gắn ảnh vào câu hỏi!', 'success'); };
+            reader.readAsDataURL(f);
+          }
+          e.target.value = '';
+        });
+
+        document.querySelectorAll('[data-dx3-focus]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const pk = btn.dataset.dx3Focus;
+            dx3.activePart = pk;
+            dx3.manualParts[pk] = true;
+            renderDx3Cards();
+            document.getElementById(`dx3-sec-${pk}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+
+        document.getElementById('dx3-btn-apply-key')?.addEventListener('click', () => {
+          const raw = (document.getElementById('dx3-quick-key')?.value || '').trim().toUpperCase();
+          if (!raw) return;
+          const pairs = [...raw.matchAll(/(\d{1,3})\s*[\.\:\-\)]?\s*([A-D])\b/g)];
+          const p1s = dx3.questions.filter((q) => q.part === 'p1');
+          let applied = 0;
+          pairs.forEach((m) => {
+            const num = String(Number(m[1])), lt = m[2];
+            const q = p1s.find((x) => x.num === num) || p1s[Number(num) - 1];
+            if (q) { q.answerIndex = LETTERS.indexOf(lt); applied++; }
+          });
+          renderDx3Cards();
+          showToast(applied ? `✓ Đã điền nhanh ${applied} đáp án Trắc nghiệm!` : 'Nhập dạng: 1A 2B 3C 4D...', applied ? 'success' : 'warning');
+        });
+
+        document.getElementById('dx3-btn-download-sample')?.addEventListener('click', () => {
+          showToast('Quy chuẩn Word .docx: Công thức dùng Word Equation (OMML), tiêu đề PHẦN I/II/III/IV, mỗi câu bắt đầu bằng "Câu 1.", đáp án đúng tô màu ĐỎ hoặc GẠCH CHÂN!', 'info');
+        });
+
+        document.getElementById('dx3-btn-add-q')?.addEventListener('click', () => {
+          const pk = dx3.activePart || 'p1';
+          dx3.manualParts[pk] = true;
+          dx3.questions.push({
+            id: 'dx3-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            num: String(dx3.questions.filter((x) => x.part === pk).length + 1),
+            part: pk, text: 'Nội dung câu hỏi mới (LaTeX $...$)',
+            options: ['A', 'B', 'C', 'D'], answerIndex: 0,
+            statements: TF_L.map((l) => ({ text: `Ý ${l})`, isTrue: false })), shortAnswer: '', explanation: '', imgDataUrl: ''
+          });
+          renderDx3Cards();
+        });
+
+        document.getElementById('dx3-btn-ai-solve-all')?.addEventListener('click', () => {
+          if (dx3.aiBusy) return;
+          solveDx3QuestionsWithAI(dx3.questions);
+        });
+
+        document.getElementById('dx3-btn-commit')?.addEventListener('click', () => {
+          if (!dx3.questions.length) { showToast('Chưa có câu hỏi nào để chốt đề!', 'warning'); return; }
+          const ordered = [];
+          PART_ORDER.forEach((pk) => {
+            const group = dx3.questions.filter((q) => q.part === pk);
+            group.forEach((q) => {
+              const out = {
+                id: 'q-dx3-' + Date.now() + '-' + ordered.length,
+                part: q.part,
+                topic: 'Đề Word OMML',
+                level: 'Thông hiểu',
+                text: q.text,
+                imgDataUrl: q.imgDataUrl || '',
+                explanation: q.explanation || ''
+              };
+              if (q.part === 'p1') {
+                out.options = q.options.slice(0, 4);
+                out.answerIndex = q.answerIndex || 0;
+              } else if (q.part === 'p2') {
+                out.statements = q.statements.slice(0, 4).map((s) => ({ text: s.text, isTrue: Boolean(s.isTrue) }));
+              } else if (q.part === 'p3') {
+                out.shortAnswer = String(q.shortAnswer || '').trim();
+              }
+              ordered.push(out);
+            });
+          });
+          state.draftQuestions = ordered;
+          renderDraftQuestions();
+          if (typeof window.switchCreateStep === 'function') window.switchCreateStep(2);
+          showToast(`✓ Đã chuyển ${getActiveParts().length} Phần (${ordered.length} câu Word OMML) sang Bước 2!`, 'success');
         });
       })();
 
