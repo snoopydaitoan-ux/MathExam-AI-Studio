@@ -5845,13 +5845,13 @@ Yêu cầu bắt buộc:
 function doGet(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var action = (e && e.parameter && e.parameter.action) || 'pull_all';
-  if (action === 'ping') return jsonOut({ ok: true, sheetName: ss.getName(), message: 'Ket noi Google Sheets thanh cong!' });
-  var exams = readCol(ensureSheet(ss, 'DeThiToan', ['ID','PIN','TenDe','TrangThai','JSON']), 5);
-  var subs = readCol(ensureSheet(ss, 'BangDiemToan', ['ThoiGian','HoTen','Lop','TenDe','MaDe','Diem','ChiTiet4Phan','ChuyenTab','JSON']), 9);
+  if (action === 'ping') return jsonOut({ ok: true, multiCell: true, version: 'v2-multicell', sheetName: ss.getName(), message: 'Ket noi Google Sheets v2 (Khong gioi han 50.000 ky tu/de) thanh cong!' });
+  var exams = readChunkedCol(ensureSheet(ss, 'DeThiToan', ['ID','PIN','TenDe','TrangThai','JSON']), 5);
+  var subs = readChunkedCol(ensureSheet(ss, 'BangDiemToan', ['ThoiGian','HoTen','Lop','TenDe','MaDe','Diem','ChiTiet4Phan','ChuyenTab','JSON']), 9);
   var students = readCol(ensureSheet(ss, 'DanhSachHocSinh', ['MaHS','HoVaTen','Lop','TaiKhoan','MatKhau','Email','JSON']), 7);
   var resources = readCol(ensureSheet(ss, 'TaiNguyen', ['ID','TieuDe','KhoiLop','Loai','Link','HienHS','JSON']), 7);
   var teachers = readCol(ensureSheet(ss, 'GiaoVien', ['ID','TaiKhoan','HoTen','Truong','TrangThai','NgayDK','JSON']), 7);
-  return jsonOut({ ok: true, exams: exams, submissions: subs, students: students, resources: resources, teachers: teachers });
+  return jsonOut({ ok: true, multiCell: true, version: 'v2-multicell', exams: exams, submissions: subs, students: students, resources: resources, teachers: teachers });
 }
 
 function doPost(e) {
@@ -5861,45 +5861,44 @@ function doPost(e) {
     if (body.action === 'submit_exam' && body.submission) {
       var sh = ensureSheet(ss, 'BangDiemToan', ['ThoiGian','HoTen','Lop','TenDe','MaDe','Diem','ChiTiet4Phan','ChuyenTab','JSON']);
       var s = body.submission;
-      var sJson = safeCellJson(s);
-      sh.appendRow([s.submittedAt, s.studentName, s.studentClass, s.examTitle, s.variantCode, s.score, s.partSummary || '', s.tabSwitches || 0, sJson]);
-      return jsonOut({ ok: true, saved: 'submission' });
+      appendChunkedRow(sh, [s.submittedAt, s.studentName, s.studentClass, s.examTitle, s.variantCode, s.score, s.partSummary || '', s.tabSwitches || 0], s);
+      return jsonOut({ ok: true, multiCell: true, saved: 'submission' });
     }
     if (body.action === 'register_teacher' && body.teacher) {
       var shT = ensureSheet(ss, 'GiaoVien', ['ID','TaiKhoan','HoTen','Truong','TrangThai','NgayDK','JSON']);
       var t = body.teacher;
       var existingT = readCol(shT, 7);
       var dup = existingT.some(function(x){ return String(x.username || '').toLowerCase() === String(t.username || '').toLowerCase(); });
-      if (!dup) shT.appendRow([t.id, t.username, t.fullName, t.school, t.status, t.registeredAt || '', safeCellJson(t)]);
-      return jsonOut({ ok: true, saved: 'teacher', duplicate: dup });
+      if (!dup) shT.appendRow([t.id, t.username, t.fullName, t.school, t.status, t.registeredAt || '', JSON.stringify(t)]);
+      return jsonOut({ ok: true, multiCell: true, saved: 'teacher', duplicate: dup });
     }
     if (body.action === 'push_all') {
       if (Array.isArray(body.exams)) {
         var sh1 = ensureSheet(ss, 'DeThiToan', ['ID','PIN','TenDe','TrangThai','JSON']);
-        clearBody(sh1, 5);
-        body.exams.forEach(function(ex){ sh1.appendRow([ex.id, ex.pin, ex.title, ex.isOpen ? 'Dang mo' : 'Da dong', safeCellJson(ex)]); });
+        clearBodyAll(sh1, 5);
+        body.exams.forEach(function(ex){ appendChunkedRow(sh1, [ex.id, ex.pin, ex.title, ex.isOpen ? 'Dang mo' : 'Da dong'], ex); });
       }
       if (Array.isArray(body.submissions)) {
         var sh2 = ensureSheet(ss, 'BangDiemToan', ['ThoiGian','HoTen','Lop','TenDe','MaDe','Diem','ChiTiet4Phan','ChuyenTab','JSON']);
-        clearBody(sh2, 9);
-        body.submissions.forEach(function(s){ sh2.appendRow([s.submittedAt, s.studentName, s.studentClass, s.examTitle, s.variantCode, s.score, s.partSummary || '', s.tabSwitches || 0, safeCellJson(s)]); });
+        clearBodyAll(sh2, 9);
+        body.submissions.forEach(function(s){ appendChunkedRow(sh2, [s.submittedAt, s.studentName, s.studentClass, s.examTitle, s.variantCode, s.score, s.partSummary || '', s.tabSwitches || 0], s); });
       }
       if (Array.isArray(body.students)) {
         var sh3 = ensureSheet(ss, 'DanhSachHocSinh', ['MaHS','HoVaTen','Lop','TaiKhoan','MatKhau','Email','JSON']);
-        clearBody(sh3, 7);
+        clearBodyAll(sh3, 7);
         body.students.forEach(function(st){ sh3.appendRow([st.code || '', st.fullName, st.className, st.username, st.password || '123456', st.email || '', JSON.stringify(st)]); });
       }
       if (Array.isArray(body.resources)) {
         var sh4 = ensureSheet(ss, 'TaiNguyen', ['ID','TieuDe','KhoiLop','Loai','Link','HienHS','JSON']);
-        clearBody(sh4, 7);
+        clearBodyAll(sh4, 7);
         body.resources.forEach(function(r){ sh4.appendRow([r.id, r.title, r.grade, r.type, r.url || '', r.isPublic ? 'Co' : 'An', JSON.stringify(r)]); });
       }
       if (Array.isArray(body.teachers)) {
         var sh5 = ensureSheet(ss, 'GiaoVien', ['ID','TaiKhoan','HoTen','Truong','TrangThai','NgayDK','JSON']);
-        clearBody(sh5, 7);
+        clearBodyAll(sh5, 7);
         body.teachers.forEach(function(t){ sh5.appendRow([t.id, t.username, t.fullName, t.school, t.status, t.registeredAt || '', JSON.stringify(t)]); });
       }
-      return jsonOut({ ok: true, message: 'Da dong bo 5 bang du lieu len Google Sheets!' });
+      return jsonOut({ ok: true, multiCell: true, message: 'Da dong bo 5 bang du lieu len Google Sheets (Multi-Cell v2)!' });
     }
     return jsonOut({ ok: false, error: 'Unknown action' });
   } catch (err) {
@@ -5912,40 +5911,54 @@ function ensureSheet(ss, name, headers) {
   if (!sh) { sh = ss.insertSheet(name); sh.appendRow(headers); }
   return sh;
 }
-function clearBody(sh, cols) {
-  if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, cols).clearContent();
+function clearBodyAll(sh, minCols) {
+  var lastRow = sh.getLastRow();
+  var lastCol = Math.max(minCols || 1, sh.getLastColumn() || 1);
+  if (lastRow > 1) sh.getRange(2, 1, lastRow - 1, lastCol).clearContent();
+}
+function splitJsonCells(obj) {
+  var CHUNK = 45000;
+  var MAX_CHUNKS = 20; // 20 x 45,000 = 900,000 chars per exam/submission!
+  var raw = JSON.stringify(obj);
+  if (raw.length <= CHUNK) return [raw];
+  var chunks = [];
+  for (var i = 0; i < raw.length && chunks.length < MAX_CHUNKS; i += CHUNK) {
+    chunks.push(raw.slice(i, i + CHUNK));
+  }
+  return chunks;
+}
+function appendChunkedRow(sh, prefixCols, obj) {
+  var chunks = splitJsonCells(obj);
+  var row = prefixCols.concat(chunks);
+  // Ensure header labels for extra JSON_2, JSON_3... columns if expanded
+  var needCols = row.length;
+  var curCols = sh.getLastColumn();
+  if (needCols > curCols) {
+    for (var c = curCols + 1; c <= needCols; c++) {
+      sh.getRange(1, c).setValue('JSON_' + (c - prefixCols.length));
+    }
+  }
+  sh.appendRow(row);
+}
+function readChunkedCol(sh, startCol) {
+  var lastRow = sh.getLastRow();
+  if (lastRow < 2) return [];
+  var lastCol = Math.max(startCol, sh.getLastColumn());
+  var width = lastCol - startCol + 1;
+  var values = sh.getRange(2, startCol, lastRow - 1, width).getValues();
+  return values.map(function(r){
+    var joined = '';
+    for (var i = 0; i < r.length; i++) {
+      if (r[i] !== '' && r[i] !== null && r[i] !== undefined) joined += String(r[i]);
+    }
+    if (!joined) return null;
+    try { return JSON.parse(joined); } catch(e){ return null; }
+  }).filter(Boolean);
 }
 function readCol(sh, idx) {
   var last = sh.getLastRow();
   if (last < 2) return [];
   return sh.getRange(2, idx, last - 1, 1).getValues().map(function(r){ try { return JSON.parse(r[0]); } catch(e){ return null; } }).filter(Boolean);
-}
-function safeCellJson(obj) {
-  var raw = JSON.stringify(obj);
-  if (raw.length <= 48000) return raw;
-  var copy = JSON.parse(raw);
-  if (Array.isArray(copy.questions)) {
-    copy.questions = copy.questions.map(function(q){
-      if (q && q.imageDataUrl && q.imageDataUrl.length > 8000) q.imageDataUrl = '';
-      if (q && q.imgDataUrl && q.imgDataUrl.length > 8000) q.imgDataUrl = '';
-      return q;
-    });
-  }
-  if (Array.isArray(copy.details)) {
-    copy.details = copy.details.map(function(d){
-      if (d && d.studentImg && d.studentImg.length > 8000) d.studentImg = '';
-      if (d && d.essayImage && d.essayImage.length > 8000) d.essayImage = '';
-      return d;
-    });
-  }
-  if (Array.isArray(copy.details)) {
-    copy.details = copy.details.map(function(d){
-      if (d && d.essayImage && d.essayImage.length > 8000) d.essayImage = '';
-      return d;
-    });
-  }
-  var trimmed = JSON.stringify(copy);
-  return trimmed.length <= 49500 ? trimmed : trimmed.slice(0, 49500);
 }
 function jsonOut(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
@@ -6028,21 +6041,23 @@ function jsonOut(o) {
       }
       window.compressDataUrlForExam = compressDataUrlForExam;
 
+      function getSheetsRowCharLimit() {
+        return state?.settings?.sheetsMultiCell ? 850000 : 46500;
+      }
+
       async function ensureExamImagesFitSheets(exam) {
         if (!exam || !Array.isArray(exam.questions)) return exam;
         const imgQs = exam.questions.filter((q) => q && q.imgDataUrl && q.imgDataUrl.startsWith('data:image/'));
         if (!imgQs.length) return exam;
-        // Tiered adaptive compression so ALL Word figures survive Google Sheets 50k-char cell limit!
-        const tiers = [
-          { w: 460, q: 0.70 },
-          { w: 380, q: 0.58 },
-          { w: 310, q: 0.46 },
-          { w: 250, q: 0.36 }
-        ];
+        const limit = getSheetsRowCharLimit();
+        // Multi-Cell v2: keep crisp 680px WebP/JPEG; Legacy 1-cell: compress adaptively to fit 45,500 chars
+        const tiers = state?.settings?.sheetsMultiCell
+          ? [{ w: 680, q: 0.82 }, { w: 540, q: 0.72 }]
+          : [{ w: 460, q: 0.70 }, { w: 380, q: 0.58 }, { w: 310, q: 0.46 }, { w: 250, q: 0.36 }];
         for (const t of tiers) {
-          if (JSON.stringify(exam).length <= 45500) break;
+          if (JSON.stringify(exam).length <= limit - 1000) break;
           for (const q of imgQs) {
-            if (q.imgDataUrl && q.imgDataUrl.length > 4200) {
+            if (q.imgDataUrl && q.imgDataUrl.length > (state?.settings?.sheetsMultiCell ? 45000 : 4200)) {
               q.imgDataUrl = await compressDataUrlForExam(q.imgDataUrl, t.w, t.q);
             }
           }
@@ -6052,8 +6067,9 @@ function jsonOut(o) {
 
       function stripOversizedBase64ForSheet(obj) {
         try {
+          const limit = getSheetsRowCharLimit();
           const raw = JSON.stringify(obj);
-          if (raw.length <= 46500) return obj;
+          if (raw.length <= limit) return obj;
           const copy = JSON.parse(raw);
           // Only drop individual oversized images starting from the largest until payload fits 46,500 chars
           if (Array.isArray(copy.questions)) {
@@ -6062,11 +6078,11 @@ function jsonOut(o) {
               .filter((x) => x.len > 6000)
               .sort((a, b) => b.len - a.len);
             for (const item of ranked) {
-              if (JSON.stringify(copy).length <= 46500) break;
+              if (JSON.stringify(copy).length <= limit) break;
               copy.questions[item.idx] = { ...copy.questions[item.idx], imageDataUrl: '', imgDataUrl: '' };
             }
           }
-          if (Array.isArray(copy.details) && JSON.stringify(copy).length > 46500) {
+          if (Array.isArray(copy.details) && JSON.stringify(copy).length > limit) {
             copy.details = copy.details.map((d) => {
               if ((d && d.essayImage && d.essayImage.length > 8000) || (d && d.studentImg && d.studentImg.length > 8000)) {
                 return { ...d, essayImage: d.essayImage && d.essayImage.length > 8000 ? '' : (d.essayImage || ''), studentImg: d.studentImg && d.studentImg.length > 8000 ? '' : (d.studentImg || '') };
@@ -6108,6 +6124,7 @@ function jsonOut(o) {
           let resJson = null;
           try { resJson = await r.json(); } catch (e) {}
           if (r.ok && (!resJson || resJson.ok !== false)) {
+            if (resJson && resJson.multiCell) { state.settings.sheetsMultiCell = true; saveState(); }
             if (payload && payload.action === 'push_all') {
               if (Array.isArray(payload.exams)) _recentlyDeletedExamIds.clear();
               if (Array.isArray(payload.submissions)) _recentlyDeletedSubIds.clear();
