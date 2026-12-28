@@ -8207,26 +8207,108 @@ Hãy tạo mảng JSON gồm CHÍNH XÁC ${task.count} câu hỏi: ${task.spec}.
       }
 
       // ---------- PARSER FOR 4-PART VIETNAMESE MATH EXAMS + ANSWER KEY TABLE ----------
+      function renderFrequencyTableToDataUrl(rawText) {
+        const lines = String(rawText || '').replace(/\r\n?/g, '\n').split('\n');
+        const rows = [];
+        const proseLines = [];
+        for (const ln of lines) {
+          const t = ln.trim();
+          if (/^\|.+\|$/.test(t)) {
+            if (/^\|?[\s:\-\|]+\|?$/.test(t) && t.includes('-')) continue;
+            rows.push(t.replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim().replace(/\$/g, '')));
+          } else if (t) {
+            proseLines.push(ln);
+          }
+        }
+        if (rows.length < 2) return null;
+        const maxCols = Math.max(...rows.map((r) => r.length), 2);
+        rows.forEach((r) => { while (r.length < maxCols) r.push(''); });
+
+        const dpr = 2;
+        const padX = 16, rowH = 38;
+        const cv = document.createElement('canvas');
+        const ctx = cv.getContext('2d');
+        ctx.font = 'bold 18px "Times New Roman", Times, serif';
+        const colW = Array.from({ length: maxCols }, (_, ci) => {
+          let maxW = ci === 0 ? 150 : 96;
+          rows.forEach((r) => {
+            ctx.font = (ci === 0 ? 'bold ' : '') + '18px "Times New Roman", Times, serif';
+            maxW = Math.max(maxW, Math.ceil(ctx.measureText(r[ci] || '').width) + padX * 2);
+          });
+          return maxW;
+        });
+        const totalW = colW.reduce((a, b) => a + b, 0) + 4;
+        const totalH = rows.length * rowH + 4;
+        cv.width = totalW * dpr;
+        cv.height = totalH * dpr;
+        ctx.scale(dpr, dpr);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, totalW, totalH);
+        ctx.strokeStyle = '#000000';
+        ctx.lineWidth = 1.25;
+        ctx.textBaseline = 'middle';
+
+        let y = 2;
+        rows.forEach((r) => {
+          let x = 2;
+          r.forEach((cell, ci) => {
+            const w = colW[ci];
+            ctx.strokeRect(x, y, w, rowH);
+            ctx.fillStyle = '#000000';
+            ctx.font = (ci === 0 ? 'bold ' : '') + '18px "Times New Roman", Times, serif';
+            if (ci === 0) {
+              ctx.textAlign = 'left';
+              ctx.fillText(cell, x + 10, y + rowH / 2);
+            } else {
+              ctx.textAlign = 'center';
+              ctx.fillText(cell, x + w / 2, y + rowH / 2);
+            }
+            x += w;
+          });
+          y += rowH;
+        });
+        let dataUrl = '';
+        try { dataUrl = cv.toDataURL('image/webp', 0.92); } catch (e) {}
+        if (!dataUrl || !dataUrl.startsWith('data:image/webp')) dataUrl = cv.toDataURL('image/png');
+        return { dataUrl, proseText: proseLines.join('\n').trim() };
+      }
+      window.renderFrequencyTableToDataUrl = renderFrequencyTableToDataUrl;
+
       function renderQuestionTextWithTables(raw, darkTheme) {
-        const s = String(raw || '').replace(/\r\n?/g, '\n');
-        if (!s.includes('|')) return escapeHtml(s).replace(/\n/g, '<br>');
+        let s = String(raw || '').replace(/\r\n?/g, '\n');
+        // Separate a Markdown table ONLY when a non-table line has a table glued at its end (NEVER split lines already starting with |)
+        s = s.replace(/^([^|\n]+?)\s*(\|[^|\n]+\|[^\n]*\|)\s*$/gm, '$1\n$2');
+        const fmtCell = (txt) => {
+          const norm = typeof normalizeMathEquationText === 'function' ? normalizeMathEquationText(txt) : String(txt || '');
+          return escapeHtml(norm);
+        };
+        if (!s.includes('|')) return fmtCell(s).replace(/\n/g, '<br>');
+
+        const splitSafePipes = (line) => {
+          // Protect | inside $...$ math expressions so $|x|$ does not split table columns
+          const stash = [];
+          const masked = line.replace(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g, (m) => {
+            stash.push(m);
+            return `@@M${stash.length - 1}@@`;
+          });
+          const stripped = masked.replace(/^\s*\|/, '').replace(/\|\s*$/, '');
+          return stripped.split('|').map((c) => c.trim().replace(/@@M(\d+)@@/g, (_, idx) => stash[Number(idx)] || ''));
+        };
+
         const lines = s.split('\n');
         const out = [];
         let tblRows = [];
 
         const flushTbl = () => {
           if (!tblRows.length) return;
-          const borderCls = darkTheme ? 'border-slate-500' : 'border-slate-300';
-          const headCls = darkTheme ? 'bg-slate-700/80 text-white' : 'bg-slate-100 text-slate-900';
-          const bodyCls = darkTheme ? 'bg-slate-800/60 text-slate-100' : 'bg-white text-slate-800';
+          const borderCls = darkTheme ? 'border-slate-400' : 'border-black';
+          const rowCls = darkTheme ? 'bg-slate-800/80 text-slate-100' : 'bg-white text-black';
           const maxCols = tblRows.reduce((m, r) => Math.max(m, r.length), 0);
-          let htmlTbl = `<div class="overflow-x-auto my-2"><table class="min-w-full border-collapse border ${borderCls} rounded-lg overflow-hidden text-xs sm:text-sm">`;
+          let htmlTbl = `<div class="overflow-x-auto my-2.5"><table class="w-full min-w-[280px] border-collapse border ${borderCls} text-[14.5px] sm:text-[16px]" style="font-family:'Times New Roman',Times,serif;">`;
           tblRows.forEach((cells, ri) => {
             while (cells.length < maxCols) cells.push('');
-            const tag = ri === 0 ? 'th' : 'td';
-            const rowCls = ri === 0 ? headCls : bodyCls;
             htmlTbl += `<tr class="${rowCls}">` + cells.map((c, ci) =>
-              `<${tag} class="border ${borderCls} px-2.5 py-1.5 ${ci === 0 ? 'text-left font-bold whitespace-nowrap' : 'text-center'}">${escapeHtml(c)}</${tag}>`
+              `<td class="border ${borderCls} px-2.5 py-1.5 ${ci === 0 ? 'text-left font-bold whitespace-nowrap' : 'text-center font-normal whitespace-nowrap'}">${fmtCell(c)}</td>`
             ).join('') + '</tr>';
           });
           htmlTbl += '</table></div>';
@@ -8236,243 +8318,20 @@ Hãy tạo mảng JSON gồm CHÍNH XÁC ${task.count} câu hỏi: ${task.spec}.
 
         lines.forEach((ln) => {
           const t = ln.trim();
-          const isPipeRow = /^\|.+\|$/.test(t) || (t.split('|').length >= 3 && !t.includes('||'));
+          const maskedCheck = t.replace(/\$[^$\n]+?\$/g, 'M');
+          const pipeCnt = (maskedCheck.match(/\|/g) || []).length;
+          const isPipeRow = (/^\|.+\|$/.test(maskedCheck) && pipeCnt >= 2) || (pipeCnt >= 2 && !maskedCheck.includes('||'));
           if (isPipeRow) {
             if (/^\|?[\s:\-\|]+\|?$/.test(t) && t.includes('-')) return; // skip separator |---|---|
-            const stripped = t.replace(/^\|/, '').replace(/\|$/, '');
-            const cells = stripped.split('|').map((c) => c.trim());
-            tblRows.push(cells);
+            tblRows.push(splitSafePipes(t));
           } else {
             flushTbl();
-            if (t) out.push(escapeHtml(t));
+            if (t) out.push(`<div>${fmtCell(t)}</div>`);
           }
         });
         flushTbl();
-        return out.join('<br>');
+        return out.join('');
       }
-
-            function parseMathRawText(rawText) {
-        const preNormalized = String(rawText || '').replace(/\r\n?/g, '\n');
-        const rawLines = preNormalized.split('\n');
-        const lines = [];
-        rawLines.forEach((rl) => {
-          const trimmed = rl.trim();
-          if (!trimmed) return;
-          const splitOpts = splitInlineMathOptions(trimmed);
-          splitOpts.forEach((s) => { if (s.trim()) lines.push(s.trim()); });
-        });
-
-        const out = [];
-        let cur = null;
-        let currentPart = 'p1';
-        let currentTopic = '';
-        let inAnswerKeySection = false;
-        const globalKeyMap = {}; // { questionNumber: 'A'|'B'|'C'|'D' }
-
-        const flush = () => {
-          if (!cur) return;
-          // Clean any remaining [[DOCX_IMG:...]] markers from text/options/explanation and attach to imgDataUrl
-          const extractMarkers = (str) => {
-            let s = String(str || '');
-            s = s.replace(/\[\[DOCX_IMG:([^\]]+)\]\]/g, (_, rid) => {
-              if (!cur.imgDataUrl && lastDocxRelsMediaMap && lastDocxRelsMediaMap[rid]) {
-                cur.imgDataUrl = lastDocxRelsMediaMap[rid];
-              }
-              return '';
-            });
-            return s.replace(/\s{2,}/g, ' ').trim();
-          };
-          cur.text = extractMarkers(cur.text);
-          cur.explanation = extractMarkers(cur.explanation);
-          cur.options = (cur.options || []).map(extractMarkers);
-          cur.statements = (cur.statements || []).map((st) => ({ ...st, text: extractMarkers(st.text) }));
-          if (!cur.topic || cur.topic === 'Toán THPT') cur.topic = detectVietnameseMathTopic(cur.text + ' ' + cur.explanation);
-          if (cur.part === 'p1') {
-            if (cur.options.length >= 2) {
-              cur.options = cur.options.map((o, idx) => o && o.trim() ? o.trim() : `Đáp án ${LETTERS[idx] || (idx + 1)}`);
-              while (cur.options.length < 4) cur.options.push(`Đáp án ${LETTERS[cur.options.length] || (cur.options.length + 1)}`);
-              if (cur.answerIndex < 0) cur.answerIndex = 0;
-              out.push(cur);
-            } else if (cur.statements.length >= 2) {
-              cur.part = 'p2';
-              while (cur.statements.length < 4) cur.statements.push({ text: '(Mệnh đề bổ sung)', isTrue: false });
-              out.push(cur);
-            } else if (cur.text) {
-              // If no options found, treat as short answer or essay
-              cur.part = cur.shortAnswer && cur.shortAnswer !== '0' ? 'p3' : 'p4';
-              out.push(cur);
-            }
-          } else if (cur.part === 'p2' && cur.statements.length >= 1) {
-            while (cur.statements.length < 4) cur.statements.push({ text: '(Mệnh đề bổ sung)', isTrue: false });
-            out.push(cur);
-          } else if ((cur.part === 'p3' || cur.part === 'p4') && cur.text) {
-            out.push(cur);
-          }
-          cur = null;
-        };
-
-        lines.forEach((line) => {
-          // Detect bottom Answer Key table (BẢNG ĐÁP ÁN)
-          if (/^(?:BẢNG\s*ĐÁP\s*ÁN|ĐÁP\s*ÁN\s*TRẮC\s*NGHIỆM|ĐÁP\s*ÁN\s*THAM\s*KHẢO)\b/i.test(line)) {
-            flush();
-            inAnswerKeySection = true;
-            return;
-          }
-          if (inAnswerKeySection) {
-            const pairs = [...line.matchAll(/(?:Câu\s*)?(\d{1,2})\s*[\.\:\-\)]?\s*([A-D])\b/gi)];
-            pairs.forEach((m) => { globalKeyMap[Number(m[1])] = m[2].toUpperCase(); });
-            return;
-          }
-
-          // Detect Part headers (PHẦN I/II/III/IV, PHẦN 1/2/3/4, A. TRẮC NGHIỆM, B. TỰ LUẬN)
-          if (/^(?:PHẦN\s*(?:I\b|1\b)|I\.\s*TRẮC\s*NGHIỆM|A\.\s*TRẮC\s*NGHIỆM)/i.test(line) && !/PHẦN\s*II/i.test(line) && !/PHẦN\s*III/i.test(line) && !/PHẦN\s*IV/i.test(line)) {
-            flush(); currentPart = 'p1'; return;
-          }
-          if (/^(?:PHẦN\s*(?:II\b|2\b)|II\.\s*(?:TRẮC\s*NGHIỆM\s*)?ĐÚNG\s*[\/\-]?\s*SAI)/i.test(line) && !/PHẦN\s*III/i.test(line)) {
-            flush(); currentPart = 'p2'; return;
-          }
-          if (/^(?:PHẦN\s*(?:III\b|3\b)|III\.\s*(?:TRẮC\s*NGHIỆM\s*)?TRẢ\s*LỜI\s*NGẮN)/i.test(line)) {
-            flush(); currentPart = 'p3'; return;
-          }
-          if (/^(?:PHẦN\s*(?:IV\b|4\b)|IV\.\s*TỰ\s*LUẬN|B\.\s*TỰ\s*LUẬN)/i.test(line)) {
-            flush(); currentPart = 'p4'; return;
-          }
-
-          const qMatch = line.match(/^(?:\[(P[1234])\]\s*)?(?:\[([^\]]+)\]\s*)?(?:Câu|Bài)\s*(\d+)\s*(?:\([^)]*điểm[^)]*\)\s*)?[\.\:\)]\s*(.+)$/i);
-          if (qMatch) {
-            flush();
-            if (qMatch[1]) currentPart = qMatch[1].toLowerCase();
-            let topicTag = currentTopic || '';
-            let levelTag = 'Thông hiểu';
-            if (qMatch[2]) {
-              const tag = qMatch[2].trim();
-              if (/^(NB|Nhận biết)$/i.test(tag)) levelTag = 'Nhận biết';
-              else if (/^(TH|Thông hiểu)$/i.test(tag)) levelTag = 'Thông hiểu';
-              else if (/^(VD|VDC|Vận dụng|Vận dụng cao)$/i.test(tag)) levelTag = 'Vận dụng';
-              else topicTag = tag;
-            }
-            let qBody = qMatch[4].trim();
-            const lvM = qBody.match(/^\[(NB|TH|VD|VDC|Nhận biết|Thông hiểu|Vận dụng)\]\s*/i);
-            if (lvM) {
-              const lv = lvM[1].toUpperCase();
-              if (lv === 'NB' || lv.startsWith('NHẬN')) levelTag = 'Nhận biết';
-              else if (lv === 'VD' || lv === 'VDC' || lv.startsWith('VẬN')) levelTag = 'Vận dụng';
-              else levelTag = 'Thông hiểu';
-              qBody = qBody.slice(lvM[0].length).trim();
-            }
-            cur = {
-              id: 'prs-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-              origNum: Number(qMatch[3]) || (out.length + 1),
-              part: currentPart,
-              topic: topicTag,
-              level: levelTag,
-              text: qBody,
-              options: [],
-              answerIndex: -1,
-              statements: [],
-              shortAnswer: '0',
-              tolerance: 0.01,
-              explanation: ''
-            };
-            return;
-          }
-          if (!cur) return;
-
-          const expM = line.match(/^(?:Giải thích|Lời giải|Hướng dẫn(?:\s*giải)?)\s*[\.\:]\s*(.+)$/i);
-          if (expM) { cur.explanation = expM[1].trim(); return; }
-
-          const ansM = line.match(/^(?:Đáp án|Đáp số|Key|Chọn)\s*[\.\:]?\s*(.+)$/i);
-          if (ansM && ansM[1].trim().length <= 28) {
-            const val = ansM[1].trim();
-            if (cur.part === 'p3') cur.shortAnswer = val.replace(',', '.');
-            else {
-              const chM = val.match(/^([A-D])\b/i);
-              if (chM) {
-                const idx = LETTERS.indexOf(chM[1].toUpperCase());
-                if (idx >= 0) cur.answerIndex = idx;
-              }
-            }
-            return;
-          }
-
-          // P1 options: *A. ... | A. ... | A) ... | A: ... | A.$...$ | empty "A." (MathType OLE/image)
-          // MUST check uppercase A-D BEFORE lowercase a-d so A./B./C./D. is NEVER hijacked as P2 statement!
-          const normLine = line.replace(/\u00A0/g, ' ').trim();
-          const optM = normLine.match(/^(\*?)\s*\(?([A-D])\s*[\.\)\:]\s*(.*)$/);
-          if (optM && (cur.part === 'p1' || !cur.statements.length)) {
-            const optLetter = optM[2];
-            const optIdx = LETTERS.indexOf(optLetter);
-            // Only treat as a P1 option if it matches expected sequence OR we are explicitly in p1
-            if (cur.part === 'p1' || optIdx === cur.options.length || optLetter === 'A') {
-              cur.part = 'p1';
-              if (optM[1] === '*') cur.answerIndex = optIdx >= 0 ? optIdx : cur.options.length;
-              const optBody = (optM[3] || '').trim();
-              if (cur.options.length <= optIdx) {
-                while (cur.options.length < optIdx) cur.options.push('');
-                cur.options.push(optBody);
-              } else {
-                cur.options[optIdx] = optBody || cur.options[optIdx];
-              }
-              return;
-            }
-          }
-
-          // P2 statements: STRICTLY lowercase a) / b) / c) / d) so uppercase A-D is never swallowed
-          const stM = normLine.match(/^(\*?)\s*([a-d])[\.\)]\s*(?:\[(Đ|S|Đúng|Sai|T|F)\]\s*)?(.*)$/);
-          if (stM && (cur.part === 'p2' || !cur.options.length)) {
-            cur.part = 'p2';
-            let stText = (stM[4] || '').trim();
-            let isTrue = stM[1] === '*';
-            if (stM[3]) {
-              const flag = stM[3].toUpperCase();
-              isTrue = flag.startsWith('Đ') || flag === 'T';
-            } else if (/\((Đúng|Đ|True)\)\s*$/i.test(stText)) {
-              isTrue = true;
-              stText = stText.replace(/\((Đúng|Đ|True)\)\s*$/i, '').trim();
-            } else if (/\((Sai|S|False)\)\s*$/i.test(stText)) {
-              isTrue = false;
-              stText = stText.replace(/\((Sai|S|False)\)\s*$/i, '').trim();
-            } else if (!stM[1]) {
-              isTrue = cur.statements.length % 2 === 0;
-            }
-            cur.statements.push({ text: stText, isTrue });
-            return;
-          }
-          const imgOnlyM = line.match(/^\[\[DOCX_IMG:([^\]]+)\]\]$/);
-          if (imgOnlyM) {
-            if (!cur.imgDataUrl && lastDocxRelsMediaMap && lastDocxRelsMediaMap[imgOnlyM[1]]) {
-              cur.imgDataUrl = lastDocxRelsMediaMap[imgOnlyM[1]];
-            }
-            return;
-          }
-          if (cur.explanation) cur.explanation += ' ' + line;
-          else if (cur.part === 'p1' && cur.options.length > 0 && cur.options.length <= 4 && !cur.options[cur.options.length - 1]) {
-            cur.options[cur.options.length - 1] = line.trim();
-          } else cur.text += (line.includes('|') || cur.text.includes('|') ? '\n' : ' ') + line;
-        });
-        flush();
-
-        // Apply bottom Answer Key table (BẢNG ĐÁP ÁN) if present
-        if (Object.keys(globalKeyMap).length) {
-          let p1Seq = 0;
-          out.forEach((q) => {
-            if (q.part === 'p1') {
-              p1Seq++;
-              const letter = globalKeyMap[q.origNum] || globalKeyMap[p1Seq];
-              if (letter) {
-                const idx = LETTERS.indexOf(letter);
-                if (idx >= 0) q.answerIndex = idx;
-              }
-            }
-          });
-        }
-        return out;
-      }
-
-      let lastMathPdfBase64 = '';
-      let lastUploadedFileName = '';
-      let uploadedExamImages = []; // [{ name, mime, base64, dataUrl, isPdfPreview? }]
-
       function arrayBufferToBase64(buffer) {
         let binary = '';
         const bytes = new Uint8Array(buffer);
@@ -9280,7 +9139,7 @@ Trả về DUY NHẤT mảng JSON gồm các phần tử có khóa: "part" ("p1"
                     : `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 text-[10px] font-semibold" title="${escapeHtml(cls.reason)}">📝 Không cần hình</span>`;
                 })()}
               </div>
-              <div class="dq-preview text-[17px] leading-relaxed font-medium text-slate-900">${escapeHtml(normalizeMathEquationText(q.text))}</div>
+              <div class="dq-preview text-[17px] leading-relaxed font-medium text-slate-900">${renderQuestionTextWithTables(q.text)}</div>
               <div class="dq-svg-wrap">${q.svg || ''}${q.imgDataUrl ? `<img src="${q.imgDataUrl}" alt="Ảnh đề gốc" class="${q.isFullImageQuestion ? 'w-full max-w-3xl h-auto max-h-[540px] object-contain bg-white' : 'max-h-44'} mx-auto rounded-lg border border-slate-200 shadow-sm block"/>` : ''}</div>
               <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-1.5">
                 <input type="text" class="dq-fn-expr px-2 py-1 rounded border border-slate-200 text-[11px] font-mono w-32" placeholder="VD: x^3 - 3*x + 1" />
@@ -26057,7 +25916,15 @@ Trả về JSON mảng 3 chuỗi: ["Bước 1...", "Bước 2...", "Bước 3...
                   stats.tables++;
                   const mdLines = [];
                   rows.forEach((r, rIdx) => {
-                    const cells = Array.from({ length: maxCols }, (_, ci) => (r[ci] ? r[ci].text.replaceAll(MARK_TOKEN, '').replace(/\|/g, '/') : ''));
+                    const cells = Array.from({ length: maxCols }, (_, ci) => {
+                      if (!r[ci]) return '';
+                      return String(r[ci].text || '')
+                        .replaceAll(MARK_TOKEN, '')
+                        .replace(/[\r\n]+/g, ' ')
+                        .replace(/\s{2,}/g, ' ')
+                        .replace(/\|/g, '\\vert ')
+                        .trim();
+                    });
                     mdLines.push('| ' + cells.join(' | ') + ' |');
                     if (rIdx === 0) mdLines.push('| ' + cells.map(() => '---').join(' | ') + ' |');
                   });
@@ -26451,6 +26318,7 @@ ${JSON.stringify(payloadList, null, 2)}`;
                             <button type="button" data-dx3-move="${q.id}:1" title="Chuyển xuống dưới" class="px-1.5 py-0.5 rounded bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 text-[11px] font-bold">↓</button>
                             <button type="button" data-dx3-dup="${q.id}" title="Nhân bản câu hỏi" class="px-1.5 py-0.5 rounded bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 text-[11px] font-bold">⧉</button>
                             <button type="button" data-dx3-ai="${q.id}" ${dx3.aiBusy ? 'disabled' : ''} class="px-2 py-0.5 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-[11px] font-extrabold ${dx3.aiBusy ? 'opacity-50 cursor-not-allowed' : ''}">${isSolvingThis ? '⏳ Đang giải...' : (q.explanation ? '✨ Giải lại' : '✨ A.I giải')}</button>
+                            ${/\|[^\n]+\|/.test(q.text || "") ? `<button type="button" data-dx3-snaptbl="${q.id}" class="px-2 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold" title="Chụp bảng tần số thành ảnh sắc nét giống đề gốc Word">📸 Chụp bảng</button>` : ""}
                             <button type="button" data-dx3-img="${q.id}" class="px-2 py-0.5 rounded bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-[11px] font-bold" title="Chọn file ảnh hoặc dán trực tiếp Cmd+V khi đang sửa câu">🖼️ ${q.imgDataUrl ? 'Đổi ảnh' : 'Gắn ảnh'}</button>
                             ${q.imgDataUrl ? `<button type="button" data-dx3-rmimg="${q.id}" class="px-1.5 py-0.5 rounded bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-bold">Bỏ ảnh</button>` : ''}
                             <button type="button" data-dx3-del="${q.id}" class="px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-extrabold">✕</button>
@@ -26603,6 +26471,18 @@ ${JSON.stringify(payloadList, null, 2)}`;
               const i1 = samePartIndices[pos], i2 = samePartIndices[swapPos];
               [dx3.questions[i1], dx3.questions[i2]] = [dx3.questions[i2], dx3.questions[i1]];
               renderDx3Cards();
+            });
+          });
+          list.querySelectorAll('[data-dx3-snaptbl]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const q = dx3.questions.find((x) => x.id === btn.dataset.dx3Snaptbl);
+              if (!q || typeof window.renderFrequencyTableToDataUrl !== 'function') return;
+              const snap = window.renderFrequencyTableToDataUrl(q.text);
+              if (!snap) { showToast('Không tìm thấy bảng hợp lệ để chụp!', 'warning'); return; }
+              q.imgDataUrl = snap.dataUrl;
+              q.text = snap.proseText || q.text;
+              renderDx3Cards();
+              showToast('✓ Đã chụp bảng tần số thành ảnh giống hệt đề gốc!', 'success');
             });
           });
           list.querySelectorAll('[data-dx3-dup]').forEach((btn) => {
@@ -26979,8 +26859,35 @@ ${JSON.stringify(payloadList, null, 2)}`;
 
             list.forEach((q, qi) => {
               const hasTail = (pk === 'p1' || pk === 'p2' || Boolean(q.imgDataUrl));
-              const qRuns = buildRunsWithOmml(`Câu ${qi + 1}. `, { bold: true, sz: '26' }) + buildRunsWithOmml(q.text || '', { sz: '26' });
-              body.push(buildParaXml(qRuns, { before: 80, after: 30, keepNext: hasTail, keepLines: true }));
+              const qLines = String(q.text || '').replace(/\r\n?/g, '\n').split('\n');
+              const tblLines = [], proseBefore = [], proseAfter = [];
+              let seenTbl = false;
+              qLines.forEach((ln) => {
+                const tr = ln.trim();
+                if (/^\|.+\|$/.test(tr)) {
+                  seenTbl = true;
+                  if (!(/^\|?[\s:\-\|]+\|?$/.test(tr) && tr.includes('-'))) tblLines.push(tr);
+                } else if (tr) {
+                  if (seenTbl) proseAfter.push(tr); else proseBefore.push(tr);
+                }
+              });
+              const stemText = proseBefore.join('\n');
+              const qRuns = buildRunsWithOmml(`Câu ${qi + 1}. `, { bold: true, sz: '26' }) + buildRunsWithOmml(stemText, { sz: '26' });
+              body.push(buildParaXml(qRuns, { before: 80, after: 30, keepNext: (hasTail || tblLines.length > 0), keepLines: true }));
+              if (tblLines.length >= 2) {
+                const parsedRows = tblLines.map((tl) => tl.replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim()));
+                const colCnt = Math.max(...parsedRows.map((r) => r.length), 1);
+                const colW = Math.floor(9900 / colCnt);
+                const trXml = parsedRows.map((cells, ri) => {
+                  while (cells.length < colCnt) cells.push('');
+                  const tcXml = cells.map((cell, ci) => `<w:tc><w:tcPr><w:tcW w:w="${colW}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>${buildParaXml(buildRunsWithOmml(cell, { bold: (ri === 0 || ci === 0), sz: '24' }), { align: ci === 0 ? 'left' : 'center', before: 20, after: 20, keepNext: false })}</w:tc>`).join('');
+                  return `<w:tr><w:trPr><w:cantSplit/></w:trPr>${tcXml}</w:tr>`;
+                }).join('');
+                body.push(`<w:tbl><w:tblPr><w:tblW w:w="9900" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders><w:top w:val="single" w:sz="6" w:color="000000"/><w:left w:val="single" w:sz="6" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:color="000000"/><w:right w:val="single" w:sz="6" w:color="000000"/><w:insideH w:val="single" w:sz="4" w:color="000000"/><w:insideV w:val="single" w:sz="4" w:color="000000"/></w:tblBorders></w:tblPr>${trXml}</w:tbl>`);
+              }
+              if (proseAfter.length) {
+                body.push(buildParaXml(buildRunsWithOmml(proseAfter.join('\n'), { sz: '26' }), { before: 30, after: 30, keepNext: hasTail, keepLines: true }));
+              }
 
               // Optional embedded image
               if (q.imgDataUrl && /^data:image\/(png|jpeg|jpg);base64,/.test(q.imgDataUrl)) {
