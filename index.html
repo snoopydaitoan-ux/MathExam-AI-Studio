@@ -1228,9 +1228,9 @@
 
                     <!-- Quick Paste Answer Key -->
                     <div class="p-2.5 rounded-xl bg-blue-50/60 border border-blue-200/80 space-y-1.5">
-                      <label for="dx3-quick-key" class="block text-xs font-extrabold text-blue-900">Dán nhanh bảng đáp án (nếu file chưa tô đỏ)</label>
+                      <label for="dx3-quick-key" class="block text-xs font-extrabold text-blue-900">Dán nhanh đáp án cả 3 Phần (I, II, III)</label>
                       <div class="flex gap-1.5">
-                        <input id="dx3-quick-key" type="text" placeholder="VD: 1A 2B 3C 4D..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-blue-200 bg-white text-xs font-semibold outline-none focus:border-blue-500" />
+                        <input id="dx3-quick-key" type="text" placeholder="VD: 1A 2B | 1:ĐSĐS | 1=12,5" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-blue-200 bg-white text-xs font-semibold outline-none focus:border-blue-500" />
                         <button id="dx3-btn-apply-key" type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">Áp dụng</button>
                       </div>
                     </div>
@@ -1238,25 +1238,87 @@
 
                   <!-- Bottom Action Buttons -->
                   <div class="space-y-1.5 pt-1">
-                    <div class="grid grid-cols-2 gap-1.5">
-                      <button id="dx3-btn-download-sample" type="button" class="py-2 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">📋 Xem quy chuẩn</button>
-                      <button id="dx3-btn-add-q" type="button" class="py-2 px-2 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-800 border border-violet-200 text-xs font-bold transition">➕ Thêm câu</button>
+                    <div class="grid grid-cols-3 gap-1.5">
+                      <button id="dx3-btn-download-sample" type="button" class="py-1.5 px-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold transition" title="Tải file Word .docx mẫu chuẩn Bộ GD&ĐT (có sẵn OMML)">📥 Mẫu .docx</button>
+                      <button id="dx3-btn-paste-text" type="button" class="py-1.5 px-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-[11px] font-bold transition" title="Dán trực tiếp đề từ Word / LaTeX không cần lưu file">📋 Dán đề</button>
+                      <button id="dx3-btn-add-q" type="button" class="py-1.5 px-1.5 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-800 border border-violet-200 text-[11px] font-bold transition">➕ Thêm câu</button>
                     </div>
-                    <button id="dx3-btn-ai-solve-all" type="button" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 hover:brightness-105 text-white text-[13px] font-extrabold shadow-md shadow-indigo-500/20 transition flex items-center justify-center gap-1.5">
+                    <button id="dx3-btn-ai-solve-all" type="button" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 hover:brightness-105 text-white text-[12.5px] font-extrabold shadow-md shadow-indigo-500/20 transition flex items-center justify-center gap-1.5">
                       <span>✨ A.I giải chi tiết &amp; tạo đáp án</span>
                     </button>
                     <div id="dx3-ai-status" class="hidden px-2.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-[11.5px] font-semibold text-indigo-900 leading-snug"></div>
-                    <button id="dx3-btn-commit" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-105 text-white text-[14px] font-extrabold shadow-md shadow-emerald-500/20 transition flex items-center justify-center gap-1.5">
-                      <span>✓ Chốt đề sang Bước 2</span>
-                    </button>
+                    <div class="grid grid-cols-2 gap-1.5">
+                      <button id="dx3-btn-export-docx" type="button" class="py-2.5 px-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-sky-600 hover:brightness-105 text-white text-[12.5px] font-extrabold shadow-md shadow-blue-500/20 transition flex items-center justify-center gap-1" title="Xuất file Word .docx thật chuẩn Bộ GD&ĐT (Times New Roman 13pt, OMML, 0 Section Break cho MacBook)">
+                        <span>📄 Xuất .docx</span>
+                      </button>
+                      <button id="dx3-btn-commit" type="button" class="py-2.5 px-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-105 text-white text-[12.5px] font-extrabold shadow-md shadow-emerald-500/20 transition flex items-center justify-center gap-1">
+                        <span>✓ Sang Bước 2</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
 
                 <!-- RIGHT COLUMN: Scrollable 1-Screen KaTeX Preview Grouped by Part -->
                 <div class="lg:col-span-8 flex flex-col min-h-0 bg-slate-50/80 rounded-2xl border border-slate-200/80 overflow-hidden">
-                  <div class="shrink-0 px-3.5 py-2 bg-white border-b border-slate-200/80 flex items-center justify-between gap-2 flex-wrap">
-                    <span class="text-[13.5px] font-extrabold text-slate-800">Xem trước đề chuẩn KaTeX theo từng Phần → Câu hỏi</span>
-                    <span class="text-[11.5px] text-slate-500 font-semibold">Đảo đề &amp; đảo đáp án A/B/C/D 100% chuẩn xác</span>
+                  <div class="shrink-0 px-3 py-2 bg-white border-b border-slate-200/80 space-y-1.5">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                      <span class="text-[13px] font-extrabold text-slate-800">Soạn &amp; Xem trước đề chuẩn KaTeX (Click ✏️ để sửa trực tiếp)</span>
+                      <div class="flex items-center gap-1.5">
+                        <button id="dx3-btn-audit" type="button" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-extrabold transition" title="Tự động kiểm tra thiếu đáp án, lỗi LaTeX, trùng phương án">🔍 Kiểm lỗi đề</button>
+                        <button id="dx3-btn-mathbar-toggle" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-[11px] font-extrabold transition" title="Bật/tắt thanh chèn nhanh công thức Toán LaTeX">Σ Công thức</button>
+                        <button id="dx3-btn-docx-cfg" type="button" class="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-[11px] font-extrabold transition" title="Tùy chỉnh tiêu đề Sở/Trường, Mã đề, Kèm đáp án khi xuất Word .docx">⚙️ Cài đặt .docx</button>
+                      </div>
+                    </div>
+                    <!-- Quick Math LaTeX Toolbar -->
+                    <div id="dx3-mathbar" class="hidden flex items-center gap-1 flex-wrap pt-1 border-t border-slate-100 text-[11px]">
+                      <span class="text-[10px] font-bold text-slate-400 mr-1">Chèn nhanh:</span>
+                      <button type="button" data-dx3-ins="\frac{}{}" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-indigo-100 font-mono font-bold text-slate-800">a/b</button>
+                      <button type="button" data-dx3-ins="\sqrt{}" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-indigo-100 font-mono font-bold text-slate-800">√x</button>
+                      <button type="button" data-dx3-ins="^{}" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-indigo-100 font-mono font-bold text-slate-800">xⁿ</button>
+                      <button type="button" data-dx3-ins="\int_{a}^{b} f(x)\,dx" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-indigo-100 font-mono font-bold text-slate-800">∫</button>
+                      <button type="button" data-dx3-ins="\lim_{n \to +\infty} " class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-indigo-100 font-mono font-bold text-slate-800">lim</button>
+                      <button type="button" data-dx3-ins="\overrightarrow{AB}" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-indigo-100 font-mono font-bold text-slate-800">AB⃗</button>
+                      <button type="button" data-dx3-ins="\log_{a}{b}" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-indigo-100 font-mono font-bold text-slate-800">logₐ</button>
+                      <button type="button" data-dx3-ins="\begin{cases} x + y = 1 \\ x - y = 2 \end{cases}" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-indigo-100 font-mono font-bold text-slate-800">{Hệ}</button>
+                      <button type="button" data-dx3-ins="\in \mathbb{R}" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-indigo-100 font-mono font-bold text-slate-800">∈ℝ</button>
+                      <button type="button" data-dx3-ins="\le " class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-indigo-100 font-mono font-bold text-slate-800">≤</button>
+                      <button type="button" data-dx3-ins="\ge " class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-indigo-100 font-mono font-bold text-slate-800">≥</button>
+                      <button type="button" data-dx3-ins="\neq " class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-indigo-100 font-mono font-bold text-slate-800">≠</button>
+                    </div>
+                    <!-- Native .docx Export Settings Drawer -->
+                    <div id="dx3-docx-cfg-box" class="hidden p-2.5 rounded-xl bg-sky-50/80 border border-sky-200 space-y-2 text-[11.5px]">
+                      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                        <input id="dx3-cfg-dept" type="text" value="SỞ GD&ĐT AN GIANG" placeholder="Sở GD&ĐT..." class="px-2 py-1 rounded-lg border border-sky-200 bg-white font-bold text-slate-800" />
+                        <input id="dx3-cfg-school" type="text" value="TRƯỜNG THPT VÕ THỊ SÁU" placeholder="Trường..." class="px-2 py-1 rounded-lg border border-sky-200 bg-white font-bold text-slate-800" />
+                        <input id="dx3-cfg-title" type="text" value="ĐỀ KIỂM TRA HỌC KÌ" placeholder="Tên kỳ kiểm tra..." class="px-2 py-1 rounded-lg border border-sky-200 bg-white font-bold text-slate-800" />
+                        <input id="dx3-cfg-year" type="text" value="NĂM HỌC 2026 - 2027" placeholder="Năm học..." class="px-2 py-1 rounded-lg border border-sky-200 bg-white font-bold text-slate-800" />
+                      </div>
+                      <div class="flex items-center justify-between flex-wrap gap-2">
+                        <div class="flex items-center gap-2 flex-wrap">
+                          <label class="inline-flex items-center gap-1 font-bold text-slate-700">Môn: <input id="dx3-cfg-subj" type="text" value="TOÁN - LỚP 12" class="w-28 px-1.5 py-0.5 rounded border border-sky-200 bg-white font-bold" /></label>
+                          <label class="inline-flex items-center gap-1 font-bold text-slate-700">Thời gian: <input id="dx3-cfg-time" type="number" value="90" min="15" max="180" class="w-14 px-1.5 py-0.5 rounded border border-sky-200 bg-white font-bold" /> phút</label>
+                          <label class="inline-flex items-center gap-1 font-bold text-slate-700">Mã đề: <input id="dx3-cfg-code" type="text" value="101" class="w-16 px-1.5 py-0.5 rounded border border-sky-200 bg-white font-bold" /></label>
+                        </div>
+                        <div class="flex items-center gap-3">
+                          <label class="inline-flex items-center gap-1 font-bold text-sky-900 cursor-pointer"><input id="dx3-cfg-with-key" type="checkbox" checked class="accent-sky-600" /> Kèm bảng đáp án</label>
+                          <label class="inline-flex items-center gap-1 font-bold text-sky-900 cursor-pointer"><input id="dx3-cfg-with-sol" type="checkbox" class="accent-sky-600" /> Kèm lời giải chi tiết</label>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Paste Text / Word Drawer -->
+                    <div id="dx3-paste-box" class="hidden p-2.5 rounded-xl bg-slate-50 border border-sky-300 space-y-2">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-sky-900">📋 Dán trực tiếp nội dung đề từ Word / LaTeX (tự tách Phần I, II, III, IV &amp; đánh dấu *A. đáp án đúng)</span>
+                        <button id="dx3-paste-close" type="button" class="text-xs font-bold text-slate-500 hover:text-slate-800">✕ Đóng</button>
+                      </div>
+                      <textarea id="dx3-paste-ta" rows="5" placeholder="PHẦN I. TRẮC NGHIỆM&#10;Câu 1. Giá trị của $\lim_{n\to+\infty}\frac{2n+1}{n-1}$ bằng&#10;*A. 2    B. 1    C. -1    D. 0" class="w-full p-2 rounded-lg border border-slate-300 bg-white text-xs font-mono outline-none focus:border-sky-500"></textarea>
+                      <div class="flex items-center justify-end gap-2">
+                        <label class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 mr-auto cursor-pointer"><input id="dx3-paste-append" type="checkbox" checked class="accent-sky-600" /> Nối thêm vào đề hiện tại</label>
+                        <button id="dx3-paste-apply" type="button" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold">✓ Phân tách câu hỏi</button>
+                      </div>
+                    </div>
+                    <!-- Smart Exam Audit Report Box -->
+                    <div id="dx3-audit-box" class="hidden p-2 rounded-xl bg-amber-50 border border-amber-200 text-[11.5px] text-amber-950 space-y-1 max-h-28 overflow-y-auto"></div>
                   </div>
                   <div id="dx3-cards-list" class="h-[calc(100dvh-240px)] min-h-[360px] max-h-[600px] overflow-y-auto p-3 space-y-3 custom-scroll">
                     <div class="h-full flex flex-col items-center justify-center text-center p-6 text-slate-400 space-y-2">
@@ -3624,6 +3686,35 @@
   </button>
 
 
+        <!-- Dual LCD Classroom Projector Window (Synced Live with Casio fx-580VN X) -->
+        <div id="casio-projector-pop" class="hidden fixed top-4 left-4 z-[94] w-[480px] max-w-[calc(100vw-28px)] rounded-[18px] overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.55)] border border-slate-700/90 bg-[#1e1e22] text-white select-none">
+          <div id="casio-proj-drag" class="px-3 py-1.5 bg-[#2d2d32] flex items-center justify-between gap-2 cursor-move" title="Kéo thanh này để di chuyển màn hình chiếu">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="text-[11px] font-extrabold tracking-wide text-slate-100">📺 TRẦN ĐẠI TOÀN fx-580VN X — MÀN HÌNH CHIẾU LỚP HỌC</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <button id="btn-proj-scale" type="button" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] font-bold transition" title="Đổi cỡ chữ trình chiếu (1.4x / 1.75x)">1.4×</button>
+              <button id="btn-proj-latex" type="button" class="px-1.5 py-0.5 rounded bg-indigo-600 hover:bg-indigo-500 text-[10px] font-bold transition" title="Sao chép công thức LaTeX">📋 LaTeX</button>
+              <button id="btn-proj-snap" type="button" class="px-1.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-[10px] font-bold transition" title="Chụp màn hình LCD thành ảnh PNG">📸 PNG</button>
+              <button id="btn-proj-close" type="button" class="px-1.5 py-0.5 rounded bg-rose-600 hover:bg-rose-500 text-[10px] font-bold transition" title="Đóng màn hình chiếu">✕</button>
+            </div>
+          </div>
+          <div class="p-3 bg-[#141417] space-y-2.5">
+            <div id="casio-proj-lcd-wrap" class="rounded-xl border-[3px] border-[#0a0a0c] overflow-hidden bg-[#cfdccb]">
+              <div id="casio-proj-lcd-mirror" class="casio-lcd-screen px-3 py-2 min-h-[150px] flex flex-col justify-between pointer-events-none" style="zoom: 1.4;"></div>
+            </div>
+            <div class="bg-[#232329] rounded-lg px-2.5 py-1.5 border border-white/10">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Chuỗi phím vừa bấm</span>
+                <span class="text-[9.5px] text-slate-400">Đồng bộ trực tiếp với máy tính</span>
+              </div>
+              <div id="casio-proj-keylog" class="flex items-center gap-1.5 overflow-x-auto text-[11px] font-extrabold min-h-[24px]">
+                <span class="text-slate-500 text-[10px] font-normal italic">Chưa bấm phím nào...</span>
+              </div>
+            </div>
+          </div>
+        </div>
         <!-- Inline Toggleable macOS CASIO fx-580VN X Full 12-Mode Emulator (0 Tab-Switch!) -->
         <div id="calc-panel" class="hidden fixed top-3 right-3 z-[95] w-[356px] max-w-[calc(100vw-24px)] max-h-[calc(100vh-24px)] flex flex-col rounded-[20px] overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.52)] border border-slate-700/80 bg-[#323234] animate-fade select-none">
           <!-- macOS Window Titlebar -->
@@ -3636,13 +3727,16 @@
             <div class="flex items-center gap-1">
               <button id="btn-calc-keylog" type="button" class="px-1.5 py-0.5 rounded-md bg-white/10 hover:bg-white/20 text-white text-[9.5px] font-bold transition" title="Hiện dãy phím vừa bấm (trình chiếu lớp học)">Phím</button>
               <button id="btn-calc-sound" type="button" class="px-1.5 py-0.5 rounded-md bg-white/10 hover:bg-white/20 text-white text-[10px] font-bold transition" title="Bật / tắt tiếng bấm phím">🔇</button>
+              <button id="btn-calc-projector" type="button" class="px-1.5 py-0.5 rounded-md bg-white/10 hover:bg-white/20 text-white text-[10px] font-bold transition" title="Màn hình đôi trình chiếu lớp học (Dual LCD + Phím bấm lớn)">📺</button>
+              <button id="btn-calc-theme" type="button" class="px-1.5 py-0.5 rounded-md bg-white/10 hover:bg-white/20 text-white text-[10px] font-bold transition" title="Đổi màu vỏ máy Casio 580 (Hồng / Đen / Xanh / Trắng)">🎨</button>
+              <button id="btn-calc-latex" type="button" class="px-1.5 py-0.5 rounded-md bg-indigo-600/90 hover:bg-indigo-500 text-white text-[9px] font-bold transition" title="Sao chép công thức 2D dạng LaTeX chuẩn">LaTeX</button>
               <button id="btn-calc-zoom-pill" type="button" class="px-1.5 py-0.5 rounded-md bg-white/10 hover:bg-white/20 text-white text-[9.5px] font-bold transition" title="Phóng to trình chiếu">Phóng to</button>
               <button id="btn-calc-copy" type="button" class="px-1.5 py-0.5 rounded-md bg-pink-600 hover:bg-pink-500 text-white text-[9.5px] font-bold transition" title="Sao chép kết quả">Copy</button>
             </div>
           </div>
 
           <!-- Pink-Rose Outer Bezel framing Matte-Black fx-580VN X Chassis (Scrollable safety net) -->
-          <div class="p-1.5 bg-gradient-to-b from-[#f46b9e] via-[#ee5d93] to-[#e44d86] overflow-y-auto overscroll-contain flex-1 min-h-0">
+          <div id="casio-shell-bezel" class="p-1.5 bg-gradient-to-b from-[#f46b9e] via-[#ee5d93] to-[#e44d86] overflow-y-auto overscroll-contain flex-1 min-h-0 transition-colors duration-200">
             <div class="rounded-[22px] bg-[#161618] px-2.5 pt-2 pb-2.5 text-white shadow-inner space-y-1.5">
               <!-- Brand Header -->
               <div class="flex items-center justify-between px-1">
@@ -3673,7 +3767,7 @@
               </div>
 
               <!-- Authentic Monochrome Sage-Green High-Res ClassWiz LCD Screen -->
-              <div class="casio-lcd-screen rounded-lg border-[3px] border-[#0a0a0c] px-2.5 py-1.5 min-h-[104px] flex flex-col justify-between">
+              <div id="casio-lcd-viewport" class="casio-lcd-screen rounded-lg border-[3px] border-[#0a0a0c] px-2.5 py-1.5 min-h-[104px] flex flex-col justify-between">
                 <!-- LCD Status Bar (S A STO √ ÷ D FIX M Mode) -->
                 <div class="flex items-center justify-between text-[9.5px] font-black tracking-wide border-b border-[#889a82] pb-0.5 gap-1 font-mono">
                   <div class="flex items-center gap-1 flex-wrap">
@@ -3790,6 +3884,9 @@
                     <button type="button" data-vct-op="sub" class="px-1.5 py-0.5 rounded bg-white/75 border border-[#6b7b66] font-bold">A−B</button>
                     <button type="button" data-vct-op="unit" class="px-1.5 py-0.5 rounded bg-white/75 border border-[#6b7b66] font-bold">Unit(A)</button>
                     <button type="button" data-vct-op="vol" class="px-1.5 py-0.5 rounded bg-white/75 border border-[#6b7b66] font-bold" title="Thể tích tứ diện V = 1/6 |[A,B]·C|">V(A,B,C)</button>
+                    <button type="button" data-vct-op="area_abc" class="px-1.5 py-0.5 rounded bg-emerald-900 text-[#d6e2d2] font-bold" title="Diện tích tam giác ABC (coi VctA, B, C là tọa độ 3 điểm A, B, C)">S△ABC</button>
+                    <button type="button" data-vct-op="plane_abc" class="px-1.5 py-0.5 rounded bg-emerald-900 text-[#d6e2d2] font-bold" title="Phương trình mặt phẳng qua 3 điểm A, B, C trong Oxyz">mp(ABC)</button>
+                    <button type="button" data-vct-op="dist_c_ab" class="px-1.5 py-0.5 rounded bg-emerald-900 text-[#d6e2d2] font-bold" title="Khoảng cách từ điểm C đến đường thẳng AB">d(C,AB)</button>
                   </div>
                   <div id="casio-vct-out" class="text-[10px] font-black bg-white/45 rounded p-1 leading-snug">Bấm phép toán vectơ...</div>
                 </div>
@@ -3802,6 +3899,7 @@
                       <button type="button" data-stat-mode="1var" class="casio-stat-tab px-1.5 py-0.5 rounded bg-[#0f172a] text-[#d6e2d2]">1-Var</button>
                       <button type="button" data-stat-mode="2var" class="casio-stat-tab px-1.5 py-0.5 rounded bg-white/60">a+bx</button>
                       <button type="button" data-stat-mode="quad" class="casio-stat-tab px-1.5 py-0.5 rounded bg-white/60">Bậc 2</button>
+                      <button type="button" data-stat-mode="group" class="casio-stat-tab px-1.5 py-0.5 rounded bg-white/60" title="Mẫu số liệu ghép nhóm [a; b) + Tần số n (Toán 11-12 KNTT)">Ghép nhóm</button>
                       <button id="casio-stat-addrow" type="button" class="px-1.5 py-0.5 rounded bg-white/75 border border-[#6b7b66]" title="Thêm 5 dòng mới (tối đa 80 dòng)">+5</button>
                       <button id="casio-stat-clear" type="button" class="px-1.5 py-0.5 rounded bg-white/75 border border-[#6b7b66]" title="Xóa bảng để nhập số liệu mới">Xóa</button>
                       <button id="casio-stat-calc" type="button" class="px-1.5 py-0.5 rounded bg-[#0f172a] text-[#d6e2d2]">KQ</button>
@@ -3827,6 +3925,8 @@
                     <span id="casio-tbl-hdr">8:Table — Nhập f(x) rồi bấm =</span>
                     <div class="flex gap-1 text-[8.5px]">
                       <button id="casio-tbl-edit" type="button" class="px-1.5 py-0.5 rounded bg-white/75 border border-[#6b7b66]">Sửa hàm</button>
+                      <button id="casio-tbl-graph-btn" type="button" class="px-1.5 py-0.5 rounded bg-white/75 border border-[#6b7b66]" title="Vẽ đồ thị f(x), g(x) ngay trên LCD">📈 Đồ thị</button>
+                      <button id="casio-tbl-bbt-btn" type="button" class="px-1.5 py-0.5 rounded bg-white/75 border border-[#6b7b66]" title="Lập Bảng Biến Thiên (dấu f'(x), cực trị, Max/Min)">📊 BBT</button>
                       <button id="casio-tbl-run" type="button" class="px-1.5 py-0.5 rounded bg-[#0f172a] text-[#d6e2d2]">Lập bảng</button>
                     </div>
                   </div>
@@ -3842,6 +3942,8 @@
                     <div id="casio-tbl-range-grid" class="grid grid-cols-3 gap-1"></div>
                   </div>
                   <div id="casio-tbl-out" class="hidden max-h-24 overflow-y-auto bg-white/55 rounded border border-[#6b7b66] text-[9.5px]"></div>
+                  <div id="casio-tbl-graph" class="hidden bg-white/65 rounded border border-[#6b7b66] p-1"></div>
+                  <div id="casio-tbl-bbt" class="hidden max-h-28 overflow-auto bg-white/70 rounded border border-[#6b7b66] p-1 text-[8.5px]"></div>
                 </div>
 
                 <!-- SCREEN 9: EQUATION / FUNC (Authentic Key-Driven Simul 2-4 & Poly 2-4 + Extrema) -->
@@ -16182,6 +16284,38 @@ ${JSON.stringify(payload, null, 2)}`;
           return s;
         }
 
+        function nodesToLatex(nodes) {
+          let s = '';
+          for (const n of nodes) {
+            if (n.type === 'tok') {
+              const v = n.val;
+              if (v === 'π') s += '\\pi ';
+              else if (v === '×' || v === '*') s += ' \\times ';
+              else if (v === '÷') s += ' \\div ';
+              else if (v === '−') s += '-';
+              else if (v === '≤') s += ' \\le ';
+              else if (v === '≥') s += ' \\ge ';
+              else if (v === '≠') s += ' \\ne ';
+              else if (v === 'sin(') s += '\\sin(';
+              else if (v === 'cos(') s += '\\cos(';
+              else if (v === 'tan(') s += '\\tan(';
+              else if (v === 'ln(') s += '\\ln(';
+              else if (v === 'log(') s += '\\log(';
+              else s += v;
+            } else if (n.type === 'frac') s += `\\frac{${nodesToLatex(n.num) || '\\square'}}{${nodesToLatex(n.den) || '\\square'}}`;
+            else if (n.type === 'sqrt') s += `\\sqrt{${nodesToLatex(n.body) || '\\square'}}`;
+            else if (n.type === 'nroot') s += `\\sqrt[${nodesToLatex(n.idx) || 'n'}]{${nodesToLatex(n.body) || '\\square'}}`;
+            else if (n.type === 'pow') s += `^{${nodesToLatex(n.exp) || '\\square'}}`;
+            else if (n.type === 'logb') s += `\\log_{${nodesToLatex(n.base) || 'a'}}{\\left(${nodesToLatex(n.arg) || 'x'}\\right)}`;
+            else if (n.type === 'abs') s += `\\left|${nodesToLatex(n.body) || 'x'}\\right|`;
+            else if (n.type === 'integ') s += `\\int_{${nodesToLatex(n.lo) || 'a'}}^{${nodesToLatex(n.hi) || 'b'}} \\left(${nodesToLatex(n.expr) || 'f(x)'}\\right)\\,dx`;
+            else if (n.type === 'deriv') s += `\\left.\\frac{d}{dx}\\left(${nodesToLatex(n.expr) || 'f(x)'}\\right)\\right|_{x=${nodesToLatex(n.at) || 'a'}}`;
+            else if (n.type === 'sum') s += `\\sum_{x=${nodesToLatex(n.lo) || '1'}}^{${nodesToLatex(n.hi) || 'n'}} \\left(${nodesToLatex(n.expr) || 'f(x)'}\\right)`;
+            else if (n.type === 'prod') s += `\\prod_{x=${nodesToLatex(n.lo) || '1'}}^{${nodesToLatex(n.hi) || 'n'}} \\left(${nodesToLatex(n.expr) || 'f(x)'}\\right)`;
+          }
+          return s.replace(/\s+/g, ' ').trim();
+        }
+
         // ===================================================================
         // B. EXACT 2D TEXTBOOK OUTPUT RENDERER (Fractions, Surds √k, π)
         // ===================================================================
@@ -16215,6 +16349,7 @@ ${JSON.stringify(payload, null, 2)}`;
           vctData: [[1, 2, -1], [2, -1, 3], [1, 0, 2]],
           baseAcc: null, baseOp: null, soundOn: false, keyLog: [],
           statMode: '1var', statRows: [[5, 2], [6, 5], [7, 8], [8, 4], [9, 1], [null, null], [null, null], [null, null], [null, null], [null, null]], statCell: [0, 0],
+          groupRows: [[0, 10, 3], [10, 20, 7], [20, 30, 12], [30, 40, 6], [40, 50, 2], [null, null, null], [null, null, null], [null, null, null]], groupCell: [0, 0], themeIdx: 0,
           distType: 'norm_cd', distParams: [-1, 1, 1, 0], distCell: 0,
           tblRange: [-2, 2, 0.5], tblCell: -1, // -1=editing f(x)/g(x), 0..2=Start/End/Step
           eqTab: 'poly', eqSize: 2, eqCell: 0,
@@ -16511,6 +16646,21 @@ ${JSON.stringify(payload, null, 2)}`;
             let acc = 1;
             for (let k = a; k <= b; k++) { const r = evalWithScope(args[0], { ...extraVars, x: k }); if (!r.ok) return NaN; acc *= r.value; }
             return acc;
+          });
+          if (expr === null) return { ok: false, value: null, text: 'Math ERROR' };
+          expr = replaceMacro(expr, 'lim', (args) => {
+            if (args.length !== 2) return NaN;
+            const xR = evalWithScope(args[1], extraVars);
+            if (!xR.ok) return NaN;
+            const x0 = xR.value;
+            const f = (xv) => { const r = evalWithScope(args[0], { ...extraVars, x: xv }); return r.ok ? r.value : NaN; };
+            if (Math.abs(x0) >= 1e5) return f(x0);
+            const h = 1e-6;
+            const L = f(x0 - h), R = f(x0 + h);
+            if (Number.isFinite(L) && Number.isFinite(R) && Math.abs(L - R) < 1e-2 * (1 + Math.abs(L))) return (L + R) / 2;
+            if (Number.isFinite(R)) return R;
+            if (Number.isFinite(L)) return L;
+            return NaN;
           });
           if (expr === null) return { ok: false, value: null, text: 'Math ERROR' };
 
@@ -16887,6 +17037,31 @@ ${JSON.stringify(payload, null, 2)}`;
 
         function renderStatScreen() {
           const grid = $('casio-stat-grid'); if (!grid) return;
+          if (casioState.statMode === 'group') {
+            const filledG = casioState.groupRows.filter((r) => r[0] !== null && r[1] !== null && r[2] !== null).length;
+            if ($('casio-stat-hdr')) $('casio-stat-hdr').textContent = `6:GHÉP NHÓM (${filledG}/${casioState.groupRows.length})`;
+            grid.innerHTML = `<div class="sticky top-0 z-10 bg-[#c8d5c4] grid grid-cols-12 gap-1 text-[8px] font-black px-0.5 py-0.5 border-b border-[#6b7b66]"><span class="col-span-1">#</span><span class="col-span-4 text-right">Đầu a</span><span class="col-span-4 text-right">Cuối b</span><span class="col-span-3 text-right">Tần số n</span></div>` +
+              casioState.groupRows.map((row, ri) => `
+                <div class="grid grid-cols-12 gap-1 items-center">
+                  <span class="col-span-1 text-[8px] font-bold">${ri + 1}</span>
+                  ${[0, 1, 2].map((ci) => {
+                    const spanCls = ci === 2 ? 'col-span-3' : 'col-span-4';
+                    const act = casioState.groupCell[0] === ri && casioState.groupCell[1] === ci;
+                    const val = act && casioState.cellEditing ? casioState.cellBuf : (row[ci] === null || row[ci] === undefined ? '' : formatCasioNum(row[ci]));
+                    return `<div data-gcell="${ri},${ci}" class="${spanCls} c2d-cell min-h-[18px] ${act ? 'c2d-cell-active' : ''}">${val === '' ? '&nbsp;' : escapeHtml(val)}</div>`;
+                  }).join('')}
+                </div>`).join('');
+            grid.querySelectorAll('[data-gcell]').forEach((el) => {
+              el.addEventListener('click', () => {
+                commitCellEdit();
+                casioState.groupCell = el.dataset.gcell.split(',').map(Number);
+                renderStatScreen();
+              });
+            });
+            const activeEl = grid.querySelector('.c2d-cell-active');
+            if (activeEl && activeEl.scrollIntoView) activeEl.scrollIntoView({ block: 'nearest' });
+            return;
+          }
           const col2 = casioState.statMode === '1var' ? 'Freq' : 'y';
           const filledCount = casioState.statRows.filter((r) => r[0] !== null && Number.isFinite(r[0])).length;
           if ($('casio-stat-hdr')) $('casio-stat-hdr').textContent = `6:STAT (${filledCount}/${casioState.statRows.length})`;
@@ -16919,7 +17094,8 @@ ${JSON.stringify(payload, null, 2)}`;
             binom_pd: { title: '7:Binomial PD P(X=k)', labels: ['k', 'n', 'p (0..1)'] },
             binom_cd: { title: '7:Binomial CD P(X≤k)', labels: ['k', 'n', 'p (0..1)'] },
             pois_pd: { title: '7:Poisson PD P(X=k)', labels: ['k', 'λ'] },
-            pois_cd: { title: '7:Poisson CD P(X≤k)', labels: ['k', 'λ'] }
+            pois_cd: { title: '7:Poisson CD P(X≤k)', labels: ['k', 'λ'] },
+            bayes: { title: '7:Bayes P(B) & P(A|B)', labels: ['P(A)', 'P(B|A)', 'P(B|Ā)'] }
           };
           const d = defs[casioState.distType] || defs.norm_cd;
           if ($('casio-dist-hdr')) $('casio-dist-hdr').textContent = d.title;
@@ -17096,10 +17272,15 @@ ${JSON.stringify(payload, null, 2)}`;
           if (casioState.mode === '4') casioState.matData[casioState.matWhich][casioState.matCell[0]][casioState.matCell[1]] = num;
           else if (casioState.mode === '5') casioState.vctData[casioState.vctCell[0]][casioState.vctCell[1]] = num;
           else if (casioState.mode === '6') {
-            const [ri, ci] = casioState.statCell;
-            casioState.statRows[ri][ci] = num;
-            if (ci === 0 && casioState.statMode === '1var' && casioState.statRows[ri][1] === null) {
-              casioState.statRows[ri][1] = 1;
+            if (casioState.statMode === 'group') {
+              const [ri, ci] = casioState.groupCell;
+              casioState.groupRows[ri][ci] = num;
+            } else {
+              const [ri, ci] = casioState.statCell;
+              casioState.statRows[ri][ci] = num;
+              if (ci === 0 && casioState.statMode === '1var' && casioState.statRows[ri][1] === null) {
+                casioState.statRows[ri][1] = 1;
+              }
             }
           }
           else if (casioState.mode === '7') casioState.distParams[casioState.distCell] = num;
@@ -17129,7 +17310,17 @@ ${JSON.stringify(payload, null, 2)}`;
           } else if (casioState.mode === '7') {
             calcDist(); renderDistScreen();
           } else if (casioState.mode === '6') {
-            if (wasEditing) {
+            if (casioState.statMode === 'group') {
+              if (wasEditing) {
+                if (casioState.groupCell[1] < 2) casioState.groupCell[1]++;
+                else {
+                  if (casioState.groupCell[0] >= casioState.groupRows.length - 1 && casioState.groupRows.length < 40) {
+                    casioState.groupRows.push([null, null, null]);
+                  }
+                  if (casioState.groupCell[0] < casioState.groupRows.length - 1) casioState.groupCell = [casioState.groupCell[0] + 1, 0];
+                }
+              }
+            } else if (wasEditing) {
               if (casioState.statCell[1] === 0) casioState.statCell[1] = 1;
               else {
                 if (casioState.statCell[0] >= casioState.statRows.length - 1 && casioState.statRows.length < 80) {
@@ -17236,11 +17427,102 @@ ${JSON.stringify(payload, null, 2)}`;
             const mixed = Math.abs(cr[0]*C[0] + cr[1]*C[1] + cr[2]*C[2]);
             casioState.ans = mixed / 6;
             out.textContent = `|[A,B]·C| = ${formatCasioNum(mixed)} | V tứ diện = ${toFractionText(mixed / 6) || formatCasioNum(mixed / 6)}`;
+          } else if (op === 'area_abc' || op === 'plane_abc' || op === 'dist_c_ab') {
+            const C = dim === 2 ? [casioState.vctData[2][0], casioState.vctData[2][1], 0] : casioState.vctData[2].slice(0, 3);
+            const AB = [B[0] - A[0], B[1] - A[1], B[2] - A[2]];
+            const AC = [C[0] - A[0], C[1] - A[1], C[2] - A[2]];
+            const nV = [AB[1]*AC[2] - AB[2]*AC[1], AB[2]*AC[0] - AB[0]*AC[2], AB[0]*AC[1] - AB[1]*AC[0]];
+            const nSq = nV[0]*nV[0] + nV[1]*nV[1] + nV[2]*nV[2];
+            const nLen = Math.sqrt(nSq);
+            if (op === 'area_abc') {
+              const S = nLen / 2;
+              casioState.ans = S;
+              const isIntSq = Math.abs(nSq - Math.round(nSq)) < 1e-7 && Math.round(nSq) > 0;
+              const exactS = isIntSq && !Number.isInteger(nLen) ? `√${Math.round(nSq)}/2 ≈ ` : '';
+              out.textContent = `S△ABC = ${exactS}${formatCasioNum(S)}`;
+            } else if (op === 'plane_abc') {
+              if (nLen < 1e-11) { out.textContent = 'A, B, C thẳng hàng (không xác định mp)!'; return; }
+              let [a, b, c] = nV;
+              let d = -(a*A[0] + b*A[1] + c*A[2]);
+              // Normalize to clean integer coefficients when possible
+              const allInt = [a, b, c, d].every((v) => Math.abs(v - Math.round(v)) < 1e-7);
+              if (allInt) {
+                let ia = Math.round(a), ib = Math.round(b), ic = Math.round(c), id = Math.round(d);
+                const g = casioGcd(casioGcd(Math.abs(ia), Math.abs(ib)), casioGcd(Math.abs(ic), Math.abs(id))) || 1;
+                ia /= g; ib /= g; ic /= g; id /= g;
+                const firstNz = ia !== 0 ? ia : (ib !== 0 ? ib : ic);
+                if (firstNz < 0) { ia = -ia; ib = -ib; ic = -ic; id = -id; }
+                a = ia; b = ib; c = ic; d = id;
+              }
+              const terms = [];
+              const pushT = (coef, sym) => {
+                if (Math.abs(coef) < 1e-10) return;
+                const sign = coef < 0 ? '−' : (terms.length ? '+' : '');
+                const av = Math.abs(coef);
+                const cStr = (sym && Math.abs(av - 1) < 1e-10) ? '' : formatCasioNum(av);
+                terms.push(`${sign}${cStr}${sym}`);
+              };
+              pushT(a, 'x'); pushT(b, 'y'); pushT(c, 'z'); pushT(d, '');
+              const dO = Math.abs(d) / Math.hypot(a, b, c);
+              casioState.ans = dO;
+              out.textContent = `(ABC): ${terms.join(' ')} = 0 | d(O,(ABC))=${formatCasioNum(dO)}`;
+            } else if (op === 'dist_c_ab') {
+              const abLen = Math.hypot(...AB);
+              if (abLen < 1e-12) { out.textContent = 'Math ERROR (A ≡ B)'; return; }
+              const dist = nLen / abLen;
+              casioState.ans = dist;
+              out.textContent = `d(C, AB) = |[AB,AC]|/|AB| = ${formatCasioNum(dist)}`;
+            }
           }
         }
 
+        function computeGroupedStatsKNTT(gRows) {
+          const valid = gRows.filter((r) => r[0] !== null && r[1] !== null && r[2] !== null && r[1] > r[0] && r[2] >= 0);
+          if (!valid.length) return null;
+          let n = 0, sumCN = 0, sumC2N = 0;
+          for (const [a, b, f] of valid) {
+            const c = (a + b) / 2;
+            n += f; sumCN += c * f; sumC2N += c * c * f;
+          }
+          if (n <= 0) return null;
+          const mean = sumCN / n;
+          const varPop = Math.max(0, sumC2N / n - mean * mean);
+          const sdPop = Math.sqrt(varPop);
+          const varSam = n > 1 ? varPop * n / (n - 1) : NaN;
+          const sdSam = Math.sqrt(varSam);
+          const quantile = (p) => {
+            const target = p * n;
+            let cf = 0;
+            for (const [a, b, f] of valid) {
+              if (cf + f >= target && f > 0) {
+                return a + ((target - cf) / f) * (b - a);
+              }
+              cf += f;
+            }
+            return valid[valid.length - 1][1];
+          };
+          const q1 = quantile(0.25), me = quantile(0.5), q3 = quantile(0.75);
+          // Mode Mo = u_m + ((n_m - n_{m-1}) / ((n_m - n_{m-1}) + (n_m - n_{m+1}))) * (u_{m+1} - u_m)
+          let mIdx = 0;
+          for (let i = 1; i < valid.length; i++) if (valid[i][2] > valid[mIdx][2]) mIdx = i;
+          const [um, um1, nm] = valid[mIdx];
+          const nPrev = mIdx > 0 ? valid[mIdx - 1][2] : 0;
+          const nNext = mIdx < valid.length - 1 ? valid[mIdx + 1][2] : 0;
+          const d1 = nm - nPrev, d2 = nm - nNext;
+          const mo = (d1 + d2) > 0 ? um + (d1 / (d1 + d2)) * (um1 - um) : (um + um1) / 2;
+          const R = valid[valid.length - 1][1] - valid[0][0];
+          return { n, mean, varPop, sdPop, varSam, sdSam, q1, me, q3, iqr: q3 - q1, mo, R };
+        }
         function calcStats() {
           commitCellEdit();
+          if (casioState.statMode === 'group') {
+            const out = $('casio-stat-out');
+            const g = computeGroupedStatsKNTT(casioState.groupRows);
+            if (!g) { if (out) out.textContent = 'Nhập [a; b) với b > a và tần số n ≥ 0!'; return; }
+            casioState.ans = g.mean;
+            if (out) out.innerHTML = `n=${formatCasioNum(g.n)} | x̄=${formatCasioNum(g.mean)} | M₀=${formatCasioNum(g.mo)} | R=${formatCasioNum(g.R)}<br/>s²(tổng thể)=${formatCasioNum(g.varPop)} | s=${formatCasioNum(g.sdPop)} | ŝ=${formatCasioNum(g.sdSam)}<br/>Q₁=${formatCasioNum(g.q1)} | Mₑ=${formatCasioNum(g.me)} | Q₃=${formatCasioNum(g.q3)} | ΔQ=${formatCasioNum(g.iqr)}`;
+            return;
+          }
           const rows = casioState.statRows.filter((r) => r[0] !== null && Number.isFinite(r[0]));
           const out = $('casio-stat-out'); if (!out || !rows.length) { if (out) out.textContent = 'Nhập ít nhất 1 giá trị x rồi bấm KQ!'; return; }
           if (casioState.statMode === '1var') {
@@ -17297,6 +17579,22 @@ ${JSON.stringify(payload, null, 2)}`;
           else if (t === 'binom_cd') { const kM = Math.round(p1), n = Math.round(p2); if (kM >= 0 && n >= 0 && p3 >= 0 && p3 <= 1) { ans = 0; for (let k = 0; k <= Math.min(kM, n); k++) ans += combInt(n, k) * Math.pow(p3, k) * Math.pow(1 - p3, n - k); } }
           else if (t === 'pois_pd') { const k = Math.round(p1); if (k >= 0 && p2 > 0) ans = Math.pow(p2, k) * Math.exp(-p2) / factorialInt(k); }
           else if (t === 'pois_cd') { const kM = Math.round(p1); if (kM >= 0 && p2 > 0) { ans = 0; for (let k = 0; k <= kM; k++) ans += Math.pow(p2, k) * Math.exp(-p2) / factorialInt(k); } }
+          else if (t === 'bayes') {
+            if (p1 >= 0 && p1 <= 1 && p2 >= 0 && p2 <= 1 && p3 >= 0 && p3 <= 1) {
+              const pB = p1 * p2 + (1 - p1) * p3;
+              const pAgB = pB > 1e-15 ? (p1 * p2) / pB : NaN;
+              const pNotAgB = Number.isFinite(pAgB) ? 1 - pAgB : NaN;
+              if (Number.isFinite(pAgB)) casioState.ans = pAgB;
+              if ($('casio-dist-out')) {
+                const frB = toFractionText(pB);
+                const frAB = Number.isFinite(pAgB) ? toFractionText(pAgB) : '';
+                $('casio-dist-out').innerHTML = Number.isFinite(pAgB)
+                  ? `<div class="text-[9.5px] leading-snug text-left">P(B) = <b>${frB ? frB + ' ≈ ' : ''}${formatCasioNum(pB)}</b><br/>P(A|B) = <b>${frAB ? frAB + ' ≈ ' : ''}${formatCasioNum(pAgB)}</b> | P(Ā|B)=${formatCasioNum(pNotAgB)}</div>`
+                  : 'Math ERROR (P(B)=0)';
+              }
+              return;
+            }
+          }
           if (Number.isFinite(ans)) casioState.ans = ans;
           if ($('casio-dist-out')) $('casio-dist-out').textContent = Number.isFinite(ans) ? `P = ${formatCasioNum(ans)}` : 'Math ERROR';
         }
@@ -17462,6 +17760,7 @@ ${JSON.stringify(payload, null, 2)}`;
             { label: 'sinh⁻¹(', sub: 'Arcsinh', action: () => { edInsertTok(ed, 'asinh('); renderActiveScreen(); } },
             { label: 'cosh⁻¹(', sub: 'Arccosh', action: () => { edInsertTok(ed, 'acosh('); renderActiveScreen(); } },
             { label: 'tanh⁻¹(', sub: 'Arctanh', action: () => { edInsertTok(ed, 'atanh('); renderActiveScreen(); } },
+            { label: 'lim(f(x), x₀)', sub: 'Giới hạn hàm số (VD: lim(sin(x)/x,0))', action: () => { edInsertTok(ed, 'lim('); renderActiveScreen(); } },
             { label: 'Xem bộ nhớ biến (RCL)', sub: 'A–F, x, y, z, M', action: () => openRecallMenu() }
           ]);
         }
@@ -17524,12 +17823,16 @@ ${JSON.stringify(payload, null, 2)}`;
             const target = eqP.length === 2 ? `(${eqP[0]})-(${eqP[1]})` : raw;
             let x = val;
             const f = (xv) => { const r = evalWithScope(target, { x: xv }); return r.ok ? r.value : NaN; };
-            for (let it = 0; it < 80; it++) {
+            for (let it = 0; it < 90; it++) {
               const fx = f(x), dfx = (f(x + 1e-6) - f(x - 1e-6)) / 2e-6;
               if (!Number.isFinite(fx) || !Number.isFinite(dfx) || Math.abs(dfx) < 1e-13) break;
-              const nx = x - fx / dfx;
-              if (Math.abs(nx - x) < 1e-10) { x = nx; break; }
-              x = nx;
+              let step = fx / dfx, lam = 1;
+              while (lam > 1e-4) {
+                const cand = x - lam * step, fc = f(cand);
+                if (Number.isFinite(fc) && Math.abs(fc) <= Math.abs(fx) * 1.05) { x = cand; break; }
+                lam *= 0.5;
+              }
+              if (Math.abs(lam * step) < 1e-10 || Math.abs(f(x)) < 1e-11) break;
             }
             const chk = f(x);
             if (Number.isFinite(x) && Math.abs(chk) < 1e-4) {
@@ -17592,6 +17895,7 @@ ${JSON.stringify(payload, null, 2)}`;
             return `<span class="px-1.5 py-0.5 rounded ${cls} shrink-0">${escapeHtml(k.label)}</span>`;
           }).join('');
           box.scrollLeft = box.scrollWidth;
+          if (typeof syncProjectorLCD === 'function') syncProjectorLCD();
         }
         $('btn-calc-keylog')?.addEventListener('click', () => {
           const bar = $('casio-keylog-bar');
@@ -17606,6 +17910,141 @@ ${JSON.stringify(payload, null, 2)}`;
           casioState.soundOn = !casioState.soundOn;
           if ($('btn-calc-sound')) $('btn-calc-sound').textContent = casioState.soundOn ? '🔊' : '🔇';
           if (casioState.soundOn) playKeyClick();
+        });
+        const CASIO_THEMES = [
+          { name: 'Hồng Casio', cls: 'from-[#f46b9e] via-[#ee5d93] to-[#e44d86]' },
+          { name: 'Đen Classic', cls: 'from-[#3f3f46] via-[#27272a] to-[#18181b]' },
+          { name: 'Xanh Sky', cls: 'from-[#38bdf8] via-[#0ea5e9] to-[#0284c7]' },
+          { name: 'Trắng Ngọc', cls: 'from-[#f1f5f9] via-[#e2e8f0] to-[#cbd5e1]' }
+        ];
+        function applyCasioTheme(idx) {
+          casioState.themeIdx = ((idx % CASIO_THEMES.length) + CASIO_THEMES.length) % CASIO_THEMES.length;
+          const bezel = $('casio-shell-bezel');
+          if (bezel) {
+            bezel.className = `p-1.5 bg-gradient-to-b ${CASIO_THEMES[casioState.themeIdx].cls} overflow-y-auto overscroll-contain flex-1 min-h-0 transition-colors duration-200`;
+          }
+          try { localStorage.setItem('casio580_theme_idx', String(casioState.themeIdx)); } catch (e) {}
+        }
+        try {
+          const savedT = Number(localStorage.getItem('casio580_theme_idx'));
+          if (Number.isInteger(savedT) && savedT >= 0 && savedT < CASIO_THEMES.length) applyCasioTheme(savedT);
+        } catch (e) {}
+        $('btn-calc-theme')?.addEventListener('click', () => {
+          applyCasioTheme(casioState.themeIdx + 1);
+          showToast(`Vỏ máy Casio 580: ${CASIO_THEMES[casioState.themeIdx].name}`, 'info');
+        });
+
+        // Copy 2D Expression + Result as Clean LaTeX
+        function copyCasioLatex() {
+          let edKey = 'main';
+          if (casioState.mode === '8') edKey = 'tblFx';
+          const exprLatex = nodesToLatex(casioState.editors[edKey]?.root || []);
+          const resTxt = String($('casio-2d-out')?.innerText || '').trim();
+          const full = exprLatex
+            ? (casioState.mode === '8' ? `f(x) = ${exprLatex}` : (resTxt && !resTxt.includes('ERROR') ? `${exprLatex} = ${resTxt}` : exprLatex))
+            : resTxt;
+          if (full) {
+            copyToClipboard(full);
+            showToast('Đã sao chép LaTeX chuẩn!', 'success');
+          } else {
+            showToast('Chưa có công thức để sao chép LaTeX!', 'info');
+          }
+        }
+        $('btn-calc-latex')?.addEventListener('click', copyCasioLatex);
+        $('btn-proj-latex')?.addEventListener('click', copyCasioLatex);
+
+        // Dual LCD Classroom Projector Sync (MutationObserver + Keypress Trail + PNG Snapshot)
+        function syncProjectorLCD() {
+          const pop = $('casio-projector-pop');
+          const src = $('casio-lcd-viewport');
+          const dst = $('casio-proj-lcd-mirror');
+          if (!pop || pop.classList.contains('hidden') || !src || !dst) return;
+          // Strip id attributes to prevent duplicate DOM IDs
+          dst.innerHTML = src.innerHTML.replace(/\sid="[^"]*"/g, '');
+          const pKeyBox = $('casio-proj-keylog');
+          if (pKeyBox) {
+            pKeyBox.innerHTML = casioState.keyLog.length
+              ? casioState.keyLog.map((k) => {
+                  const cls = k.kind === 'shift' ? 'bg-amber-400 text-slate-950' : (k.kind === 'alpha' ? 'bg-pink-500 text-white' : (k.kind === 'eq' ? 'bg-emerald-500 text-white' : 'bg-white/15 text-white'));
+                  return `<span class="px-2 py-0.5 rounded-md ${cls} shrink-0">${escapeHtml(k.label)}</span>`;
+                }).join('')
+              : '<span class="text-slate-500 text-[10px] font-normal italic">Chưa bấm phím nào...</span>';
+            pKeyBox.scrollLeft = pKeyBox.scrollWidth;
+          }
+        }
+        const lcdSrcEl = $('casio-lcd-viewport');
+        if (lcdSrcEl && typeof MutationObserver !== 'undefined') {
+          const lcdObs = new MutationObserver(() => syncProjectorLCD());
+          lcdObs.observe(lcdSrcEl, { childList: true, subtree: true, characterData: true, attributes: true });
+        }
+        $('btn-calc-projector')?.addEventListener('click', () => {
+          const pop = $('casio-projector-pop'); if (!pop) return;
+          const opening = pop.classList.toggle('hidden') === false;
+          $('btn-calc-projector')?.classList.toggle('bg-emerald-500', opening);
+          if (opening) {
+            syncProjectorLCD();
+            showToast('Đã bật Màn hình đôi trình chiếu lớp học!', 'info');
+          }
+        });
+        $('btn-proj-close')?.addEventListener('click', () => {
+          $('casio-projector-pop')?.classList.add('hidden');
+          $('btn-calc-projector')?.classList.remove('bg-emerald-500');
+        });
+        let projScaleBig = false;
+        $('btn-proj-scale')?.addEventListener('click', () => {
+          projScaleBig = !projScaleBig;
+          const dst = $('casio-proj-lcd-mirror');
+          const pop = $('casio-projector-pop');
+          if (dst) dst.style.zoom = projScaleBig ? '1.75' : '1.4';
+          if (pop) pop.style.width = projScaleBig ? '600px' : '480px';
+          if ($('btn-proj-scale')) $('btn-proj-scale').textContent = projScaleBig ? '1.75×' : '1.4×';
+        });
+        // Draggable Projector Window
+        (() => {
+          const pop = $('casio-projector-pop');
+          const hdr = $('casio-proj-drag');
+          if (!pop || !hdr) return;
+          let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+          hdr.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('button')) return;
+            dragging = true;
+            const r = pop.getBoundingClientRect();
+            sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top;
+            hdr.setPointerCapture?.(e.pointerId);
+          });
+          hdr.addEventListener('pointermove', (e) => {
+            if (!dragging) return;
+            const nx = Math.max(8, Math.min(window.innerWidth - pop.offsetWidth - 8, ox + (e.clientX - sx)));
+            const ny = Math.max(8, Math.min(window.innerHeight - 60, oy + (e.clientY - sy)));
+            pop.style.left = nx + 'px'; pop.style.top = ny + 'px';
+          });
+          hdr.addEventListener('pointerup', () => { dragging = false; });
+        })();
+        // Snapshot LCD to PNG
+        $('btn-proj-snap')?.addEventListener('click', () => {
+          const src = $('casio-lcd-viewport'); if (!src) return;
+          const W = 680, H = 260;
+          const exprTxt = serializeNodes(casioState.editors.main?.root || []) || ($('casio-tbl-hdr')?.textContent || 'Casio fx-580VN X');
+          const outTxt = String($('casio-2d-out')?.innerText || $('casio-vct-out')?.textContent || $('casio-stat-out')?.innerText || '').trim();
+          const canvas = document.createElement('canvas');
+          canvas.width = W; canvas.height = H;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#cfdccb'; ctx.fillRect(14, 42, W - 28, H - 56);
+          ctx.strokeStyle = '#0a0a0c'; ctx.lineWidth = 4; ctx.strokeRect(14, 42, W - 28, H - 56);
+          ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 16px system-ui, sans-serif';
+          ctx.fillText('TRẦN ĐẠI TOÀN fx-580VN X  •  Natural-V.P.A.M', 18, 28);
+          ctx.fillStyle = '#0f172a'; ctx.font = 'bold 26px ui-monospace, monospace';
+          const lines = (src.innerText || (exprTxt + '\n' + outTxt)).split('\n').filter(Boolean).slice(0, 5);
+          lines.forEach((ln, idx) => {
+            ctx.font = idx === lines.length - 1 ? 'bold 28px ui-monospace, monospace' : 'bold 20px ui-monospace, monospace';
+            ctx.fillText(ln.slice(0, 48), 28, 82 + idx * 36);
+          });
+          const a = document.createElement('a');
+          a.href = canvas.toDataURL('image/png');
+          a.download = `casio580_lcd_${Date.now()}.png`;
+          a.click();
+          showToast('Đã lưu ảnh màn hình LCD (PNG)!', 'success');
         });
 
         // Base-N arithmetic & bitwise operations (+ - * AND OR XOR NOT)
@@ -17712,15 +18151,26 @@ ${JSON.stringify(payload, null, 2)}`;
         }));
         $('casio-stat-addrow')?.addEventListener('click', () => {
           commitCellEdit();
-          const add = Math.min(5, 80 - casioState.statRows.length);
-          for (let i = 0; i < add; i++) casioState.statRows.push([null, null]);
-          if (add > 0) casioState.statCell = [casioState.statRows.length - add, 0];
+          if (casioState.statMode === 'group') {
+            const add = Math.min(5, 40 - casioState.groupRows.length);
+            for (let i = 0; i < add; i++) casioState.groupRows.push([null, null, null]);
+            if (add > 0) casioState.groupCell = [casioState.groupRows.length - add, 0];
+          } else {
+            const add = Math.min(5, 80 - casioState.statRows.length);
+            for (let i = 0; i < add; i++) casioState.statRows.push([null, null]);
+            if (add > 0) casioState.statCell = [casioState.statRows.length - add, 0];
+          }
           renderStatScreen();
         });
         $('casio-stat-clear')?.addEventListener('click', () => {
           casioState.cellEditing = false; casioState.cellBuf = '';
-          casioState.statRows = Array.from({ length: 10 }, () => [null, null]);
-          casioState.statCell = [0, 0];
+          if (casioState.statMode === 'group') {
+            casioState.groupRows = Array.from({ length: 8 }, () => [null, null, null]);
+            casioState.groupCell = [0, 0];
+          } else {
+            casioState.statRows = Array.from({ length: 10 }, () => [null, null]);
+            casioState.statCell = [0, 0];
+          }
           if ($('casio-stat-out')) $('casio-stat-out').textContent = 'Đã xóa bảng — nhập dữ liệu mới rồi bấm =';
           renderStatScreen();
         });
@@ -17733,13 +18183,176 @@ ${JSON.stringify(payload, null, 2)}`;
             { label: 'Binomial PD: P(X = k)', sub: 'Nhị thức', action: () => { casioState.distType = 'binom_pd'; casioState.distParams = [3, 10, 0.5, 0]; casioState.distCell = 0; renderDistScreen(); calcDist(); } },
             { label: 'Binomial CD: P(X ≤ k)', sub: 'Nhị thức tích lũy', action: () => { casioState.distType = 'binom_cd'; casioState.distParams = [3, 10, 0.5, 0]; casioState.distCell = 0; renderDistScreen(); calcDist(); } },
             { label: 'Poisson PD: P(X = k)', sub: 'Poisson', action: () => { casioState.distType = 'pois_pd'; casioState.distParams = [2, 3, 0, 0]; casioState.distCell = 0; renderDistScreen(); calcDist(); } },
-            { label: 'Poisson CD: P(X ≤ k)', sub: 'Poisson tích lũy', action: () => { casioState.distType = 'pois_cd'; casioState.distParams = [2, 3, 0, 0]; casioState.distCell = 0; renderDistScreen(); calcDist(); } }
+            { label: 'Poisson CD: P(X ≤ k)', sub: 'Poisson tích lũy', action: () => { casioState.distType = 'pois_cd'; casioState.distParams = [2, 3, 0, 0]; casioState.distCell = 0; renderDistScreen(); calcDist(); } },
+            { label: 'Bayes: P(B) & P(A|B)', sub: 'Toán 12 KNTT', action: () => { casioState.distType = 'bayes'; casioState.distParams = [0.3, 0.8, 0.2, 0]; casioState.distCell = 0; renderDistScreen(); calcDist(); } }
           ]);
         });
         $('casio-tbl-fx-2d')?.addEventListener('click', () => { casioState.activeEditorKey = 'tblFx'; casioState.tblCell = -1; renderTableScreen(); });
         $('casio-tbl-gx-2d')?.addEventListener('click', () => { casioState.activeEditorKey = 'tblGx'; casioState.tblCell = -1; renderTableScreen(); });
-        $('casio-tbl-edit')?.addEventListener('click', () => { $('casio-tbl-inputs')?.classList.remove('hidden'); $('casio-tbl-out')?.classList.add('hidden'); renderTableScreen(); });
-        $('casio-tbl-run')?.addEventListener('click', buildTable);
+        $('casio-tbl-edit')?.addEventListener('click', () => {
+          $('casio-tbl-inputs')?.classList.remove('hidden');
+          $('casio-tbl-out')?.classList.add('hidden');
+          $('casio-tbl-graph')?.classList.add('hidden');
+          $('casio-tbl-bbt')?.classList.add('hidden');
+          renderTableScreen();
+        });
+
+        function analyzeVariationTable(fx, start, end) {
+          const N = 240;
+          const hStep = (end - start) / N;
+          const dh = Math.max(1e-5, (end - start) * 1e-5);
+          const evalF = (x) => { const r = evalWithScope(fx, { x }); return (r.ok && Math.abs(r.value) < 1e7) ? r.value : NaN; };
+          const evalD = (x) => {
+            const y1 = evalF(x + dh), y0 = evalF(x - dh);
+            return (Number.isFinite(y1) && Number.isFinite(y0)) ? (y1 - y0) / (2 * dh) : NaN;
+          };
+          const crits = [];
+          let prevX = start, prevD = evalD(start);
+          for (let i = 1; i <= N; i++) {
+            const curX = start + i * hStep;
+            const curD = evalD(curX);
+            if (Number.isFinite(prevD) && Number.isFinite(curD)) {
+              if (prevD === 0 || (prevD * curD < 0)) {
+                let lo = prevX, hi = curX, dLo = prevD;
+                for (let it = 0; it < 28; it++) {
+                  const mid = (lo + hi) / 2;
+                  const dM = evalD(mid);
+                  if (!Number.isFinite(dM)) break;
+                  if (dLo * dM <= 0) { hi = mid; } else { lo = mid; dLo = dM; }
+                }
+                const xr = (lo + hi) / 2;
+                const yr = evalF(xr);
+                const dL = evalD(xr - hStep * 0.25), dR = evalD(xr + hStep * 0.25);
+                if (Number.isFinite(yr) && Math.abs(yr) < 1e5 && Number.isFinite(dL) && Number.isFinite(dR) && Math.abs(dL) < 1e4 && Math.abs(dR) < 1e4) {
+                  if (!crits.length || Math.abs(xr - crits[crits.length - 1].x) > hStep * 1.2) {
+                    const kind = (dL > 0 && dR < 0) ? 'CĐ' : ((dL < 0 && dR > 0) ? 'CT' : 'Uốn');
+                    crits.push({ x: xr, y: yr, kind });
+                  }
+                }
+              }
+            }
+            prevX = curX; prevD = curD;
+          }
+          // Build nodes: [start, ...crits, end]
+          const nodes = [{ x: start, y: evalF(start), kind: 'end' }, ...crits, { x: end, y: evalF(end), kind: 'end' }];
+          const segs = [];
+          for (let i = 0; i < nodes.length - 1; i++) {
+            const xm = (nodes[i].x + nodes[i + 1].x) / 2;
+            const dm = evalD(xm);
+            segs.push(!Number.isFinite(dm) ? '||' : (dm > 1e-7 ? '+' : (dm < -1e-7 ? '−' : '0')));
+          }
+          let maxVal = -Infinity, maxAt = NaN, minVal = Infinity, minAt = NaN;
+          for (const nd of nodes) {
+            if (Number.isFinite(nd.y)) {
+              if (nd.y > maxVal) { maxVal = nd.y; maxAt = nd.x; }
+              if (nd.y < minVal) { minVal = nd.y; minAt = nd.x; }
+            }
+          }
+          return { nodes, segs, crits, maxVal, maxAt, minVal, minAt };
+        }
+
+        function buildTableBBT() {
+          commitCellEdit();
+          const fx = serializeNodes(casioState.editors.tblFx.root).trim();
+          const [start, end] = casioState.tblRange;
+          const bBox = $('casio-tbl-bbt'); if (!bBox || !fx || end <= start) { showToast('Nhập f(x) và Start < End!', 'info'); return; }
+          const res = analyzeVariationTable(fx, start, end);
+          const round4 = (v) => Number.isFinite(v) ? formatCasioNum(Math.abs(v) < 1e-7 ? 0 : v) : '∄';
+          // Render 3-row Variation Table (x, f'(x), f(x))
+          let rowX = '<td class="px-1 font-black border-r border-[#6b7b66]">x</td>';
+          let rowD = `<td class="px-1 font-black border-r border-[#6b7b66]">f'(x)</td>`;
+          let rowY = '<td class="px-1 font-black border-r border-[#6b7b66]">f(x)</td>';
+          res.nodes.forEach((nd, idx) => {
+            rowX += `<td class="px-1 text-center font-bold">${round4(nd.x)}</td>`;
+            rowD += `<td class="px-1 text-center font-bold">${idx === 0 || idx === res.nodes.length - 1 ? '' : '0'}</td>`;
+            const badge = nd.kind === 'CĐ' ? '▲' : (nd.kind === 'CT' ? '▼' : '');
+            rowY += `<td class="px-1 text-center font-black">${badge}${round4(nd.y)}</td>`;
+            if (idx < res.segs.length) {
+              const sg = res.segs[idx];
+              const arr = sg === '+' ? '↗' : (sg === '−' ? '↘' : '→');
+              rowX += '<td class="px-1"></td>';
+              rowD += `<td class="px-1 text-center font-black ${sg === '+' ? 'text-emerald-900' : 'text-rose-900'}">${sg}</td>`;
+              rowY += `<td class="px-1 text-center font-black text-[11px]">${arr}</td>`;
+            }
+          });
+          const extSummary = res.crits.filter((c) => c.kind === 'CĐ' || c.kind === 'CT').map((c) => `${c.kind}(${round4(c.x)}; ${round4(c.y)})`).join(' • ') || 'Đơn điệu trên đoạn';
+          bBox.innerHTML = `<table class="w-full border-collapse text-[8.5px]">
+            <tr class="border-b border-[#6b7b66]">${rowX}</tr>
+            <tr class="border-b border-[#6b7b66]">${rowD}</tr>
+            <tr>${rowY}</tr>
+          </table>
+          <div class="mt-1 pt-0.5 border-t border-[#889a82] text-[8px] font-bold flex flex-wrap justify-between gap-1">
+            <span>${escapeHtml(extSummary)}</span>
+            <span>Max=${round4(res.maxVal)} | Min=${round4(res.minVal)}</span>
+          </div>`;
+          $('casio-tbl-inputs')?.classList.add('hidden');
+          $('casio-tbl-out')?.classList.add('hidden');
+          $('casio-tbl-graph')?.classList.add('hidden');
+          bBox.classList.remove('hidden');
+          if ($('casio-tbl-hdr')) $('casio-tbl-hdr').textContent = '8:Bảng Biến Thiên f(x)';
+        }
+        function buildTableGraph() {
+          commitCellEdit();
+          const fx = serializeNodes(casioState.editors.tblFx.root).trim();
+          const gx = serializeNodes(casioState.editors.tblGx.root).trim();
+          const [start, end] = casioState.tblRange;
+          const gBox = $('casio-tbl-graph'); if (!gBox || !fx || end <= start) return;
+          const N = 120, xs = [], fPts = [], gPts = [];
+          let yMin = Infinity, yMax = -Infinity;
+          for (let i = 0; i <= N; i++) {
+            const x = start + (end - start) * i / N;
+            xs.push(x);
+            const r1 = evalWithScope(fx, { x });
+            const y1 = r1.ok && Math.abs(r1.value) < 1e4 ? r1.value : NaN;
+            fPts.push(y1);
+            if (Number.isFinite(y1)) { yMin = Math.min(yMin, y1); yMax = Math.max(yMax, y1); }
+            if (gx) {
+              const r2 = evalWithScope(gx, { x });
+              const y2 = r2.ok && Math.abs(r2.value) < 1e4 ? r2.value : NaN;
+              gPts.push(y2);
+              if (Number.isFinite(y2)) { yMin = Math.min(yMin, y2); yMax = Math.max(yMax, y2); }
+            }
+          }
+          if (!Number.isFinite(yMin) || !Number.isFinite(yMax)) { showToast('Không thể vẽ đồ thị trên khoảng này!', 'info'); return; }
+          if (Math.abs(yMax - yMin) < 1e-6) { yMin -= 1; yMax += 1; }
+          const pad = (yMax - yMin) * 0.12; yMin -= pad; yMax += pad;
+          const W = 280, H = 92;
+          const mapX = (x) => ((x - start) / (end - start)) * W;
+          const mapY = (y) => H - ((y - yMin) / (yMax - yMin)) * H;
+          const toPath = (ys) => {
+            let d = '', pen = false;
+            for (let i = 0; i <= N; i++) {
+              if (!Number.isFinite(ys[i])) { pen = false; continue; }
+              const px = mapX(xs[i]).toFixed(1), py = mapY(ys[i]).toFixed(1);
+              d += (pen ? `L${px},${py}` : `M${px},${py}`);
+              pen = true;
+            }
+            return d;
+          };
+          const axX = (yMin <= 0 && yMax >= 0) ? `<line x1="0" y1="${mapY(0).toFixed(1)}" x2="${W}" y2="${mapY(0).toFixed(1)}" stroke="#475569" stroke-width="0.9" stroke-dasharray="2,2"/>` : '';
+          const axY = (start <= 0 && end >= 0) ? `<line x1="${mapX(0).toFixed(1)}" y1="0" x2="${mapX(0).toFixed(1)}" y2="${H}" stroke="#475569" stroke-width="0.9" stroke-dasharray="2,2"/>` : '';
+          // Detect approximate roots & local extrema of f(x)
+          const marks = [];
+          for (let i = 1; i < N; i++) {
+            if (Number.isFinite(fPts[i - 1]) && Number.isFinite(fPts[i]) && fPts[i - 1] * fPts[i] <= 0) {
+              const rx = xs[i];
+              marks.push(`<circle cx="${mapX(rx).toFixed(1)}" cy="${mapY(0).toFixed(1)}" r="2.6" fill="#be123c"/>`);
+            }
+            if (Number.isFinite(fPts[i - 1]) && Number.isFinite(fPts[i]) && Number.isFinite(fPts[i + 1])) {
+              if ((fPts[i] > fPts[i - 1] && fPts[i] > fPts[i + 1]) || (fPts[i] < fPts[i - 1] && fPts[i] < fPts[i + 1])) {
+                marks.push(`<circle cx="${mapX(xs[i]).toFixed(1)}" cy="${mapY(fPts[i]).toFixed(1)}" r="2.5" fill="#0f766e"/>`);
+              }
+            }
+          }
+          gBox.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-[92px] block">${axX}${axY}<path d="${toPath(fPts)}" fill="none" stroke="#0b1220" stroke-width="1.8"/>${gx ? `<path d="${toPath(gPts)}" fill="none" stroke="#be185d" stroke-width="1.4" stroke-dasharray="4,2"/>` : ''}${marks.join('')}</svg><div class="flex items-center justify-between text-[8px] font-bold text-slate-700 mt-0.5"><span>x ∈ [${formatCasioNum(start)}; ${formatCasioNum(end)}]</span><span>y ∈ [${formatCasioNum(yMin)}; ${formatCasioNum(yMax)}]</span><span>● Nghiệm ● Cực trị</span></div>`;
+          $('casio-tbl-inputs')?.classList.add('hidden');
+          $('casio-tbl-out')?.classList.add('hidden');
+          gBox.classList.remove('hidden');
+          if ($('casio-tbl-hdr')) $('casio-tbl-hdr').textContent = '8:Đồ thị f(x)' + (gx ? ', g(x)' : '');
+        }
+        $('casio-tbl-graph-btn')?.addEventListener('click', () => { $('casio-tbl-bbt')?.classList.add('hidden'); buildTableGraph(); });
+        $('casio-tbl-bbt-btn')?.addEventListener('click', buildTableBBT);
+        $('casio-tbl-run')?.addEventListener('click', () => { $('casio-tbl-bbt')?.classList.add('hidden'); buildTable(); });
         $('casio-eq-pick')?.addEventListener('click', () => {
           openListScreen('9:Equation / Func — Chọn loại', [
             { label: 'PT bậc 2 (ax²+bx+c=0 + Cực trị)', action: () => { casioState.eqTab = 'poly'; casioState.eqSize = 2; casioState.eqCell = 0; renderEqScreen(); solveEqMode(); } },
@@ -18035,7 +18648,7 @@ ${JSON.stringify(payload, null, 2)}`;
 
         window.casio580 = {
           state: casioState, createEditor, edInsertTok, edInsertTemplate, serializeNodes,
-          evalWithScope, formatExact2D, invNormStd, parseComplexExpr, matDet, matInv, solvePolyRootsAll, solveLinearSystem, switchMode
+          evalWithScope, formatExact2D, invNormStd, computeGroupedStatsKNTT, nodesToLatex, analyzeVariationTable, parseComplexExpr, matDet, matInv, solvePolyRootsAll, solveLinearSystem, switchMode
         };
         renderActiveScreen();
       })();
@@ -24896,7 +25509,9 @@ Trả về JSON mảng 3 chuỗi: ["Bước 1...", "Bước 2...", "Bước 3...
           manualParts: {},
           activePart: 'p1',
           imgTargetQId: null,
+          editingQId: null,
           editingExpId: null,
+          lastFocusedInput: null,
           aiBusy: false,
           solvingQId: null,
           stats: { omml: 0, images: 0, wmf: 0, tables: 0, redKeys: 0 }
@@ -25705,6 +26320,7 @@ ${JSON.stringify(payloadList, null, 2)}`;
                       bodyHtml = `<div class="text-[11.5px] font-bold text-violet-700 pt-1">Tự luận — Học sinh gõ lời giải hoặc chụp ảnh bài làm</div>`;
                     }
 
+                    const isEditingQ = dx3.editingQId === q.id;
                     const isEditingExp = dx3.editingExpId === q.id;
                     const isSolvingThis = dx3.solvingQId === q.id;
                     const expBox = (q.explanation || isEditingExp) ? `
@@ -25728,14 +26344,27 @@ ${JSON.stringify(payloadList, null, 2)}`;
                             </div>
                           </div>
                           <div class="flex items-center gap-1 flex-wrap">
+                            <button type="button" data-dx3-editq="${q.id}" class="px-2 py-0.5 rounded ${isEditingQ ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200'} border text-[11px] font-extrabold">${isEditingQ ? '✓ Xong' : '✏️ Sửa'}</button>
+                            <button type="button" data-dx3-move="${q.id}:-1" title="Chuyển lên trên" class="px-1.5 py-0.5 rounded bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 text-[11px] font-bold">↑</button>
+                            <button type="button" data-dx3-move="${q.id}:1" title="Chuyển xuống dưới" class="px-1.5 py-0.5 rounded bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 text-[11px] font-bold">↓</button>
+                            <button type="button" data-dx3-dup="${q.id}" title="Nhân bản câu hỏi" class="px-1.5 py-0.5 rounded bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 text-[11px] font-bold">⧉</button>
                             <button type="button" data-dx3-ai="${q.id}" ${dx3.aiBusy ? 'disabled' : ''} class="px-2 py-0.5 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-[11px] font-extrabold ${dx3.aiBusy ? 'opacity-50 cursor-not-allowed' : ''}">${isSolvingThis ? '⏳ Đang giải...' : (q.explanation ? '✨ Giải lại' : '✨ A.I giải')}</button>
-                            <button type="button" data-dx3-img="${q.id}" class="px-2 py-0.5 rounded bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-[11px] font-bold">🖼️ ${q.imgDataUrl ? 'Đổi ảnh' : 'Gắn ảnh'}</button>
+                            <button type="button" data-dx3-img="${q.id}" class="px-2 py-0.5 rounded bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-[11px] font-bold" title="Chọn file ảnh hoặc dán trực tiếp Cmd+V khi đang sửa câu">🖼️ ${q.imgDataUrl ? 'Đổi ảnh' : 'Gắn ảnh'}</button>
                             ${q.imgDataUrl ? `<button type="button" data-dx3-rmimg="${q.id}" class="px-1.5 py-0.5 rounded bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-bold">Bỏ ảnh</button>` : ''}
                             <button type="button" data-dx3-del="${q.id}" class="px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-extrabold">✕</button>
                           </div>
                         </div>
-                        <div class="p-3.5 space-y-2.5 text-[16.5px] text-slate-900">
-                          <div class="leading-relaxed font-medium">${renderDx3Text(q.text)}</div>
+                        <div id="dx3-card-${q.id}" class="p-3.5 space-y-2.5 text-[16.5px] text-slate-900">
+                          ${isEditingQ ? `
+                            <div class="space-y-2 p-2.5 rounded-xl bg-sky-50/70 border border-sky-200">
+                              <div class="flex items-center justify-between text-[11px] font-bold text-sky-800">
+                                <span>Đề bài (hỗ trợ LaTeX $...$ và dán ảnh trực tiếp bằng Cmd+V / Ctrl+V):</span>
+                              </div>
+                              <textarea data-dx3-qtext="${q.id}" rows="3" class="w-full p-2 rounded-lg border border-sky-300 bg-white text-[14px] font-mono outline-none focus:border-sky-500">${escapeHtml(q.text || '')}</textarea>
+                              ${q.part === 'p1' ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">${(q.options || ['', '', '', '']).slice(0, 4).map((o, oi) => `<div class="flex items-center gap-1.5"><span class="w-5 h-5 rounded bg-blue-600 text-white text-[11px] font-black flex items-center justify-center shrink-0">${LETTERS[oi]}</span><input type="text" data-dx3-opt-edit="${q.id}:${oi}" value="${escapeHtml(o || '')}" class="flex-1 px-2 py-1 rounded-lg border border-sky-200 bg-white text-[13px] font-mono outline-none focus:border-sky-500"/></div>`).join('')}</div>` : ''}
+                              ${q.part === 'p2' ? `<div class="space-y-1.5">${(q.statements || []).slice(0, 4).map((st, si) => `<div class="flex items-center gap-1.5"><span class="w-5 h-5 rounded bg-emerald-600 text-white text-[11px] font-black flex items-center justify-center shrink-0">${TF_L[si]}</span><input type="text" data-dx3-st-edit="${q.id}:${si}" value="${escapeHtml(st.text || '')}" class="flex-1 px-2 py-1 rounded-lg border border-emerald-200 bg-white text-[13px] font-mono outline-none focus:border-emerald-500"/></div>`).join('')}</div>` : ''}
+                            </div>
+                          ` : `<div class="leading-relaxed font-medium">${renderDx3Text(q.text)}</div>`}
                           ${q.imgDataUrl ? `<div class="p-1.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-center"><img src="${q.imgDataUrl}" alt="Hình câu ${li + 1}" class="max-h-56 w-auto max-w-full object-contain rounded-lg bg-white block" /></div>` : ''}
                           ${bodyHtml}
                           ${expBox}
@@ -25807,10 +26436,84 @@ ${JSON.stringify(payloadList, null, 2)}`;
             const q = dx3.questions.find((x) => x.id === b.dataset.dx3Rmimg);
             if (q) { q.imgDataUrl = ''; renderDx3Cards(); }
           }));
-          list.querySelectorAll('[data-dx3-del]').forEach((b) => b.addEventListener('click', () => {
-            dx3.questions = dx3.questions.filter((x) => x.id !== b.dataset.dx3Del);
-            renderDx3Cards();
-          }));
+          list.querySelectorAll('[data-dx3-del]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              dx3.questions = dx3.questions.filter((x) => x.id !== btn.dataset.dx3Del);
+              renderDx3Cards();
+            });
+          });
+          list.querySelectorAll('[data-dx3-editq]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const id = btn.dataset.dx3Editq;
+              dx3.editingQId = dx3.editingQId === id ? null : id;
+              renderDx3Cards();
+            });
+          });
+          list.querySelectorAll('[data-dx3-qtext]').forEach((ta) => {
+            ta.addEventListener('focus', () => { dx3.lastFocusedInput = ta; });
+            ta.addEventListener('input', () => {
+              const q = dx3.questions.find((x) => x.id === ta.dataset.dx3Qtext);
+              if (q) q.text = ta.value;
+            });
+            ta.addEventListener('paste', (ev) => {
+              const items = ev.clipboardData?.items || [];
+              for (const it of items) {
+                if (it.type && it.type.startsWith('image/')) {
+                  ev.preventDefault();
+                  const file = it.getAsFile();
+                  if (!file) return;
+                  const reader = new FileReader();
+                  reader.onload = () => {
+                    const q = dx3.questions.find((x) => x.id === ta.dataset.dx3Qtext);
+                    if (q) { q.imgDataUrl = String(reader.result || ''); renderDx3Cards(); showToast('✓ Đã dán ảnh từ Clipboard vào câu hỏi!', 'success'); }
+                  };
+                  reader.readAsDataURL(file);
+                  return;
+                }
+              }
+            });
+          });
+          list.querySelectorAll('[data-dx3-opt-edit]').forEach((inp) => {
+            inp.addEventListener('focus', () => { dx3.lastFocusedInput = inp; });
+            inp.addEventListener('input', () => {
+              const [qid, oi] = inp.dataset.dx3OptEdit.split(':');
+              const q = dx3.questions.find((x) => x.id === qid);
+              if (q) { if (!Array.isArray(q.options)) q.options = ['', '', '', '']; q.options[Number(oi)] = inp.value; }
+            });
+          });
+          list.querySelectorAll('[data-dx3-st-edit]').forEach((inp) => {
+            inp.addEventListener('focus', () => { dx3.lastFocusedInput = inp; });
+            inp.addEventListener('input', () => {
+              const [qid, si] = inp.dataset.dx3StEdit.split(':');
+              const q = dx3.questions.find((x) => x.id === qid);
+              if (q && Array.isArray(q.statements) && q.statements[Number(si)]) q.statements[Number(si)].text = inp.value;
+            });
+          });
+          list.querySelectorAll('[data-dx3-move]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const [qid, dirStr] = btn.dataset.dx3Move.split(':');
+              const dir = Number(dirStr);
+              const q = dx3.questions.find((x) => x.id === qid); if (!q) return;
+              const samePartIndices = dx3.questions.map((x, idx) => x.part === q.part ? idx : -1).filter((i) => i >= 0);
+              const pos = samePartIndices.indexOf(dx3.questions.indexOf(q));
+              const swapPos = pos + dir;
+              if (swapPos < 0 || swapPos >= samePartIndices.length) return;
+              const i1 = samePartIndices[pos], i2 = samePartIndices[swapPos];
+              [dx3.questions[i1], dx3.questions[i2]] = [dx3.questions[i2], dx3.questions[i1]];
+              renderDx3Cards();
+            });
+          });
+          list.querySelectorAll('[data-dx3-dup]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const idx = dx3.questions.findIndex((x) => x.id === btn.dataset.dx3Dup);
+              if (idx < 0) return;
+              const clone = JSON.parse(JSON.stringify(dx3.questions[idx]));
+              clone.id = 'dx3-dup-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5);
+              dx3.questions.splice(idx + 1, 0, clone);
+              renderDx3Cards();
+              showToast('✓ Đã nhân bản câu hỏi!', 'info');
+            });
+          });
         }
 
         async function handleDocxFile(file) {
@@ -25894,19 +26597,447 @@ ${JSON.stringify(payloadList, null, 2)}`;
           if (!raw) return;
           const pairs = [...raw.matchAll(/(\d{1,3})\s*[\.\:\-\)]?\s*([A-D])\b/g)];
           const p1s = dx3.questions.filter((q) => q.part === 'p1');
-          let applied = 0;
+          const p2s = dx3.questions.filter((q) => q.part === 'p2');
+          const p3s = dx3.questions.filter((q) => q.part === 'p3');
+          let c1 = 0, c2 = 0, c3 = 0;
+          // Part I: 1A 2B 3.C 4:D
           pairs.forEach((m) => {
             const num = String(Number(m[1])), lt = m[2];
             const q = p1s.find((x) => x.num === num) || p1s[Number(num) - 1];
-            if (q) { q.answerIndex = LETTERS.indexOf(lt); applied++; }
+            if (q) { q.answerIndex = LETTERS.indexOf(lt); c1++; }
+          });
+          // Part II: 1:ĐSĐS or 1:TFFT or 1.Đ-S-Đ-S
+          const tfMatches = [...raw.toUpperCase().matchAll(/(\d{1,2})\s*[:.\-]?\s*([ĐDSTF][\s\-]?[ĐDSTF][\s\-]?[ĐDSTF][\s\-]?[ĐDSTF])/g)];
+          tfMatches.forEach((m) => {
+            const num = String(Number(m[1]));
+            const flags = m[2].replace(/[\s\-]/g, '').split('');
+            const q = p2s.find((x) => x.num === num) || p2s[Number(num) - 1];
+            if (q && Array.isArray(q.statements)) {
+              for (let i = 0; i < Math.min(4, q.statements.length, flags.length); i++) {
+                q.statements[i].isTrue = (flags[i] === 'Đ' || flags[i] === 'D' || flags[i] === 'T');
+              }
+              c2++;
+            }
+          });
+          // Part III: 1=12,5 or 2=-3.4
+          const shortMatches = [...raw.matchAll(/(\d{1,2})\s*=\s*([\-+]?\d+(?:[.,]\d+)?)/g)];
+          shortMatches.forEach((m) => {
+            const num = String(Number(m[1])), val = m[2].trim();
+            const q = p3s.find((x) => x.num === num) || p3s[Number(num) - 1];
+            if (q) { q.shortAnswer = val; c3++; }
           });
           renderDx3Cards();
-          showToast(applied ? `✓ Đã điền nhanh ${applied} đáp án Trắc nghiệm!` : 'Nhập dạng: 1A 2B 3C 4D...', applied ? 'success' : 'warning');
+          const total = c1 + c2 + c3;
+          showToast(total ? `✓ Đã điền nhanh: P.I (${c1}), P.II (${c2}), P.III (${c3})!` : 'Nhập VD: 1A 2B | 1:ĐSĐS | 1=12,5', total ? 'success' : 'warning');
         });
 
-        document.getElementById('dx3-btn-download-sample')?.addEventListener('click', () => {
-          showToast('Quy chuẩn Word .docx: Công thức dùng Word Equation (OMML), tiêu đề PHẦN I/II/III/IV, mỗi câu bắt đầu bằng "Câu 1.", đáp án đúng tô màu ĐỎ hoặc GẠCH CHÂN!', 'info');
+        // ==================== SMART EXAM AUDITOR (🔍 Kiểm lỗi đề) ====================
+        function auditDx3Questions(questions) {
+          const issues = [];
+          const byPart = { p1: [], p2: [], p3: [], p4: [] };
+          questions.forEach((q) => { if (byPart[q.part]) byPart[q.part].push(q); });
+          PART_ORDER.forEach((pk, pIdx) => {
+            byPart[pk].forEach((q, li) => {
+              const label = `P.${ROMAN[pIdx]} Câu ${li + 1}`;
+              const txt = String(q.text || '').trim();
+              if (!txt || txt.length < 4) issues.push({ qid: q.id, msg: `${label}: Nội dung câu hỏi đang trống.` });
+              // Check unbalanced $ or { }
+              const dollarCnt = (txt.match(/(?<!\\)\$/g) || []).length;
+              if (dollarCnt % 2 !== 0) issues.push({ qid: q.id, msg: `${label}: Thiếu dấu $ đóng/mở công thức LaTeX.` });
+              const openB = (txt.match(/\{/g) || []).length, closeB = (txt.match(/\}/g) || []).length;
+              if (openB !== closeB) issues.push({ qid: q.id, msg: `${label}: Ngoặc nhọn { } trong LaTeX không cân bằng (${openB}/${closeB}).` });
+              if (pk === 'p1') {
+                const opts = (q.options || []).map((o) => String(o || '').trim());
+                if (opts.length < 4 || opts.some((o) => !o)) issues.push({ qid: q.id, msg: `${label}: Thiếu phương án A/B/C/D.` });
+                const uniq = new Set(opts.filter(Boolean).map((o) => o.toLowerCase()));
+                if (opts.filter(Boolean).length === 4 && uniq.size < 4) issues.push({ qid: q.id, msg: `${label}: Có 2 phương án trùng nội dung.` });
+                if (!(q.answerIndex >= 0 && q.answerIndex <= 3)) issues.push({ qid: q.id, msg: `${label}: Chưa chọn đáp án đúng.` });
+              } else if (pk === 'p2') {
+                const sts = (q.statements || []).map((s) => String(s?.text || '').trim());
+                if (sts.length < 4 || sts.some((s) => !s)) issues.push({ qid: q.id, msg: `${label}: Thiếu đủ 4 ý a), b), c), d).` });
+              } else if (pk === 'p3') {
+                if (!String(q.shortAnswer || '').trim()) issues.push({ qid: q.id, msg: `${label}: Chưa nhập đáp án số trả lời ngắn.` });
+              }
+            });
+          });
+          return issues;
+        }
+
+        document.getElementById('dx3-btn-audit')?.addEventListener('click', () => {
+          const box = document.getElementById('dx3-audit-box'); if (!box) return;
+          if (!dx3.questions.length) { showToast('Chưa có câu hỏi để kiểm lỗi!', 'info'); return; }
+          const issues = auditDx3Questions(dx3.questions);
+          box.classList.remove('hidden');
+          if (!issues.length) {
+            box.className = 'p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-[11.5px] text-emerald-900 font-bold';
+            box.innerHTML = '✅ Tuyệt vời! Không phát hiện lỗi thiếu phương án, đáp án hay ngoặc LaTeX nào trong toàn bộ đề.';
+          } else {
+            box.className = 'p-2 rounded-xl bg-amber-50 border border-amber-200 text-[11.5px] text-amber-950 space-y-1 max-h-28 overflow-y-auto';
+            box.innerHTML = `<div class="font-extrabold flex items-center justify-between"><span>⚠️ Phát hiện ${issues.length} điểm cần kiểm tra (bấm để nhảy tới câu):</span><button type="button" onclick="this.closest('#dx3-audit-box').classList.add('hidden')" class="text-amber-700 hover:underline text-[10.5px]">Ẩn</button></div>` +
+              issues.map((it) => `<button type="button" data-dx3-jump="${it.qid}" class="block w-full text-left px-2 py-0.5 rounded hover:bg-amber-100 font-semibold">• ${escapeHtml(it.msg)}</button>`).join('');
+            box.querySelectorAll('[data-dx3-jump]').forEach((b) => {
+              b.addEventListener('click', () => {
+                const qid = b.dataset.dx3Jump;
+                dx3.editingQId = qid;
+                renderDx3Cards();
+                document.getElementById('dx3-card-' + qid)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              });
+            });
+          }
         });
+
+        // ==================== QUICK MATHBAR & PASTE DRAWER & DOCX CONFIG ====================
+        document.getElementById('dx3-btn-mathbar-toggle')?.addEventListener('click', () => {
+          document.getElementById('dx3-mathbar')?.classList.toggle('hidden');
+        });
+        document.getElementById('dx3-btn-docx-cfg')?.addEventListener('click', () => {
+          document.getElementById('dx3-docx-cfg-box')?.classList.toggle('hidden');
+        });
+        document.getElementById('dx3-btn-paste-text')?.addEventListener('click', () => {
+          document.getElementById('dx3-paste-box')?.classList.toggle('hidden');
+          document.getElementById('dx3-paste-ta')?.focus();
+        });
+        document.getElementById('dx3-paste-close')?.addEventListener('click', () => {
+          document.getElementById('dx3-paste-box')?.classList.add('hidden');
+        });
+        document.querySelectorAll('[data-dx3-ins]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const snippet = btn.dataset.dx3Ins || '';
+            const el = dx3.lastFocusedInput || document.getElementById('dx3-paste-ta');
+            if (!el) { showToast('Hãy bấm ✏️ Sửa ở một câu hỏi trước khi chèn công thức!', 'info'); return; }
+            const s = el.selectionStart ?? el.value.length, e = el.selectionEnd ?? el.value.length;
+            const before = el.value.slice(0, s), after = el.value.slice(e);
+            const wrapped = (before.split('$').length % 2 === 1) ? `$${snippet}$` : snippet;
+            el.value = before + wrapped + after;
+            el.focus();
+            el.selectionStart = el.selectionEnd = s + wrapped.length;
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+          });
+        });
+
+        // Parse pasted plain text / Word copy-paste into 4-part structured questions
+        function parsePastedWordText(rawText) {
+          const lines = String(rawText || '').replace(/\r/g, '').split('\n').map((l) => l.trim()).filter(Boolean);
+          const out = [];
+          let curPart = 'p1';
+          let curBlock = [];
+          let curNum = '';
+          const flush = () => {
+            if (!curBlock.length) return;
+            const joined = curBlock.join('\n').trim();
+            const q = {
+              id: 'dx3-p-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+              num: curNum || String(out.filter((x) => x.part === curPart).length + 1),
+              part: curPart, text: joined,
+              options: ['', '', '', ''], answerIndex: 0,
+              statements: TF_L.map((l) => ({ text: '', isTrue: false })), shortAnswer: '', explanation: '', imgDataUrl: ''
+            };
+            if (curPart === 'p1') {
+              const mOpt = joined.match(/([\s\S]*?)(?:\n|\s{2,})\*?A\s*[.)]\s*([\s\S]*?)(?:\n|\s{2,})\*?B\s*[.)]\s*([\s\S]*?)(?:\n|\s{2,})\*?C\s*[.)]\s*([\s\S]*?)(?:\n|\s{2,})\*?D\s*[.)]\s*([\s\S]*)/);
+              if (mOpt) {
+                q.text = mOpt[1].trim();
+                const rawOpts = [mOpt[2].trim(), mOpt[3].trim(), mOpt[4].trim(), mOpt[5].trim()];
+                q.options = rawOpts;
+                const starIdx = [/(?:\n|\s{2,})\*A\s*[.)]/, /(?:\n|\s{2,})\*B\s*[.)]/, /(?:\n|\s{2,})\*C\s*[.)]/, /(?:\n|\s{2,})\*D\s*[.)]/].findIndex((re) => re.test(joined));
+                if (starIdx >= 0) q.answerIndex = starIdx;
+              }
+            } else if (curPart === 'p2') {
+              const mSt = joined.match(/([\s\S]*?)\n\s*\*?a\s*[.)]\s*([\s\S]*?)\n\s*\*?b\s*[.)]\s*([\s\S]*?)\n\s*\*?c\s*[.)]\s*([\s\S]*?)\n\s*\*?d\s*[.)]\s*([\s\S]*)/i);
+              if (mSt) {
+                q.text = mSt[1].trim();
+                const rawSts = [mSt[2].trim(), mSt[3].trim(), mSt[4].trim(), mSt[5].trim()];
+                q.statements = rawSts.map((t, idx) => {
+                  const isT = /\(Đ\)|\bĐúng\b/i.test(t) || new RegExp(`\\n\\s*\\*${TF_L[idx]}\\s*[.)]`, 'i').test(joined);
+                  return { text: t.replace(/\s*\([ĐS]\)\s*$/i, '').trim(), isTrue: isT };
+                });
+              }
+            } else if (curPart === 'p3') {
+              const mAns = joined.match(/([\s\S]*?)\n\s*(?:Đáp\s*(?:án|số)|KQ)\s*[:=]\s*([^\n]+)/i);
+              if (mAns) { q.text = mAns[1].trim(); q.shortAnswer = mAns[2].trim(); }
+            }
+            out.push(q);
+            curBlock = []; curNum = '';
+          };
+          for (const ln of lines) {
+            const dp = detectPartHeading(ln);
+            if (dp) { flush(); curPart = dp; continue; }
+            const mq = ln.match(/^(?:Câu|Bài)\s*(\d+)\s*[.:)]\s*(.*)$/i);
+            if (mq) { flush(); curNum = mq[1]; curBlock = [mq[2] || '']; continue; }
+            curBlock.push(ln);
+          }
+          flush();
+          return out;
+        }
+
+        document.getElementById('dx3-paste-apply')?.addEventListener('click', () => {
+          const ta = document.getElementById('dx3-paste-ta');
+          const parsed = parsePastedWordText(ta?.value || '');
+          if (!parsed.length) { showToast('Không nhận diện được câu hỏi nào. Hãy bắt đầu mỗi câu bằng "Câu 1."', 'warning'); return; }
+          const append = document.getElementById('dx3-paste-append')?.checked;
+          if (append) dx3.questions.push(...parsed);
+          else dx3.questions = parsed;
+          document.getElementById('dx3-paste-box')?.classList.add('hidden');
+          if (ta) ta.value = '';
+          renderDx3Cards();
+          showToast(`✓ Đã phân tách ${parsed.length} câu hỏi từ văn bản dán!`, 'success');
+        });
+
+        // ==================== NATIVE OPENXML .DOCX BUILDER (CHUẨN BỘ GD&ĐT MACBOOK) ====================
+        function escXmlDocx(s) {
+          return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+        function latexToOmmlInline(tex) {
+          try {
+            if (typeof katex !== 'undefined' && typeof mathmlNodeToOmml === 'function') {
+              let cleanTex = String(tex || '').trim();
+              // Ensure limit subscript sits underneath lim per SGK KNTT
+              cleanTex = cleanTex.replace(/\\lim_/g, '\\lim\\limits_');
+              const mmlHtml = katex.renderToString(cleanTex, { output: 'mathml', throwOnError: false, displayMode: true });
+              const doc = new DOMParser().parseFromString(mmlHtml, 'text/html');
+              const mathEl = doc.querySelector('math');
+              if (mathEl) {
+                const ommlInner = mathmlNodeToOmml(mathEl);
+                if (ommlInner && ommlInner.trim()) return `<m:oMath>${ommlInner}</m:oMath>`;
+              }
+            }
+          } catch (e) {}
+          return `<m:oMath><m:r><m:t>${escXmlDocx(tex)}</m:t></m:r></m:oMath>`;
+        }
+        function buildRunsWithOmml(text, opts = {}) {
+          const boldXml = opts.bold ? '<w:b/>' : '';
+          const italicXml = opts.italic ? '<w:i/>' : '';
+          const colorXml = opts.color ? `<w:color w:val="${opts.color}"/>` : '';
+          const underXml = opts.underline ? '<w:u w:val="single"/>' : '';
+          const sz = opts.sz || '26'; // 13pt = 26 half-points
+          const rPr = `<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>${boldXml}${italicXml}${colorXml}${underXml}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr>`;
+          const parts = String(text || '').split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/g);
+          let xml = '';
+          for (const part of parts) {
+            if (!part) continue;
+            if ((part.startsWith('$$') && part.endsWith('$$')) || (part.startsWith('$') && part.endsWith('$'))) {
+              const inner = part.startsWith('$$') ? part.slice(2, -2) : part.slice(1, -1);
+              xml += latexToOmmlInline(inner);
+            } else {
+              const lines = part.split('\n');
+              lines.forEach((ln, idx) => {
+                if (idx > 0) xml += '<w:r><w:br/></w:r>';
+                if (ln) xml += `<w:r>${rPr}<w:t xml:space="preserve">${escXmlDocx(ln)}</w:t></w:r>`;
+              });
+            }
+          }
+          return xml;
+        }
+        function buildParaXml(innerXml, opts = {}) {
+          const align = opts.align ? `<w:jc w:val="${opts.align}"/>` : '';
+          const keepNext = opts.keepNext ? '<w:keepNext/>' : '';
+          const keepLines = opts.keepLines !== false ? '<w:keepLines/>' : '';
+          const pbBefore = opts.pageBreakBefore ? '<w:pageBreakBefore/>' : '';
+          const spBefore = opts.before ?? 40;
+          const spAfter = opts.after ?? 40;
+          const tabs = opts.tabs ? `<w:tabs>${opts.tabs}</w:tabs>` : '';
+          const border = opts.bottomBorder ? '<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="2" w:color="000000"/></w:pBdr>' : '';
+          return `<w:p><w:pPr><w:widowControl/>${keepNext}${keepLines}${pbBefore}${border}${tabs}<w:spacing w:before="${spBefore}" w:after="${spAfter}" w:line="276" w:lineRule="auto"/>${align}</w:pPr>${innerXml}</w:p>`;
+        }
+        function buildNativeDocxXml(questions, cfg = {}) {
+          const dept = cfg.dept || 'SỞ GD&ĐT AN GIANG';
+          const school = cfg.school || 'TRƯỜNG THPT VÕ THỊ SÁU';
+          const title = cfg.title || 'ĐỀ KIỂM TRA HỌC KÌ';
+          const year = cfg.year || 'NĂM HỌC 2026 - 2027';
+          const subj = cfg.subj || 'TOÁN - LỚP 12';
+          const mins = cfg.time || '90';
+          const code = cfg.code || '101';
+          const withKey = cfg.withKey !== false;
+          const withSol = Boolean(cfg.withSol);
+          const markCorrect = Boolean(cfg.markCorrectInExam);
+          const imgRels = [];
+          const body = [];
+
+          // Official Bộ GD&ĐT 2-column borderless header using Tab Stops (ZERO layout tables!)
+          const hdrTabs = '<w:tab w:val="center" w:pos="2200"/><w:tab w:val="center" w:pos="7100"/>';
+          body.push(buildParaXml(`<w:r><w:tab/></w:r>${buildRunsWithOmml(dept, { sz: '24' })}<w:r><w:tab/></w:r>${buildRunsWithOmml(title, { bold: true, sz: '24' })}`, { tabs: hdrTabs, before: 0, after: 20, keepNext: true }));
+          body.push(buildParaXml(`<w:r><w:tab/></w:r>${buildRunsWithOmml(school, { bold: true, sz: '24' })}<w:r><w:tab/></w:r>${buildRunsWithOmml(year, { bold: true, sz: '24' })}`, { tabs: hdrTabs, before: 0, after: 20, keepNext: true }));
+          body.push(buildParaXml(`<w:r><w:tab/></w:r>${buildRunsWithOmml('TỔ TOÁN', { bold: true, underline: true, sz: '24' })}<w:r><w:tab/></w:r>${buildRunsWithOmml('Môn: ' + subj, { bold: true, sz: '24' })}`, { tabs: hdrTabs, before: 0, after: 20, keepNext: true }));
+          body.push(buildParaXml(`<w:r><w:tab/></w:r>${buildRunsWithOmml('(Đề kiểm tra có ... trang)', { italic: true, sz: '22' })}<w:r><w:tab/></w:r>${buildRunsWithOmml('Thời gian làm bài: ' + mins + ' phút (không kể thời gian phát đề)', { italic: true, sz: '22' })}`, { tabs: hdrTabs, before: 0, after: 60, bottomBorder: true, keepNext: true }));
+
+          // Student Info + Boxed Mã đề (white background)
+          const infoTabs = '<w:tab w:val="right" w:pos="9900"/>';
+          body.push(buildParaXml(`${buildRunsWithOmml('Họ, tên thí sinh: ....................................................................', { bold: true, sz: '24' })}<w:r><w:tab/></w:r>${buildRunsWithOmml('Mã đề: ' + code, { bold: true, sz: '24' })}`, { tabs: infoTabs, before: 80, after: 20, keepNext: true }));
+          body.push(buildParaXml(buildRunsWithOmml('Số báo danh: ........................................................................', { bold: true, sz: '24' }), { before: 0, after: 100 }));
+
+          const grouped = { p1: [], p2: [], p3: [], p4: [] };
+          questions.forEach((q) => { if (grouped[q.part]) grouped[q.part].push(q); });
+
+          let partIdx = 0;
+          PART_ORDER.forEach((pk) => {
+            const list = grouped[pk];
+            if (!list.length) return;
+            const rNum = ROMAN[partIdx++] || String(partIdx);
+            const pTitle = `PHẦN ${rNum}. ${PART_META[pk].title}`;
+            body.push(buildParaXml(buildRunsWithOmml(pTitle, { bold: true, sz: '26' }), { before: 120, after: 60, keepNext: true }));
+
+            list.forEach((q, qi) => {
+              const hasTail = (pk === 'p1' || pk === 'p2' || Boolean(q.imgDataUrl));
+              const qRuns = buildRunsWithOmml(`Câu ${qi + 1}. `, { bold: true, sz: '26' }) + buildRunsWithOmml(q.text || '', { sz: '26' });
+              body.push(buildParaXml(qRuns, { before: 80, after: 30, keepNext: hasTail, keepLines: true }));
+
+              // Optional embedded image
+              if (q.imgDataUrl && /^data:image\/(png|jpeg|jpg);base64,/.test(q.imgDataUrl)) {
+                const ext = q.imgDataUrl.includes('image/png') ? 'png' : 'jpeg';
+                const rId = 'rIdImg' + (imgRels.length + 1);
+                const b64 = q.imgDataUrl.split(',')[1];
+                imgRels.push({ rId, ext, b64, name: `media/image${imgRels.length + 1}.${ext}` });
+                const cx = 2900000, cy = 1900000;
+                const drawXml = `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${imgRels.length}" name="Fig${imgRels.length}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="0" name="Fig${imgRels.length}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rId}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
+                body.push(buildParaXml(drawXml, { align: 'center', before: 30, after: 30, keepNext: (pk === 'p1' || pk === 'p2') }));
+              }
+
+              // Part I options: adaptive 1-row / 2-row / 4-row via Tab Stops (ZERO tables!)
+              if (pk === 'p1') {
+                const opts = (q.options || ['', '', '', '']).slice(0, 4);
+                const maxLen = Math.max(...opts.map((o) => String(o || '').replace(/\$[^$]+\$/g, '12345').length));
+                const optRun = (idx) => {
+                  const isC = markCorrect && q.answerIndex === idx;
+                  return buildRunsWithOmml(`${LETTERS[idx]}. `, { bold: true, color: isC ? 'C00000' : '', underline: isC }) + buildRunsWithOmml(opts[idx] || '', { color: isC ? 'C00000' : '' });
+                };
+                if (maxLen <= 14) {
+                  const t4 = '<w:tab w:val="left" w:pos="2480"/><w:tab w:val="left" w:pos="4960"/><w:tab w:val="left" w:pos="7440"/>';
+                  body.push(buildParaXml(`${optRun(0)}<w:r><w:tab/></w:r>${optRun(1)}<w:r><w:tab/></w:r>${optRun(2)}<w:r><w:tab/></w:r>${optRun(3)}`, { tabs: t4, before: 20, after: 40 }));
+                } else if (maxLen <= 34) {
+                  const t2 = '<w:tab w:val="left" w:pos="4960"/>';
+                  body.push(buildParaXml(`${optRun(0)}<w:r><w:tab/></w:r>${optRun(1)}`, { tabs: t2, before: 20, after: 20, keepNext: true }));
+                  body.push(buildParaXml(`${optRun(2)}<w:r><w:tab/></w:r>${optRun(3)}`, { tabs: t2, before: 0, after: 40 }));
+                } else {
+                  opts.forEach((_, idx) => body.push(buildParaXml(optRun(idx), { before: 15, after: idx === 3 ? 40 : 15, keepNext: idx < 3 })));
+                }
+              } else if (pk === 'p2') {
+                // Part II True/False: ONLY stem and bold a), b), c), d) (NO Đúng/Sai columns per user preference!)
+                const sts = (q.statements || []).slice(0, 4);
+                sts.forEach((st, si) => {
+                  const isC = markCorrect && Boolean(st.isTrue);
+                  const r = buildRunsWithOmml(`${TF_L[si]}) `, { bold: true, color: isC ? 'C00000' : '', underline: isC }) + buildRunsWithOmml(st.text || '');
+                  body.push(buildParaXml(r, { before: 15, after: si === sts.length - 1 ? 40 : 15, keepNext: si < sts.length - 1 }));
+                });
+              }
+            });
+          });
+
+          // Centered HẾT
+          body.push(buildParaXml(buildRunsWithOmml('-------------- HẾT --------------', { bold: true, sz: '26' }), { align: 'center', before: 140, after: 40 }));
+          body.push(buildParaXml(buildRunsWithOmml('(Thí sinh không được sử dụng tài liệu. Cán bộ coi thi không giải thích gì thêm)', { italic: true, sz: '22' }), { align: 'center', before: 0, after: 80 }));
+
+          // Optional Answer Key & Detailed Solutions on next page (Page Break only — ZERO Section Break!)
+          if (withKey || withSol) {
+            body.push(buildParaXml(buildRunsWithOmml(`ĐÁP ÁN & HƯỚNG DẪN CHẤM — MÃ ĐỀ ${code}`, { bold: true, sz: '26' }), { align: 'center', pageBreakBefore: true, before: 0, after: 100, keepNext: true }));
+            if (grouped.p1.length) {
+              const kLine = grouped.p1.map((q, i) => `${i + 1}${LETTERS[q.answerIndex ?? 0]}`).join('   ');
+              body.push(buildParaXml(buildRunsWithOmml('PHẦN I (Trắc nghiệm): ', { bold: true }) + buildRunsWithOmml(kLine), { before: 40, after: 60 }));
+            }
+            if (grouped.p2.length) {
+              const k2 = grouped.p2.map((q, i) => `Câu ${i + 1}: ${(q.statements || []).map((s, j) => `${TF_L[j]}-${s.isTrue ? 'Đ' : 'S'}`).join(', ')}`).join('  |  ');
+              body.push(buildParaXml(buildRunsWithOmml('PHẦN II (Đúng/Sai): ', { bold: true }) + buildRunsWithOmml(k2), { before: 40, after: 60 }));
+            }
+            if (grouped.p3.length) {
+              const k3 = grouped.p3.map((q, i) => `Câu ${i + 1}: ${q.shortAnswer || '—'}`).join('   |   ');
+              body.push(buildParaXml(buildRunsWithOmml('PHẦN III (Trả lời ngắn): ', { bold: true }) + buildRunsWithOmml(k3), { before: 40, after: 60 }));
+            }
+            if (withSol) {
+              body.push(buildParaXml(buildRunsWithOmml('LỜI GIẢI CHI TIẾT', { bold: true, sz: '26' }), { before: 100, after: 60, keepNext: true }));
+              PART_ORDER.forEach((pk, pi) => {
+                grouped[pk].forEach((q, qi) => {
+                  if (!q.explanation) return;
+                  body.push(buildParaXml(buildRunsWithOmml(`P.${ROMAN[pi]} Câu ${qi + 1}: `, { bold: true }) + buildRunsWithOmml(q.explanation), { before: 40, after: 40 }));
+                });
+              });
+            }
+          }
+
+          // SINGLE continuous sectPr (ZERO Section Breaks for MacBook Word!)
+          const sectPr = `<w:sectPr><w:footerReference w:type="default" r:id="rIdFtr1"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="850" w:right="850" w:bottom="850" w:left="1020" w:header="450" w:footer="450" w:gutter="0"/></w:sectPr>`;
+          const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2004/math" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<w:body>${body.join('')}${sectPr}</w:body></w:document>`;
+
+          const footerXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+<w:p><w:pPr><w:jc w:val="right"/></w:pPr>
+<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">Trang </w:t></w:r>
+<w:fldSimple w:instr=" PAGE "><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="22"/></w:rPr><w:t>1</w:t></w:r></w:fldSimple>
+<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">/</w:t></w:r>
+<w:fldSimple w:instr=" NUMPAGES "><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="22"/></w:rPr><w:t>1</w:t></w:r></w:fldSimple>
+<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve"> – Mã đề: ${escXmlDocx(code)}</w:t></w:r>
+</w:p></w:ftr>`;
+
+          return { documentXml, footerXml, imgRels };
+        }
+
+        async function downloadNativeDocx(questions, cfg, filename) {
+          if (typeof JSZip === 'undefined') { showToast('Thiếu thư viện JSZip!', 'error'); return; }
+          const { documentXml, footerXml, imgRels } = buildNativeDocxXml(questions, cfg);
+          const zip = new JSZip();
+          zip.file('[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+<Default Extension="xml" ContentType="application/xml"/>
+<Default Extension="png" ContentType="image/png"/>
+<Default Extension="jpeg" ContentType="image/jpeg"/>
+<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>
+</Types>`);
+          zip.file('_rels/.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>`);
+          const relItems = [
+            '<Relationship Id="rIdFtr1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>',
+            ...imgRels.map((im) => `<Relationship Id="${im.rId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="${im.name}"/>`)
+          ].join('');
+          zip.file('word/_rels/document.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${relItems}</Relationships>`);
+          zip.file('word/document.xml', documentXml);
+          zip.file('word/footer1.xml', footerXml);
+          imgRels.forEach((im) => zip.file('word/' + im.name, im.b64, { base64: true }));
+
+          const blob = await zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = filename;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        }
+
+        // Download Real Sample .docx Template (Bộ GD&ĐT + OMML)
+        document.getElementById('dx3-btn-download-sample')?.addEventListener('click', async () => {
+          const sampleQs = [
+            { part: 'p1', text: 'Giá trị của giới hạn $\\lim_{n \\to +\\infty} \\frac{2n+1}{n-3}$ bằng', options: ['$2$', '$1$', '$-\\frac{1}{3}$', '$0$'], answerIndex: 0, explanation: 'Chia cả tử và mẫu cho $n$, ta được $\\lim_{n \\to +\\infty} \\frac{2+1/n}{1-3/n} = 2$.' },
+            { part: 'p2', text: 'Cho hàm số $f(x) = x^3 - 3x + 1$. Xét tính đúng sai của các mệnh đề sau:', statements: [{ text: 'Đạo hàm của hàm số là $f\'(x) = 3x^2 - 3$.', isTrue: true }, { text: 'Hàm số đồng biến trên khoảng $(-1; 1)$.', isTrue: false }, { text: 'Giá trị cực đại của hàm số bằng $3$.', isTrue: true }, { text: 'Đồ thị hàm số đi qua điểm $M(0; 2)$.', isTrue: false }], explanation: 'Ta có $f\'(x)=3x^2-3=0 \\Leftrightarrow x=\\pm 1$; $f(-1)=3$, $f(1)=-1$, $f(0)=1$.' },
+            { part: 'p3', text: 'Tính tích phân $I = \\int_{0}^{2} (3x^2 + 1)\\,dx$.', shortAnswer: '10', explanation: '$I = (x^3 + x)\\big|_0^2 = 8 + 2 = 10$.' },
+            { part: 'p4', text: 'Trong không gian $Oxyz$, viết phương trình mặt phẳng $(P)$ đi qua $A(1;0;0)$, $B(0;2;0)$ và $C(0;0;3)$.', explanation: 'Phương trình theo đoạn chắn: $\\frac{x}{1}+\\frac{y}{2}+\\frac{z}{3}=1 \\Leftrightarrow 6x+3y+2z-6=0$.' }
+          ];
+          await downloadNativeDocx(sampleQs, { title: 'ĐỀ MẪU CHUẨN OMML — BỘ GD&ĐT', code: 'MAU', markCorrectInExam: true, withKey: true, withSol: true }, 'De_Mau_Toan_Chuan_OMML_BoGD.docx');
+          showToast('✓ Đã tải file mẫu De_Mau_Toan_Chuan_OMML_BoGD.docx (mở trên Word MacBook & sửa trực tiếp)!', 'success');
+        });
+
+        // Export Current Word Exam directly to Native .docx (Bộ GD&ĐT MacBook)
+        document.getElementById('dx3-btn-export-docx')?.addEventListener('click', async () => {
+          if (!dx3.questions.length) { showToast('Chưa có câu hỏi nào để xuất Word .docx!', 'warning'); return; }
+          const cfg = {
+            dept: document.getElementById('dx3-cfg-dept')?.value?.trim() || 'SỞ GD&ĐT AN GIANG',
+            school: document.getElementById('dx3-cfg-school')?.value?.trim() || 'TRƯỜNG THPT VÕ THỊ SÁU',
+            title: document.getElementById('dx3-cfg-title')?.value?.trim() || 'ĐỀ KIỂM TRA HỌC KÌ',
+            year: document.getElementById('dx3-cfg-year')?.value?.trim() || 'NĂM HỌC 2026 - 2027',
+            subj: document.getElementById('dx3-cfg-subj')?.value?.trim() || 'TOÁN - LỚP 12',
+            time: document.getElementById('dx3-cfg-time')?.value?.trim() || '90',
+            code: document.getElementById('dx3-cfg-code')?.value?.trim() || '101',
+            withKey: Boolean(document.getElementById('dx3-cfg-with-key')?.checked),
+            withSol: Boolean(document.getElementById('dx3-cfg-with-sol')?.checked)
+          };
+          const safeCode = cfg.code.replace(/[^a-zA-Z0-9_-]/g, '');
+          await downloadNativeDocx(dx3.questions, cfg, `De_Toan_BoGD_MaDe_${safeCode || '101'}.docx`);
+          showToast(`✓ Đã xuất file Word .docx chuẩn Bộ GD&ĐT (0 Section Break, OMML) — Mã đề ${cfg.code}!`, 'success');
+        });
+
+        // Expose helpers for testing & external calls
+        window.dx3WordPro = { auditDx3Questions, parsePastedWordText, buildNativeDocxXml, downloadNativeDocx };
 
         document.getElementById('dx3-btn-add-q')?.addEventListener('click', () => {
           const pk = dx3.activePart || 'p1';
