@@ -5334,7 +5334,7 @@ Yêu cầu bắt buộc:
         schoolName: 'TRƯỜNG THPT CHUYÊN THỦ KHOA NGHĨA',
         teacherName: 'Thầy Trần Đại Toàn',
         certTitle: 'GIẤY CHỨNG NHẬN HOÀN THÀNH',
-        sheetsWebAppUrl: ''
+        sheetsWebAppUrl: 'https://script.google.com/macros/s/AKfycbzUs8eF5zLmObpWrd0EJelz14Rzlax0W0ERUdrqhQH9vZAR5lbvt0CAZEFtylHeQ2h5XA/exec', sheetsMultiCell: true, sheetsUrlVer: 'v2_20261228'
       };
 
       const DEFAULT_RESOURCES = [
@@ -5486,7 +5486,7 @@ Yêu cầu bắt buộc:
         savedDrafts: stored && Array.isArray(stored.savedDrafts) ? stored.savedDrafts : [],
         editingExamId: null,
         editingDraftId: null,
-        settings: stored && stored.settings ? { ...DEFAULT_SETTINGS, ...stored.settings, sheetsWebAppUrl: (stored.settings.sheetsWebAppUrl || DEFAULT_SETTINGS.sheetsWebAppUrl || '') } : { ...DEFAULT_SETTINGS },
+        settings: stored && stored.settings ? { ...DEFAULT_SETTINGS, ...stored.settings, sheetsWebAppUrl: (stored.settings.sheetsUrlVer === DEFAULT_SETTINGS.sheetsUrlVer && stored.settings.sheetsWebAppUrl ? stored.settings.sheetsWebAppUrl : DEFAULT_SETTINGS.sheetsWebAppUrl), sheetsMultiCell: true, sheetsUrlVer: DEFAULT_SETTINGS.sheetsUrlVer } : { ...DEFAULT_SETTINGS },
         teacherAccounts: stored && Array.isArray(stored.teacherAccounts) && stored.teacherAccounts.length ? stored.teacherAccounts : DEFAULT_TEACHER_ACCOUNTS,
         students: (() => {
           const sampleIds = new Set(['stu-1', 'stu-2', 'stu-3', 'stu-4', 'stu-5']);
