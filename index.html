@@ -1257,6 +1257,9 @@
                         <span>✓ Sang Bước 2</span>
                       </button>
                     </div>
+                    <button id="dx3-btn-mathstage" type="button" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-sky-600 via-cyan-600 to-teal-600 hover:brightness-105 text-white text-[12.5px] font-extrabold shadow-md shadow-sky-500/20 transition flex items-center justify-center gap-1.5" title="Chuyển file Word thành đề bảng dạy 1 câu / trang có khung viền xanh & chừa dòng giải bài giống MathStage Pro">
+                      <span>🎓 Ra đề kiểu MathStage Pro (1 câu / trang)</span>
+                    </button>
                   </div>
                 </div>
 
@@ -1511,6 +1514,7 @@
                   <button id="btn-audit-draft" type="button" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition">Kiểm tra lỗi</button>
                   <button id="btn-ai-draw-all-diagrams" type="button" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:brightness-105 text-white text-xs font-extrabold shadow-sm transition" title="A.I đọc từng câu hỏi và tự vẽ hình SVG riêng phù hợp 100% với đề bài, không trùng lặp">✨ A.I vẽ hình theo đề</button>
                   <button id="btn-auto-realworld-all" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition" title="Tự nhận dạng đồ thị, hình 2D/3D và 24 dạng toán thực tế từ đề bài (0 tốn API)">Tự vẽ hình theo đề</button>
+                  <button id="btn-dq-mathstage" type="button" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-sky-600 to-cyan-600 hover:brightness-105 text-white text-xs font-extrabold shadow-sm transition" title="Xuất đề dạng bảng dạy 1 câu / trang có khung viền xanh & khoảng trắng giải bài giống MathStage Pro">🎓 Kiểu MathStage Pro</button>
                   <button data-add-part="p1" type="button" class="btn-add-q px-2 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold transition">+ P1</button>
                   <button data-add-part="p2" type="button" class="btn-add-q px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold transition">+ P2</button>
                   <button data-add-part="p3" type="button" class="btn-add-q px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold transition">+ P3</button>
@@ -26275,7 +26279,33 @@ Trả về JSON mảng 3 chuỗi: ["Bước 1...", "Bước 2...", "Bước 3...
             }
           });
 
-          return { questions, stats };
+          // Auto-extract original exam header metadata from top blocks
+          const headerMeta = { dept: '', school: '', examTitle: '', schoolYear: '', subjectGrade: '', durationText: '', examCode: '' };
+          const topText = blocks.slice(0, 14).map((b) => String(b.text || '').replaceAll(MARK_TOKEN, '').trim()).filter(Boolean);
+          for (const ln of topText) {
+            const f = foldVi(ln);
+            if (!headerMeta.dept && /(?:so\s*gd|so\s*giao\s*duc|ubnd\s*tinh)/.test(f)) headerMeta.dept = ln.replace(/\s{2,}.*$/, '').trim();
+            if (!headerMeta.school && /truong\s*(?:thpt|thcs)/.test(f)) headerMeta.school = ln.replace(/\s{2,}.*$/, '').trim();
+            if (!headerMeta.examTitle && /(?:de\s*(?:on\s*tap|kiem\s*tra|thi)|kiem\s*tra\s*(?:cuoi|giua))/.test(f)) headerMeta.examTitle = ln.replace(/^.*?(?=ĐỀ|DE|KIỂM|KIEM)/i, '').trim();
+            if (!headerMeta.schoolYear && /nam\s*hoc\s*\d{4}/.test(f)) {
+              const mYr = ln.match(/NĂM\s*HỌC\s*[\d\s\-–—\/]+/i);
+              headerMeta.schoolYear = mYr ? mYr[0].trim() : ln;
+            }
+            if (!headerMeta.subjectGrade && /mon\s*:\s*toan/i.test(f)) {
+              const mSub = ln.match(/Môn\s*:[^\r\n]+/i);
+              headerMeta.subjectGrade = mSub ? mSub[0].trim() : ln;
+            }
+            if (!headerMeta.durationText && /thoi\s*gian\s*lam\s*bai/i.test(f)) {
+              const mDur = ln.match(/Thời\s*gian\s*làm\s*bài[^\r\n]+/i);
+              headerMeta.durationText = mDur ? mDur[0].trim() : ln;
+            }
+            if (!headerMeta.examCode) {
+              const mCode = ln.match(/Mã\s*đề(?:\s*thi)?\s*[:\.]?\s*([A-Za-z0-9\-]+)/i);
+              if (mCode) headerMeta.examCode = mCode[1].trim();
+            }
+          }
+
+          return { questions, stats, headerMeta };
         }
 
         // ==================== AI DETAILED SOLUTION + ANSWER KEY GENERATOR ====================
@@ -26743,6 +26773,7 @@ ${JSON.stringify(payloadList, null, 2)}`;
             dx3.fileName = file.name;
             dx3.questions = res.questions;
             dx3.stats = res.stats;
+            dx3.headerMeta = res.headerMeta || {};
             dx3.manualParts = {};
             const p4Count = res.questions.filter((q) => q.part === 'p4').length;
             if (p4Count > 0) dx3.manualParts.p4 = true;
@@ -27334,6 +27365,369 @@ ${JSON.stringify(payloadList, null, 2)}`;
           renderDraftQuestions();
           if (typeof window.switchCreateStep === 'function') window.switchCreateStep(2);
           showToast(`✓ Đã chuyển ${getActiveParts().length} Phần (${ordered.length} câu Word OMML) sang Bước 2!`, 'success');
+        });
+
+        // ==================== MATHSTAGE PRO 1-QUESTION-PER-PAGE BOARD EXPORTER ====================
+        function buildMathStagePagesHtml(questions, cfg) {
+          const ordered = [];
+          const partMetaMap = {
+            p1: { roman: 'I', label: 'Câu trắc nghiệm nhiều phương án lựa chọn.' },
+            p2: { roman: 'II', label: 'Câu trắc nghiệm đúng sai.' },
+            p3: { roman: 'III', label: 'Câu trắc nghiệm trả lời ngắn.' },
+            p4: { roman: 'IV', label: 'Tự luận.' }
+          };
+          const activeParts = PART_ORDER.filter((pk) => questions.some((q) => (q.part || 'p1') === pk));
+          const romanSeq = ['I', 'II', 'III', 'IV'];
+          const partScores = {
+            p1: (questions.filter((q) => (q.part || 'p1') === 'p1').length * 0.25),
+            p2: (questions.filter((q) => (q.part || 'p1') === 'p2').length * 1.0),
+            p3: (questions.filter((q) => (q.part || 'p1') === 'p3').length * 0.5),
+            p4: (questions.filter((q) => (q.part || 'p1') === 'p4').length * 1.0)
+          };
+          activeParts.forEach((pk, pIdx) => {
+            const group = questions.filter((q) => (q.part || 'p1') === pk);
+            const rNum = romanSeq[pIdx] || partMetaMap[pk].roman;
+            const sc = partScores[pk];
+            const scTxt = sc > 0 ? ` (${Number.isInteger(sc) ? sc : sc.toFixed(2).replace(/\.00$/, '').replace('.', ',')} điểm)` : '';
+            group.forEach((q, qIdx) => {
+              ordered.push({
+                q,
+                part: pk,
+                localNum: qIdx + 1,
+                partHeader: qIdx === 0 ? `<strong>PHẦN ${rNum}${scTxt}.</strong> <em>${partMetaMap[pk].label}</em>` : ''
+              });
+            });
+          });
+
+          const totalPages = ordered.length;
+          const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          const fmtRich = (raw) => {
+            const clean = typeof sanitizeAiExplanationMath === 'function' ? sanitizeAiExplanationMath(raw || '') : String(raw || '');
+            if (typeof renderQuestionTextWithTables === 'function') return renderQuestionTextWithTables(clean);
+            return esc(clean).replace(/\n/g, '<br/>');
+          };
+
+          const renderOpts = (opts, ansIdx) => {
+            const arr = Array.isArray(opts) ? opts.slice(0, 4) : ['', '', '', ''];
+            const maxLen = Math.max(...arr.map((o) => String(o || '').replace(/\$[\s\S]*?\$/g, 'XXXX').length), 0);
+            const cols = maxLen <= 18 ? 4 : (maxLen <= 44 ? 2 : 1);
+            const gridCls = cols === 4 ? 'ms-opts-4' : (cols === 2 ? 'ms-opts-2' : 'ms-opts-1');
+            return `<div class="ms-opts ${gridCls}">${arr.map((o, oi) => {
+              const isAns = cfg.showAnswers && oi === ansIdx;
+              return `<div class="ms-opt${isAns ? ' ms-opt-correct' : ''}"><strong>${LETTERS[oi]}.</strong> <span>${fmtRich(o)}</span></div>`;
+            }).join('')}</div>`;
+          };
+
+          const pagesHtml = ordered.map((item, idx) => {
+            const q = item.q;
+            const isFirst = idx === 0;
+            const headerBlock = isFirst ? `
+              <div class="ms-exam-header">
+                <div class="ms-hdr-left">
+                  <div class="ms-hdr-dept">${esc(cfg.dept)}</div>
+                  ${cfg.school ? `<div class="ms-hdr-school">${esc(cfg.school)}</div>` : ''}
+                  ${cfg.examCode ? `<div class="ms-hdr-code-big">${esc(cfg.examCode)}</div>` : ''}
+                </div>
+                <div class="ms-hdr-right">
+                  <div class="ms-hdr-title">${esc(cfg.examTitle)}</div>
+                  <div class="ms-hdr-year">${esc(cfg.schoolYear)}</div>
+                  <div class="ms-hdr-sub">${esc(cfg.subjectGrade)}</div>
+                  <div class="ms-hdr-dur">${esc(cfg.durationText)}</div>
+                </div>
+              </div>
+              <div class="ms-student-line">
+                <span>Họ, tên thí sinh: ........................................................................</span>
+                <span>SBD: ............................</span>
+                <span><strong>Mã đề: ${esc(cfg.examCode || '001')}</strong></span>
+              </div>` : '';
+
+            let bodyPart = '';
+            if (item.part === 'p1') {
+              bodyPart = renderOpts(q.options, q.answerIndex);
+            } else if (item.part === 'p2') {
+              const stmts = Array.isArray(q.statements) ? q.statements : [];
+              bodyPart = `<div class="ms-tf-list">${stmts.map((st, si) => {
+                const ansTag = cfg.showAnswers ? ` <span class="ms-ans-pill ${st.isTrue ? 'ms-pill-t' : 'ms-pill-f'}">[${st.isTrue ? 'Đúng' : 'Sai'}]</span>` : '';
+                return `<div class="ms-tf-item"><strong>${TF_L[si]})</strong> <span>${fmtRich(st.text)}</span>${ansTag}</div>`;
+              }).join('')}</div>`;
+            } else if (item.part === 'p3' && cfg.showAnswers && q.shortAnswer) {
+              bodyPart = `<div class="ms-short-ans">Đáp số: <strong>${esc(q.shortAnswer)}</strong></div>`;
+            }
+
+            const imgHtml = q.imgDataUrl ? `<div class="ms-q-img"><img src="${q.imgDataUrl}" alt="Hình minh họa" /></div>` : (q.svg ? `<div class="ms-q-img">${q.svg}</div>` : '');
+            const solHtml = (cfg.showAnswers && q.explanation) ? `<div class="ms-sol-box"><strong>Lời giải:</strong> ${fmtRich(q.explanation)}</div>` : '';
+
+            return `
+              <section class="ms-page ${cfg.linedBg ? 'ms-bg-lined' : 'ms-bg-clean'}">
+                <div class="ms-page-badge">Trang ${idx + 1} / ${totalPages}</div>
+                ${headerBlock}
+                <div class="${cfg.blueFrame ? 'ms-q-frame' : 'ms-q-plain'}">
+                  ${item.partHeader ? `<div class="ms-part-hdr">${item.partHeader}</div>` : ''}
+                  <div class="ms-q-stem"><strong>Câu ${item.localNum}.</strong> ${fmtRich(q.text)}</div>
+                  ${imgHtml}
+                  ${bodyPart}
+                  ${solHtml}
+                </div>
+                <div class="ms-work-space"></div>
+              </section>`;
+          }).join('');
+
+          return { pagesHtml, totalPages };
+        }
+        window.buildMathStagePagesHtml = buildMathStagePagesHtml;
+
+        function buildMathStageStandaloneDocument(questions, cfg, autoPrint = false) {
+          const { pagesHtml } = buildMathStagePagesHtml(questions, cfg);
+          const isLand = cfg.orientation !== 'portrait';
+          const pageW = isLand ? '297mm' : '210mm';
+          const pageH = isLand ? '210mm' : '297mm';
+          return `<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<title>${(cfg.examTitle || 'Đề bảng dạy MathStage Pro').replace(/</g, '&lt;')}</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"><\/script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"><\/script>
+<style>
+  @page { size: A4 ${isLand ? 'landscape' : 'portrait'}; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #e2e8f0; font-family: "Times New Roman", Times, serif; color: #000; }
+  .ms-page {
+    position: relative;
+    width: ${pageW};
+    min-height: ${pageH};
+    margin: 12px auto;
+    padding: 12mm 14mm 10mm 14mm;
+    background: #ffffff;
+    box-shadow: 0 6px 24px rgba(15,23,42,0.12);
+    page-break-after: always;
+    break-after: page;
+    display: flex;
+    flex-direction: column;
+  }
+  .ms-page:last-child { page-break-after: auto; break-after: auto; }
+  .ms-bg-lined {
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 27px, #dbeafe 27px, #dbeafe 28px);
+    background-position: 0 18px;
+  }
+  .ms-page-badge {
+    position: absolute; top: 5mm; right: 8mm;
+    font-family: system-ui, sans-serif; font-size: 10.5px; color: #64748b;
+    border: 1px solid #cbd5e1; border-radius: 6px; padding: 1px 7px; background: #fff;
+  }
+  .ms-exam-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 10px; }
+  .ms-hdr-left { width: 42%; text-align: center; }
+  .ms-hdr-right { width: 56%; text-align: center; }
+  .ms-hdr-dept { font-size: 15pt; font-weight: 400; text-transform: uppercase; letter-spacing: 0.2px; }
+  .ms-hdr-school { font-size: 13.5pt; font-weight: 700; text-transform: uppercase; margin-top: 2px; }
+  .ms-hdr-code-big { font-size: 13.5pt; font-weight: 700; text-align: left; padding-left: 8px; margin-top: 16px; }
+  .ms-hdr-title { font-size: 15pt; font-weight: 400; text-transform: uppercase; }
+  .ms-hdr-year { font-size: 14pt; font-weight: 400; margin-top: 3px; }
+  .ms-hdr-sub { font-size: 14pt; font-weight: 400; margin-top: 3px; }
+  .ms-hdr-dur { font-size: 13pt; font-weight: 400; margin-top: 3px; }
+  .ms-student-line {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    font-size: 13.5pt; margin: 10px 0 14px 0; padding: 0 4px;
+  }
+  .ms-q-frame {
+    border: 2px solid #2589d0;
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 16px 22px;
+  }
+  .ms-q-plain { background: #ffffff; padding: 8px 4px; }
+  .ms-part-hdr { font-size: 14pt; line-height: 1.45; margin-bottom: 8px; }
+  .ms-q-stem { font-size: 14pt; line-height: 1.5; }
+  .ms-q-img { margin: 10px 0; text-align: center; }
+  .ms-q-img img, .ms-q-img svg { max-width: 72%; max-height: 62mm; object-fit: contain; border-radius: 6px; }
+  .ms-opts { display: grid; gap: 10px 18px; margin-top: 14px; font-size: 14pt; line-height: 1.45; }
+  .ms-opts-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ms-opts-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ms-opts-1 { grid-template-columns: 1fr; }
+  .ms-opt { display: flex; align-items: baseline; gap: 6px; }
+  .ms-opt-correct { color: #b91c1c; font-weight: 700; text-decoration: underline; }
+  .ms-tf-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5pt; line-height: 1.45; }
+  .ms-tf-item { padding-left: 8px; }
+  .ms-ans-pill { font-family: system-ui, sans-serif; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; }
+  .ms-pill-t { background: #dcfce7; color: #166534; }
+  .ms-pill-f { background: #ffe4e6; color: #9f1239; }
+  .ms-short-ans { margin-top: 10px; font-size: 13.5pt; color: #92400e; }
+  .ms-sol-box { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #94a3b8; font-size: 13pt; line-height: 1.5; color: #1e293b; }
+  .ms-work-space { flex: 1 1 auto; min-height: 45mm; }
+  .ms-q-frame table, .ms-q-plain table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 13pt; background: #fff; }
+  .ms-q-frame th, .ms-q-frame td, .ms-q-plain th, .ms-q-plain td { border: 1px solid #000; padding: 4px 8px; text-align: center; }
+  .katex { font-size: 1.06em; }
+  @media print {
+    html, body { background: #fff !important; }
+    .ms-page { margin: 0 !important; box-shadow: none !important; width: ${pageW}; height: ${pageH}; min-height: ${pageH}; overflow: hidden; }
+    .ms-page-badge { display: none; }
+  }
+</style>
+</head>
+<body>
+${pagesHtml}
+<script>
+  window.addEventListener('load', function() {
+    if (typeof renderMathInElement === 'function') {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false
+      });
+    }
+    ${autoPrint ? 'setTimeout(function(){ window.print(); }, 450);' : ''}
+  });
+<\/script>
+</body>
+</html>`;
+        }
+
+        function openMathStageProExportModal(questions, meta = {}) {
+          if (!Array.isArray(questions) || !questions.length) {
+            showToast('Chưa có câu hỏi nào! Hãy nạp file Word (.docx) hoặc soạn câu hỏi trước.', 'warning');
+            return;
+          }
+          const defaultCfg = {
+            dept: meta.dept || 'SỞ GD&ĐT AN GIANG',
+            school: meta.school || (state?.settings?.certSchool || ''),
+            examTitle: meta.examTitle || (document.getElementById('cfg-title')?.value?.trim() || 'ĐỀ ÔN TẬP CUỐI HỌC KÌ I'),
+            schoolYear: meta.schoolYear || 'NĂM HỌC 2026–2027',
+            subjectGrade: meta.subjectGrade || (`Môn: TOÁN – ${document.getElementById('cfg-grade')?.value || 'Lớp 11'}`),
+            durationText: meta.durationText || (`Thời gian làm bài: ${document.getElementById('cfg-duration')?.value || 90} phút, không kể thời gian phát đề`),
+            examCode: meta.examCode || (document.getElementById('cfg-pin')?.value?.trim()?.replace(/^.*-/, '') || '666'),
+            orientation: 'landscape',
+            blueFrame: true,
+            linedBg: false,
+            showAnswers: false
+          };
+
+          const htmlBody = `
+            <div class="space-y-3">
+              <div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                <div><label class="font-bold text-slate-700 block mb-0.5">Sở GD&amp;ĐT</label><input id="msp-dept" type="text" value="${escapeHtml(defaultCfg.dept)}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold" /></div>
+                <div><label class="font-bold text-slate-700 block mb-0.5">Trường (tuỳ chọn)</label><input id="msp-school" type="text" value="${escapeHtml(defaultCfg.school)}" placeholder="Để trống nếu giống mẫu Sở" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold" /></div>
+                <div><label class="font-bold text-slate-700 block mb-0.5">Mã đề</label><input id="msp-code" type="text" value="${escapeHtml(defaultCfg.examCode)}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-sky-900" /></div>
+                <div><label class="font-bold text-slate-700 block mb-0.5">Tên kỳ thi / đề</label><input id="msp-title" type="text" value="${escapeHtml(defaultCfg.examTitle)}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold" /></div>
+                <div><label class="font-bold text-slate-700 block mb-0.5">Năm học &amp; Môn</label><input id="msp-sub" type="text" value="${escapeHtml(defaultCfg.subjectGrade)}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold" /></div>
+                <div><label class="font-bold text-slate-700 block mb-0.5">Thời gian làm bài</label><input id="msp-dur" type="text" value="${escapeHtml(defaultCfg.durationText)}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold" /></div>
+              </div>
+
+              <div class="flex items-center justify-between flex-wrap gap-2 text-xs">
+                <div class="flex items-center gap-3 flex-wrap">
+                  <label class="inline-flex items-center gap-1.5 font-bold text-slate-700 cursor-pointer">
+                    <select id="msp-orient" class="px-2 py-1 rounded-lg border border-slate-300 bg-white font-bold text-xs">
+                      <option value="landscape" selected>Khổ Ngang (A4 — chuẩn MathStage Pro)</option>
+                      <option value="portrait">Khổ Dọc (A4 chuẩn)</option>
+                    </select>
+                  </label>
+                  <label class="inline-flex items-center gap-1.5 font-bold text-sky-800 cursor-pointer"><input id="msp-frame" type="checkbox" checked class="accent-sky-600" /> Viền khung xanh câu hỏi</label>
+                  <label class="inline-flex items-center gap-1.5 font-bold text-slate-700 cursor-pointer"><input id="msp-lined" type="checkbox" class="accent-sky-600" /> Kẻ dòng ngang sẵn</label>
+                  <label class="inline-flex items-center gap-1.5 font-bold text-rose-700 cursor-pointer"><input id="msp-ans" type="checkbox" class="accent-rose-600" /> Kèm đáp án &amp; bài giải</label>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button id="msp-btn-html" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition">📥 Tải HTML bảng dạy</button>
+                  <button id="msp-btn-print" type="button" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-sky-600 to-teal-600 hover:brightness-105 text-white font-extrabold shadow-sm transition">🖨️ Xuất PDF cho MathStage Pro (${questions.length} trang)</button>
+                </div>
+              </div>
+
+              <div class="text-[11.5px] text-slate-500">
+                💡 Bấm <strong>Xuất PDF cho MathStage Pro</strong> → chọn <strong>Lưu dưới dạng PDF (Save as PDF)</strong> rồi mở <strong>MathStage Pro → Chèn PDF</strong> (để nền trắng sạch để tự bật nút <strong>≡ Kẻ hàng</strong> ngay trên bảng dạy).
+              </div>
+
+              <div id="msp-preview-wrap" class="max-h-[56vh] overflow-y-auto rounded-2xl border border-slate-300 bg-slate-200/80 p-3 space-y-3 custom-scroll"></div>
+            </div>`;
+
+          openModal(`🎓 Ra đề bảng dạy kiểu MathStage Pro (${questions.length} câu = ${questions.length} trang)`, htmlBody);
+
+          const readCfg = () => ({
+            dept: document.getElementById('msp-dept')?.value?.trim() || 'SỞ GD&ĐT AN GIANG',
+            school: document.getElementById('msp-school')?.value?.trim() || '',
+            examCode: document.getElementById('msp-code')?.value?.trim() || '666',
+            examTitle: document.getElementById('msp-title')?.value?.trim() || 'ĐỀ ÔN TẬP CUỐI HỌC KÌ I',
+            schoolYear: defaultCfg.schoolYear,
+            subjectGrade: document.getElementById('msp-sub')?.value?.trim() || 'Môn: TOÁN – Lớp 11',
+            durationText: document.getElementById('msp-dur')?.value?.trim() || 'Thời gian làm bài: 90 phút, không kể thời gian phát đề',
+            orientation: document.getElementById('msp-orient')?.value || 'landscape',
+            blueFrame: Boolean(document.getElementById('msp-frame')?.checked),
+            linedBg: Boolean(document.getElementById('msp-lined')?.checked),
+            showAnswers: Boolean(document.getElementById('msp-ans')?.checked)
+          });
+
+          const renderPreview = () => {
+            const wrap = document.getElementById('msp-preview-wrap');
+            if (!wrap) return;
+            const cfg = readCfg();
+            const { pagesHtml } = buildMathStagePagesHtml(questions.slice(0, 6), cfg);
+            wrap.innerHTML = `<style>
+              #msp-preview-wrap .ms-page { position:relative; background:#fff; border-radius:10px; padding:18px 22px 46px 22px; box-shadow:0 2px 10px rgba(0,0,0,.08); font-family:"Times New Roman",Times,serif; color:#000; }
+              #msp-preview-wrap .ms-bg-lined { background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,#dbeafe 25px,#dbeafe 26px); }
+              #msp-preview-wrap .ms-page-badge { position:absolute; top:8px; right:10px; font-family:system-ui,sans-serif; font-size:10px; color:#64748b; border:1px solid #cbd5e1; border-radius:6px; padding:1px 6px; background:#fff; }
+              #msp-preview-wrap .ms-exam-header { display:flex; justify-content:space-between; gap:12px; margin-bottom:8px; text-align:center; }
+              #msp-preview-wrap .ms-hdr-left { width:42%; } #msp-preview-wrap .ms-hdr-right { width:56%; }
+              #msp-preview-wrap .ms-hdr-dept, #msp-preview-wrap .ms-hdr-title { font-size:15px; text-transform:uppercase; }
+              #msp-preview-wrap .ms-hdr-school { font-size:13.5px; font-weight:700; text-transform:uppercase; }
+              #msp-preview-wrap .ms-hdr-code-big { font-size:13.5px; font-weight:700; text-align:left; margin-top:10px; }
+              #msp-preview-wrap .ms-hdr-year, #msp-preview-wrap .ms-hdr-sub, #msp-preview-wrap .ms-hdr-dur { font-size:13.5px; margin-top:2px; }
+              #msp-preview-wrap .ms-student-line { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:13.5px; margin:8px 0 12px 0; }
+              #msp-preview-wrap .ms-q-frame { border:2px solid #2589d0; border-radius:12px; background:#fff; padding:14px 18px; }
+              #msp-preview-wrap .ms-part-hdr, #msp-preview-wrap .ms-q-stem { font-size:14.5px; line-height:1.5; }
+              #msp-preview-wrap .ms-part-hdr { margin-bottom:6px; }
+              #msp-preview-wrap .ms-opts { display:grid; gap:8px 14px; margin-top:10px; font-size:14.5px; }
+              #msp-preview-wrap .ms-opts-4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+              #msp-preview-wrap .ms-opts-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+              #msp-preview-wrap .ms-opts-1 { grid-template-columns:1fr; }
+              #msp-preview-wrap .ms-opt { display:flex; gap:5px; align-items:baseline; }
+              #msp-preview-wrap .ms-opt-correct { color:#b91c1c; font-weight:700; text-decoration:underline; }
+              #msp-preview-wrap .ms-tf-list { margin-top:8px; display:flex; flex-direction:column; gap:5px; font-size:14px; }
+              #msp-preview-wrap .ms-q-img { margin:8px 0; text-align:center; }
+              #msp-preview-wrap .ms-q-img img { max-width:68%; max-height:180px; object-fit:contain; }
+              #msp-preview-wrap .ms-work-space { min-height:48px; }
+              #msp-preview-wrap table { border-collapse:collapse; width:100%; margin:6px 0; font-size:13px; }
+              #msp-preview-wrap th, #msp-preview-wrap td { border:1px solid #000; padding:3px 6px; text-align:center; }
+            </style>${pagesHtml}${questions.length > 6 ? `<div class="text-center text-xs font-bold text-slate-600 py-2">… còn ${questions.length - 6} trang nữa (sẽ xuất đầy đủ cả ${questions.length} trang khi bấm Xuất PDF) …</div>` : ''}`;
+            if (typeof renderMath === 'function') renderMath(wrap);
+          };
+
+          ['msp-dept','msp-school','msp-code','msp-title','msp-sub','msp-dur','msp-orient','msp-frame','msp-lined','msp-ans'].forEach((id) => {
+            document.getElementById(id)?.addEventListener('input', renderPreview);
+            document.getElementById(id)?.addEventListener('change', renderPreview);
+          });
+
+          document.getElementById('msp-btn-print')?.addEventListener('click', () => {
+            const cfg = readCfg();
+            const docHtml = buildMathStageStandaloneDocument(questions, cfg, true);
+            const w = window.open('', '_blank');
+            if (!w) { showToast('Trình duyệt đang chặn cửa sổ bật lên — hãy cho phép Pop-up để xuất PDF!', 'warning'); return; }
+            w.document.open();
+            w.document.write(docHtml);
+            w.document.close();
+          });
+
+          document.getElementById('msp-btn-html')?.addEventListener('click', () => {
+            const cfg = readCfg();
+            const docHtml = buildMathStageStandaloneDocument(questions, cfg, false);
+            const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            const safeName = (cfg.examTitle || 'De_MathStage_Pro').replace(/[^A-Za-z0-9À-Ỵà-ỵ_-]+/g, '_').slice(0, 48);
+            a.download = `${safeName}_MathStagePro.html`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+            showToast(`✓ Đã tải file bảng dạy ${questions.length} trang kiểu MathStage Pro!`, 'success');
+          });
+
+          renderPreview();
+        }
+        window.openMathStageProExportModal = openMathStageProExportModal;
+
+        document.getElementById('dx3-btn-mathstage')?.addEventListener('click', () => {
+          openMathStageProExportModal(dx3.questions, dx3.headerMeta || {});
+        });
+        document.getElementById('btn-dq-mathstage')?.addEventListener('click', () => {
+          openMathStageProExportModal(state.draftQuestions || [], dx3.headerMeta || {});
         });
       })();
 
