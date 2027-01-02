@@ -1157,6 +1157,34 @@
                         <span>✨ Vẽ hình AI chạy ngầm (mở Bước 2 ngay)</span>
                       </label>
                     </div>
+                    <div class="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-200/90 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                      <div class="sm:col-span-5">
+                        <label for="ai-gen-source" class="block text-[11px] font-extrabold text-indigo-900 mb-0.5">Nguồn sinh câu hỏi</label>
+                        <select id="ai-gen-source" class="w-full px-2 py-1 rounded-lg border border-indigo-200 bg-white text-xs font-bold text-slate-800 outline-none focus:border-indigo-500">
+                          <option value="auto" selected>✨ AI sáng tạo + Chống lặp (dự phòng Tham số 10–12)</option>
+                          <option value="parametric">⚡ Bộ sinh tham số hóa 10–11–12 (0 tốn API — không trùng)</option>
+                          <option value="qbank_mix">📚 Trộn Kho câu hỏi của thầy + Tham số hóa (0 tốn API)</option>
+                        </select>
+                      </div>
+                      <div class="sm:col-span-4">
+                        <label for="ai-realworld-theme" class="block text-[11px] font-extrabold text-indigo-900 mb-0.5">Bối cảnh bài toán thực tế</label>
+                        <select id="ai-realworld-theme" class="w-full px-2 py-1 rounded-lg border border-indigo-200 bg-white text-xs font-bold text-slate-800 outline-none focus:border-indigo-500">
+                          <option value="random" selected>🎲 Đa dạng ngẫu nhiên</option>
+                          <option value="kinhte">💰 Kinh tế – Tài chính – Lãi suất</option>
+                          <option value="xaydung">🏗️ Kỹ thuật – Xây dựng – Kiến trúc</option>
+                          <option value="nongnghiep">🌾 Nông nghiệp – Thủy sản ĐBSCL</option>
+                          <option value="giaothong">🚗 Giao thông – Chuyển động – Vật lý</option>
+                          <option value="doisong">⚽ Thể thao – Y tế – Đời sống</option>
+                          <option value="congnghe">💻 Công nghệ – Dữ liệu – AI</option>
+                        </select>
+                      </div>
+                      <div class="sm:col-span-3 flex items-center sm:justify-end pt-3 sm:pt-4">
+                        <label class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-800 cursor-pointer select-none" title="Tự động tránh lặp lại các câu hỏi đã xuất hiện trong các đề trước và kho đề gần đây">
+                          <input id="ai-anti-repeat" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-emerald-600" />
+                          <span>🛡️ Chống lặp đề cũ</span>
+                        </label>
+                      </div>
+                    </div>
                     <div class="flex items-center gap-2 pt-0.5">
                       <button id="btn-gemini-generate-exam" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-blue-700 to-indigo-600 hover:from-blue-800 hover:to-indigo-700 text-white text-[14.5px] font-extrabold shadow-md shadow-blue-200 transition flex items-center justify-center gap-2">
                         <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
@@ -1260,6 +1288,15 @@
                     <button id="dx3-btn-mathstage" type="button" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-sky-600 via-cyan-600 to-teal-600 hover:brightness-105 text-white text-[12.5px] font-extrabold shadow-md shadow-sky-500/20 transition flex items-center justify-center gap-1.5" title="Chuyển file Word thành đề bảng dạy 1 câu / trang có khung viền xanh & chừa dòng giải bài giống MathStage Pro">
                       <span>🎓 Ra đề kiểu MathStage Pro (1 câu / trang)</span>
                     </button>
+                    <div class="grid grid-cols-2 gap-1.5">
+                      <button id="dx3-btn-save-qbank" type="button" class="py-1.5 px-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-[11.5px] font-extrabold transition flex items-center justify-center gap-1" title="Lưu toàn bộ câu hỏi của đề Word hiện tại vào Kho câu hỏi để trộn đề sau này">
+                        <span>💾 Lưu vào Kho</span>
+                      </button>
+                      <label for="dx3-batch-qbank-input" class="py-1.5 px-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-900 border border-purple-300 text-[11.5px] font-extrabold transition flex items-center justify-center gap-1 cursor-pointer" title="Chọn cùng lúc nhiều file Word (.docx) để nạp hàng loạt vào Kho câu hỏi">
+                        <input id="dx3-batch-qbank-input" type="file" accept=".docx" multiple class="hidden" />
+                        <span>📚 Nạp nhiều Word</span>
+                      </label>
+                    </div>
                   </div>
                 </div>
 
@@ -7249,6 +7286,412 @@ function jsonOut(o) {
         showToast('Đã lưu Gemini API Key trên máy này!', 'success');
       });
 
+      
+      // ==================== PARAMETRIC MATH GENERATOR ENGINE (TOÁN 10-11-12 KNTT — 0 API, HÀNG NGHÌN BIẾN THỂ) ====================
+      function generateParametricMathExam({ grades = ['12'], counts = { p1: 6, p2: 2, p3: 2, p4: 1 }, levelQueue = [], chosenChaps = [], qBank = [], avoidStems = new Set(), contextTheme = 'random' }) {
+        const randInt = (lo, hi) => Math.floor(Math.random() * (hi - lo + 1)) + lo;
+        const pickOne = (arr) => arr[Math.floor(Math.random() * arr.length)];
+        const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) { const t = a % b; a = b; b = t; } return a || 1; };
+        const fmtFrac = (n, d) => {
+          if (d < 0) { n = -n; d = -d; }
+          const g = gcd(n, d); n /= g; d /= g;
+          if (d === 1) return `${n}`;
+          return n < 0 ? `-\\dfrac{${-n}}{${d}}` : `\\dfrac{${n}}{${d}}`;
+        };
+        const signed = (n, sym = '') => (n >= 0 ? `+ ${n}${sym}` : `- ${-n}${sym}`);
+        const shuffleMcq = (correct, wrongs) => {
+          const uniq = [correct];
+          for (const w of wrongs) {
+            if (w && !uniq.includes(w)) uniq.push(w);
+            if (uniq.length === 4) break;
+          }
+          let pad = 1;
+          while (uniq.length < 4) { const cand = `$${pad++}$`; if (!uniq.includes(cand)) uniq.push(cand); }
+          const tagged = uniq.map((t, i) => ({ t, ok: i === 0 }));
+          for (let i = tagged.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [tagged[i], tagged[j]] = [tagged[j], tagged[i]];
+          }
+          return { options: tagged.map((x) => x.t), answerIndex: tagged.findIndex((x) => x.ok) };
+        };
+
+        const gSet = grades.map(String);
+        const rwActors = {
+          kinhte: ['một xưởng sản xuất', 'một cửa hàng nông sản', 'một doanh nghiệp khởi nghiệp'],
+          xaydung: ['một đội kỹ sư xây dựng', 'một xưởng cơ khí', 'một công trình cầu đường'],
+          nongnghiep: ['một hợp tác xã tại An Giang', 'một trang trại lúa gạo ĐBSCL', 'một cơ sở nuôi cá tra'],
+          giaothong: ['một ô tô thử nghiệm', 'một đoàn tàu cao tốc', 'một thiết bị bay không người lái'],
+          doisong: ['một câu lạc bộ thể thao trường THPT', 'một trung tâm y tế', 'một lớp học STEM'],
+          congnghe: ['một hệ thống cảm biến AI', 'một máy chủ phân tích dữ liệu', 'một robot tự hành'],
+          random: ['một hợp tác xã tại An Giang', 'một kỹ sư xây dựng', 'một doanh nghiệp địa phương', 'một phòng thí nghiệm vật lý', 'một xưởng cơ khí']
+        };
+        const actor = () => pickOne(rwActors[contextTheme] || rwActors.random);
+
+        // --- P1 GENERATORS BY GRADE ---
+        const P1_GEN = {
+          '10': [
+            () => {
+              const a = randInt(1, 3), h = randInt(-4, 4), k = randInt(-5, 5);
+              const b = -2 * a * h, c = a * h * h + k;
+              const mcq = shuffleMcq(`$I(${h}; ${k})$`, [`$I(${-h}; ${k})$`, `$I(${h}; ${-k})$`, `$I(${2 * h}; ${k})$`]);
+              return { part: 'p1', grade: '10', topic: '[Lớp 10] Hàm số bậc hai', level: 'Nhận biết', text: `Tọa độ đỉnh $I$ của parabol $(P): y = ${a === 1 ? '' : a}x^2 ${b !== 0 ? signed(b, 'x') : ''} ${c !== 0 ? signed(c) : ''}$ là`, ...mcq, explanation: `Hoành độ đỉnh $x_I = -\\dfrac{b}{2a} = ${h}$, tung độ $y_I = y(${h}) = ${k}$. Vậy $I(${h}; ${k})$.` };
+            },
+            () => {
+              const x1 = randInt(-4, 5), y1 = randInt(-4, 5), x2 = randInt(-4, 5), y2 = randInt(-4, 5);
+              const dot = x1 * x2 + y1 * y2;
+              const mcq = shuffleMcq(`$${dot}$`, [`$${dot + 2}$`, `$${x1 * y2 + x2 * y1}$`, `$${dot - 3}$`, `$${-dot || 4}$`]);
+              return { part: 'p1', grade: '10', topic: '[Lớp 10] Tích vô hướng Oxy', level: 'Nhận biết', text: `Trong mặt phẳng $Oxy$, cho $\\vec{u} = (${x1}; ${y1})$ và $\\vec{v} = (${x2}; ${y2})$. Giá trị của tích vô hướng $\\vec{u}\\cdot\\vec{v}$ bằng`, ...mcq, explanation: `$\\vec{u}\\cdot\\vec{v} = (${x1})(${x2}) + (${y1})(${y2}) = ${dot}$.` };
+            },
+            () => {
+              const a = randInt(1, 6), b = randInt(-6, 6) || 2, c = randInt(-9, 9);
+              const mcq = shuffleMcq(`$\\vec{n} = (${a}; ${b})$`, [`$\\vec{n} = (${-b}; ${a})$`, `$\\vec{n} = (${b}; ${a})$`, `$\\vec{n} = (${a}; ${-b})$`]);
+              return { part: 'p1', grade: '10', topic: '[Lớp 10] Đường thẳng Oxy', level: 'Nhận biết', text: `Trong mặt phẳng $Oxy$, một vectơ pháp tuyến của đường thẳng $\\Delta: ${a}x ${signed(b, 'y')} ${c !== 0 ? signed(c) : ''} = 0$ là`, ...mcq, explanation: `Đường thẳng $ax + by + c = 0$ có một vectơ pháp tuyến là $\\vec{n} = (a; b) = (${a}; ${b})$.` };
+            },
+            () => {
+              const a = randInt(-5, 5), b = randInt(-5, 5), r = randInt(2, 7);
+              const mcq = shuffleMcq(`$I(${a}; ${b}),\\ R = ${r}$`, [`$I(${-a}; ${-b}),\\ R = ${r}$`, `$I(${a}; ${b}),\\ R = ${r * r}$`, `$I(${b}; ${a}),\\ R = ${r}$`]);
+              return { part: 'p1', grade: '10', topic: '[Lớp 10] Đường tròn Oxy', level: 'Nhận biết', text: `Đường tròn $(C): (x ${signed(-a)})^2 + (y ${signed(-b)})^2 = ${r * r}$ có tâm $I$ và bán kính $R$ là`, ...mcq, explanation: `Từ phương trình $(x-a)^2+(y-b)^2=R^2$ suy ra $I(${a};${b})$ và $R = \\sqrt{${r * r}} = ${r}$.` };
+            },
+            () => {
+              const n = randInt(6, 11), k = randInt(2, 3);
+              const comb = (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = (r * (n - i + 1)) / i; return Math.round(r); };
+              const ans = comb(n, k);
+              const mcq = shuffleMcq(`$${ans}$`, [`$${ans * k}$`, `$${ans + n}$`, `$${Math.max(1, ans - k)}$`]);
+              return { part: 'p1', grade: '10', topic: '[Lớp 10] Tổ hợp – Xác suất', level: 'Thông hiểu', text: `Từ một nhóm gồm $${n}$ học sinh, số cách chọn ra một ban cán sự gồm $${k}$ bạn (không phân biệt chức vụ) là`, ...mcq, explanation: `Số cách chọn là tổ hợp $C_{${n}}^{${k}} = ${ans}$.` };
+            }
+          ],
+          '11': [
+            () => {
+              const degs = [30, 45, 60, 120, 135, 150, 210, 225, 240, 300, 315, 330];
+              const deg = pickOne(degs);
+              const g = gcd(deg, 180);
+              const num = deg / g, den = 180 / g;
+              const ans = `$\\dfrac{${num === 1 ? '' : num}\\pi}{${den}}$`;
+              const w1 = `$\\dfrac{${num + 1}\\pi}{${den}}$`, w2 = `$\\dfrac{${num === 1 ? '' : num}\\pi}{${den + 1}}$`, w3 = `$\\dfrac{${Math.max(1, num - 1) || 2}\\pi}{${den + 2}}$`;
+              const mcq = shuffleMcq(ans, [w1, w2, w3]);
+              return { part: 'p1', grade: '11', topic: '[Lớp 11] Góc lượng giác', level: 'Nhận biết', text: `Đổi số đo góc $${deg}^\\circ$ sang đơn vị rađian, ta được kết quả là`, ...mcq, explanation: `$${deg}^\\circ = ${deg} \\cdot \\dfrac{\\pi}{180} = ${ans.slice(1, -1)}$.` };
+            },
+            () => {
+              const u1 = randInt(-5, 9), d = randInt(2, 7) * pickOne([1, -1]), n = randInt(6, 15);
+              const un = u1 + (n - 1) * d;
+              const mcq = shuffleMcq(`$${un}$`, [`$${un + d}$`, `$${un - d}$`, `$${u1 + n * d}$`, `$${un + 2}$`]);
+              return { part: 'p1', grade: '11', topic: '[Lớp 11] Cấp số cộng', level: 'Nhận biết', text: `Cho cấp số cộng $(u_n)$ có $u_1 = ${u1}$ và công sai $d = ${d}$. Giá trị của $u_{${n}}$ bằng`, ...mcq, explanation: `$u_{${n}} = u_1 + (${n}-1)d = ${u1} + ${n - 1}\\cdot(${d}) = ${un}$.` };
+            },
+            () => {
+              const u1 = randInt(1, 5), q = pickOne([2, 3, -2]), n = randInt(4, 6);
+              const un = u1 * Math.pow(q, n - 1);
+              const mcq = shuffleMcq(`$${un}$`, [`$${un * q}$`, `$${Math.round(un / q)}$`, `$${u1 + (n - 1) * q}$`, `$${-un}$`]);
+              return { part: 'p1', grade: '11', topic: '[Lớp 11] Cấp số nhân', level: 'Nhận biết', text: `Cho cấp số nhân $(u_n)$ có $u_1 = ${u1}$ và công bội $q = ${q}$. Số hạng $u_{${n}}$ bằng`, ...mcq, explanation: `$u_{${n}} = u_1 \\cdot q^{${n - 1}} = ${u1} \\cdot (${q})^{${n - 1}} = ${un}$.` };
+            },
+            () => {
+              const a = randInt(2, 9), b = randInt(-7, 7) || 3, c = randInt(1, 5), d = randInt(-5, 5) || 1;
+              const ans = `$${fmtFrac(a, c)}$`;
+              const mcq = shuffleMcq(ans, [`$${fmtFrac(b, d)}$`, `$${fmtFrac(a + 1, c)}$`, `$0$`, `$+\\infty$`]);
+              return { part: 'p1', grade: '11', topic: '[Lớp 11] Giới hạn dãy số', level: 'Nhận biết', text: `Giá trị của giới hạn $\\lim\\limits_{n \\to +\\infty} \\dfrac{${a}n ${signed(b)}}{${c === 1 ? '' : c}n ${signed(d)}}$ bằng`, ...mcq, explanation: `Chia cả tử và mẫu cho $n$, ta được $\\lim\\limits_{n \\to +\\infty} \\dfrac{${a} ${signed(b)}/n}{${c} ${signed(d)}/n} = ${fmtFrac(a, c)}$.` };
+            },
+            () => {
+              const a = pickOne([2, 3, 5]), k = randInt(2, 5), m = randInt(-3, 4);
+              const rhs = Math.pow(a, k);
+              const x = k - m;
+              const mcq = shuffleMcq(`$x = ${x}$`, [`$x = ${x + 1}$`, `$x = ${k + m}$`, `$x = ${rhs - m}$`, `$x = ${x - 2}$`]);
+              return { part: 'p1', grade: '11', topic: '[Lớp 11] Phương trình mũ', level: 'Thông hiểu', text: `Nghiệm của phương trình $${a}^{x ${m !== 0 ? signed(m) : ''}} = ${rhs}$ là`, ...mcq, explanation: `$${a}^{x ${m !== 0 ? signed(m) : ''}} = ${a}^{${k}} \\Leftrightarrow x ${m !== 0 ? signed(m) : ''} = ${k} \\Leftrightarrow x = ${x}$.` };
+            },
+            () => {
+              const a = randInt(1, 4), b = randInt(-5, 5) || 2, c = randInt(-6, 6), x0 = randInt(-2, 3);
+              const val = 3 * a * x0 * x0 + 2 * b * x0 + c;
+              const mcq = shuffleMcq(`$${val}$`, [`$${val + 2}$`, `$${val - 3}$`, `$${a * x0 * x0 * x0 + b * x0 * x0 + c * x0}$`, `$${val + 5}$`]);
+              return { part: 'p1', grade: '11', topic: '[Lớp 11] Đạo hàm', level: 'Thông hiểu', text: `Cho hàm số $f(x) = ${a === 1 ? '' : a}x^3 ${signed(b, 'x^2')} ${c !== 0 ? signed(c, 'x') : ''} + 1$. Giá trị của $f'(${x0})$ bằng`, ...mcq, explanation: `Ta có $f'(x) = ${3 * a}x^2 ${signed(2 * b, 'x')} ${c !== 0 ? signed(c) : ''}$, suy ra $f'(${x0}) = ${val}$.` };
+            }
+          ],
+          '12': [
+            () => {
+              const a = randInt(2, 7), b = randInt(-6, 6) || 1, c = randInt(1, 4), d = randInt(-5, 5) || -2;
+              const ans = `$y = ${fmtFrac(a, c)}$`;
+              const mcq = shuffleMcq(ans, [`$y = ${fmtFrac(-d, c)}$`, `$x = ${fmtFrac(a, c)}$`, `$y = ${fmtFrac(b, d)}$`, `$y = ${a}$`]);
+              return { part: 'p1', grade: '12', topic: '[Lớp 12] Đường tiệm cận', level: 'Nhận biết', text: `Tiệm cận ngang của đồ thị hàm số $y = \\dfrac{${a}x ${signed(b)}}{${c === 1 ? '' : c}x ${signed(d)}}$ là đường thẳng`, ...mcq, explanation: `Ta có $\\lim\\limits_{x \\to \\pm\\infty} y = ${fmtFrac(a, c)}$, nên tiệm cận ngang là $y = ${fmtFrac(a, c)}$.` };
+            },
+            () => {
+              const a = randInt(1, 5), b = randInt(-6, 6) || 2, c = randInt(-6, 6) || -1, d = randInt(-8, 8);
+              const mcq = shuffleMcq(`$\\vec{n} = (${a}; ${b}; ${c})$`, [`$\\vec{n} = (${a}; ${-b}; ${c})$`, `$\\vec{n} = (${a}; ${b}; ${d})$`, `$\\vec{n} = (${b}; ${c}; ${d})$`]);
+              return { part: 'p1', grade: '12', topic: '[Lớp 12] Phương trình mặt phẳng Oxyz', level: 'Nhận biết', text: `Trong không gian $Oxyz$, một vectơ pháp tuyến của mặt phẳng $(P): ${a === 1 ? '' : a}x ${signed(b, 'y')} ${signed(c, 'z')} ${d !== 0 ? signed(d) : ''} = 0$ là`, ...mcq, explanation: `Mặt phẳng $Ax+By+Cz+D=0$ có một vectơ pháp tuyến $\\vec{n}=(A;B;C)=(${a};${b};${c})$.` };
+            },
+            () => {
+              const x1 = randInt(-3, 4), y1 = randInt(-3, 4), z1 = randInt(-3, 4);
+              const x2 = x1 + 2 * randInt(-3, 3), y2 = y1 + 2 * randInt(-3, 3), z2 = z1 + 2 * randInt(-3, 3);
+              const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, mz = (z1 + z2) / 2;
+              const mcq = shuffleMcq(`$M(${mx}; ${my}; ${mz})$`, [`$M(${x1 + x2}; ${y1 + y2}; ${z1 + z2})$`, `$M(${mx + 1}; ${my}; ${mz})$`, `$M(${x2 - x1}; ${y2 - y1}; ${z2 - z1})$`]);
+              return { part: 'p1', grade: '12', topic: '[Lớp 12] Hệ tọa độ Oxyz', level: 'Nhận biết', text: `Trong không gian $Oxyz$, cho $A(${x1}; ${y1}; ${z1})$ và $B(${x2}; ${y2}; ${z2})$. Tọa độ trung điểm $M$ của đoạn thẳng $AB$ là`, ...mcq, explanation: `$M\\left(\\dfrac{${x1}+${x2}}{2}; \\dfrac{${y1}+${y2}}{2}; \\dfrac{${z1}+${z2}}{2}\\right) = (${mx}; ${my}; ${mz})$.` };
+            },
+            () => {
+              const p = randInt(1, 3), q = randInt(-4, 4) || 2, u = randInt(1, 3);
+              const val = p * u * u * u + q * u;
+              const mcq = shuffleMcq(`$${val}$`, [`$${val + 2}$`, `$${val - 3}$`, `$${3 * p * u * u + q}$`, `$${val + u}$`]);
+              return { part: 'p1', grade: '12', topic: '[Lớp 12] Tích phân xác định', level: 'Thông hiểu', text: `Giá trị của tích phân $I = \\int\\limits_{0}^{${u}} (${3 * p}x^2 ${signed(q)})\\,dx$ bằng`, ...mcq, explanation: `$I = \\left(${p === 1 ? '' : p}x^3 ${signed(q, 'x')}\\right)\\Big|_0^{${u}} = ${p}\\cdot${u}^3 ${signed(q)}\\cdot${u} = ${val}$.` };
+            },
+            () => {
+              const pb = pickOne([0.4, 0.5, 0.6, 0.8]), pab = Number((pb * pickOne([0.25, 0.5, 0.75])).toFixed(2));
+              const ans = Number((pab / pb).toFixed(2));
+              const fmt = (v) => String(v).replace('.', ',');
+              const mcq = shuffleMcq(`$${fmt(ans)}$`, [`$${fmt(Number((pab * pb).toFixed(2)))}$`, `$${fmt(Number((1 - ans).toFixed(2)))}$`, `$${fmt(Number((pab / (1 - pb + 0.01)).toFixed(2)))}$`]);
+              return { part: 'p1', grade: '12', topic: '[Lớp 12] Xác suất có điều kiện', level: 'Thông hiểu', text: `Cho hai biến cố $A, B$ có $P(B) = ${fmt(pb)}$ và $P(A \\cap B) = ${fmt(pab)}$. Xác suất có điều kiện $P(A|B)$ bằng`, ...mcq, explanation: `Theo công thức xác suất có điều kiện: $P(A|B) = \\dfrac{P(A\\cap B)}{P(B)} = \\dfrac{${fmt(pab)}}{${fmt(pb)}} = ${fmt(ans)}$.` };
+            }
+          ]
+        };
+
+        // --- P2 (ĐÚNG/SAI 4 Ý) GENERATORS ---
+        const P2_GEN = {
+          '10': [
+            () => {
+              const h = randInt(1, 4), k = randInt(-4, 3);
+              const b = -2 * h, c = h * h + k;
+              const y0 = c;
+              const t1 = true, t2 = pickOne([true, false]), t3 = pickOne([true, false]), t4 = pickOne([true, false]);
+              return {
+                part: 'p2', grade: '10', topic: '[Lớp 10] Hàm số bậc hai', level: 'Thông hiểu',
+                text: `Cho hàm số bậc hai $f(x) = x^2 ${signed(b, 'x')} ${c !== 0 ? signed(c) : ''}$ có đồ thị là parabol $(P)$. Xét tính đúng sai của các mệnh đề sau:`,
+                statements: [
+                  { text: `Trục đối xứng của $(P)$ là đường thẳng $x = ${t1 ? h : -h}$.`, isTrue: t1 },
+                  { text: `Đỉnh của parabol $(P)$ có tọa độ là $I(${h}; ${t2 ? k : k + 2})$.`, isTrue: t2 },
+                  { text: `Hàm số đồng biến trên khoảng $(${t3 ? h : -h}; +\\infty)$.`, isTrue: t3 },
+                  { text: `Đồ thị $(P)$ cắt trục tung tại điểm có tung độ bằng $${t4 ? y0 : y0 + 1}$.`, isTrue: t4 }
+                ],
+                explanation: `Ta có $x_I = ${h}$, $y_I = ${k}$, $a = 1 > 0$ nên đồng biến trên $(${h};+\\infty)$ và $f(0) = ${y0}$.`
+              };
+            }
+          ],
+          '11': [
+            () => {
+              const u1 = randInt(2, 7), d = randInt(2, 5);
+              const u5 = u1 + 4 * d, s10 = 5 * (2 * u1 + 9 * d);
+              const t2 = pickOne([true, false]), t3 = pickOne([true, false]), t4 = pickOne([true, false]);
+              return {
+                part: 'p2', grade: '11', topic: '[Lớp 11] Cấp số cộng', level: 'Thông hiểu',
+                text: `Cho cấp số cộng $(u_n)$ có $u_1 = ${u1}$ và công sai $d = ${d}$. Xét tính đúng sai của các mệnh đề sau:`,
+                statements: [
+                  { text: `Số hạng thứ hai của cấp số cộng là $u_2 = ${u1 + d}$.`, isTrue: true },
+                  { text: `Số hạng thứ năm của cấp số cộng là $u_5 = ${t2 ? u5 : u5 + d}$.`, isTrue: t2 },
+                  { text: `Công thức số hạng tổng quát là $u_n = ${d}n ${t3 ? signed(u1 - d) : signed(u1 + d)}$.`, isTrue: t3 },
+                  { text: `Tổng $10$ số hạng đầu tiên bằng $S_{10} = ${t4 ? s10 : s10 + 10}$.`, isTrue: t4 }
+                ],
+                explanation: `Ta có $u_2=${u1 + d}$, $u_5=${u5}$, $u_n = ${d}n ${signed(u1 - d)}$, $S_{10} = \\dfrac{10(2u_1+9d)}{2} = ${s10}$.`
+              };
+            }
+          ],
+          '12': [
+            () => {
+              const m = randInt(1, 3), c0 = randInt(-3, 4);
+              // f(x) = x^3 - 3m^2 x + c0 -> f'(x) = 3x^2 - 3m^2 = 0 at x = ±m
+              const fMax = 2 * m * m * m + c0, fMin = -2 * m * m * m + c0;
+              const t2 = pickOne([true, false]), t3 = pickOne([true, false]), t4 = pickOne([true, false]);
+              return {
+                part: 'p2', grade: '12', topic: '[Lớp 12] Khảo sát hàm số bậc 3', level: 'Thông hiểu',
+                text: `Cho hàm số $f(x) = x^3 - ${3 * m * m}x ${c0 !== 0 ? signed(c0) : ''}$. Xét tính đúng sai của các mệnh đề sau:`,
+                statements: [
+                  { text: `Đạo hàm của hàm số là $f'(x) = 3x^2 - ${3 * m * m}$.`, isTrue: true },
+                  { text: `Hàm số đồng biến trên khoảng $(-${m}; ${m})$.`, isTrue: false },
+                  { text: `Giá trị cực đại của hàm số bằng $${t3 ? fMax : fMax + 2}$.`, isTrue: t3 },
+                  { text: `Giá trị cực tiểu của hàm số bằng $${t4 ? fMin : fMin - 2}$.`, isTrue: t4 }
+                ],
+                explanation: `$f'(x)=3x^2-${3 * m * m}=0 \\Leftrightarrow x=\\pm ${m}$. Hàm số nghịch biến trên $(-${m};${m})$, $y_{CĐ}=f(-${m})=${fMax}$, $y_{CT}=f(${m})=${fMin}$.`
+              };
+            },
+            () => {
+              const a = randInt(1, 3), b = randInt(-3, 3) || 2, c = randInt(-3, 3) || -2;
+              const d0 = -(a * 1 + b * 2 + c * 0);
+              const t2 = pickOne([true, false]), t3 = pickOne([true, false]);
+              const norm2 = a * a + b * b + c * c;
+              return {
+                part: 'p2', grade: '12', topic: '[Lớp 12] Mặt phẳng Oxyz', level: 'Thông hiểu',
+                text: `Trong không gian $Oxyz$, cho mặt phẳng $(P): ${a === 1 ? '' : a}x ${signed(b, 'y')} ${signed(c, 'z')} ${d0 !== 0 ? signed(d0) : ''} = 0$. Xét tính đúng sai của các mệnh đề sau:`,
+                statements: [
+                  { text: `Một vectơ pháp tuyến của $(P)$ là $\\vec{n} = (${a}; ${b}; ${c})$.`, isTrue: true },
+                  { text: `Điểm $A(1; 2; 0)$ thuộc mặt phẳng $(P)$.`, isTrue: true },
+                  { text: `Độ dài vectơ pháp tuyến $\\vec{n}$ bằng $\\sqrt{${t2 ? norm2 : norm2 + 3}}$.`, isTrue: t2 },
+                  { text: `Gốc tọa độ $O(0;0;0)$ nằm trên mặt phẳng $(P)$.`, isTrue: d0 === 0 }
+                ],
+                explanation: `Thay $A(1;2;0)$ vào $(P)$ được $0$ nên $A\\in(P)$; $|\\vec{n}|=\\sqrt{${norm2}}$; thay $O(0;0;0)$ được $${d0}$.`
+              };
+            }
+          ]
+        };
+
+        // --- P3 (TRẢ LỜI NGẮN — THỰC TẾ & TÍNH TOÁN) GENERATORS ---
+        const P3_GEN = {
+          '10': [
+            () => {
+              const a = randInt(4, 10), b = randInt(4, 10);
+              const s = Number((0.5 * a * b * 0.5).toFixed(2));
+              const ans = String(s).replace('.', ',');
+              return {
+                part: 'p3', grade: '10', topic: '[Lớp 10] Hệ thức lượng tam giác', level: 'Thông hiểu',
+                text: `Tại ${actor()}, người ta đo một khu đất hình tam giác $ABC$ có $AB = ${a}\\text{ m}$, $AC = ${b}\\text{ m}$ và $\\widehat{BAC} = 30^\\circ$. Tính diện tích khu đất đó (đơn vị $\\text{m}^2$).`,
+                shortAnswer: ans, tolerance: 0.01,
+                explanation: `$S = \\dfrac{1}{2}AB\\cdot AC\\cdot\\sin 30^\\circ = \\dfrac{1}{2}\\cdot${a}\\cdot${b}\\cdot\\dfrac{1}{2} = ${ans}\\ (\\text{m}^2)$.`
+              };
+            }
+          ],
+          '11': [
+            () => {
+              const u1 = randInt(12, 24), d = randInt(2, 4), n = randInt(10, 18);
+              const total = (n * (2 * u1 + (n - 1) * d)) / 2;
+              return {
+                part: 'p3', grade: '11', topic: '[Lớp 11] Ứng dụng cấp số cộng', level: 'Vận dụng',
+                text: `Một hội trường được thiết kế gồm $${n}$ hàng ghế, hàng đầu tiên có $${u1}$ ghế và mỗi hàng sau nhiều hơn hàng ngay trước nó $${d}$ ghế. Hỏi hội trường đó có tất cả bao nhiêu ghế?`,
+                shortAnswer: String(total), tolerance: 0.01,
+                explanation: `Số ghế lập thành cấp số cộng $u_1=${u1}, d=${d}$. Tổng số ghế $S_{${n}} = \\dfrac{${n}(2\\cdot${u1}+${n - 1}\\cdot${d})}{2} = ${total}$.`
+              };
+            },
+            () => {
+              const pa = pickOne([0.4, 0.5, 0.6]), pb = pickOne([0.3, 0.4, 0.5]);
+              const ans = Number((pa + pb - pa * pb).toFixed(2));
+              const fmt = (v) => String(v).replace('.', ',');
+              return {
+                part: 'p3', grade: '11', topic: '[Lớp 11] Quy tắc cộng xác suất', level: 'Thông hiểu',
+                text: `Tại ${actor()}, hai thiết bị cảm biến $A$ và $B$ hoạt động độc lập với xác suất phát hiện lỗi lần lượt là $${fmt(pa)}$ và $${fmt(pb)}$. Tính xác suất để có ít nhất một thiết bị phát hiện lỗi.`,
+                shortAnswer: fmt(ans), tolerance: 0.01,
+                explanation: `$P(A\\cup B) = P(A) + P(B) - P(A)P(B) = ${fmt(pa)} + ${fmt(pb)} - ${fmt(pa)}\\cdot${fmt(pb)} = ${fmt(ans)}$.`
+              };
+            }
+          ],
+          '12': [
+            () => {
+              const k = randInt(2, 5), x0 = randInt(1, 3), y0 = randInt(-2, 3), z0 = randInt(1, 4);
+              // Plane 2x - y + 2z + d = 0 -> norm = 3
+              const d = randInt(-5, 5);
+              const num = Math.abs(2 * x0 - y0 + 2 * z0 + d);
+              const val = Number((num / 3).toFixed(2));
+              const fmt = (v) => String(v).replace('.', ',');
+              return {
+                part: 'p3', grade: '12', topic: '[Lớp 12] Khoảng cách Oxyz', level: 'Thông hiểu',
+                text: `Trong không gian $Oxyz$, tính khoảng cách từ điểm $M(${x0}; ${y0}; ${z0})$ đến mặt phẳng $(P): 2x - y + 2z ${d !== 0 ? signed(d) : ''} = 0$ (làm tròn đến hàng phần trăm nếu cần).`,
+                shortAnswer: fmt(val), tolerance: 0.02,
+                explanation: `$d(M,(P)) = \\dfrac{|2(${x0}) - (${y0}) + 2(${z0}) ${signed(d)}|}{\\sqrt{2^2+(-1)^2+2^2}} = \\dfrac{${num}}{3} \\approx ${fmt(val)}$.`
+              };
+            },
+            () => {
+              const v0 = randInt(4, 12), a = randInt(2, 6), t = randInt(3, 6);
+              const dist = v0 * t + 0.5 * a * t * t;
+              return {
+                part: 'p3', grade: '12', topic: '[Lớp 12] Ứng dụng tích phân chuyển động', level: 'Vận dụng',
+                text: `Trong thử nghiệm tại ${actor()}, một vật chuyển động thẳng với vận tốc $v(t) = ${a}t + ${v0}\\ (\\text{m/s})$. Tính quãng đường (mét) vật đi được trong $${t}$ giây đầu tiên.`,
+                shortAnswer: String(dist), tolerance: 0.01,
+                explanation: `$s = \\int\\limits_0^{${t}} (${a}t + ${v0})\\,dt = \\left(${a / 2}t^2 + ${v0}t\\right)\\Big|_0^{${t}} = ${dist}\\ (\\text{m})$.`
+              };
+            }
+          ]
+        };
+
+        // --- P4 (TỰ LUẬN) GENERATORS ---
+        const P4_GEN = {
+          '10': [
+            () => {
+              const x0 = randInt(-3, 4), y0 = randInt(-3, 4), a = randInt(1, 4), b = randInt(-4, 4) || 2;
+              const c = -(a * x0 + b * y0);
+              return {
+                part: 'p4', grade: '10', topic: '[Lớp 10] Phương trình đường thẳng Oxy', level: 'Vận dụng',
+                text: `Trong mặt phẳng tọa độ $Oxy$, viết phương trình tổng quát của đường thẳng $d$ đi qua điểm $M(${x0}; ${y0})$ và song song với đường thẳng $\\Delta: ${a}x ${signed(b, 'y')} + 5 = 0$.`,
+                options: [], statements: [], shortAnswer: '',
+                explanation: `Vì $d \\parallel \\Delta$ nên $d$ nhận $\\vec{n}=(${a};${b})$ làm vectơ pháp tuyến. Phương trình $d$: $${a}(x ${signed(-x0)}) ${signed(b)}(y ${signed(-y0)}) = 0 \\Leftrightarrow ${a}x ${signed(b, 'y')} ${c !== 0 ? signed(c) : ''} = 0$.`
+              };
+            }
+          ],
+          '11': [
+            () => {
+              const a = randInt(1, 4), b = randInt(2, 6);
+              return {
+                part: 'p4', grade: '11', topic: '[Lớp 11] Giới hạn & Đạo hàm', level: 'Vận dụng',
+                text: `Tính giới hạn $L = \\lim\\limits_{x \\to ${a}} \\dfrac{x^2 - ${a * a}}{x - ${a}}$ và viết phương trình tiếp tuyến của đồ thị hàm số $y = x^2 - ${b}x + 1$ tại điểm có hoành độ $x_0 = ${a}$.`,
+                options: [], statements: [], shortAnswer: '',
+                explanation: `$L = \\lim\\limits_{x \\to ${a}} (x + ${a}) = ${2 * a}$. Với $y = x^2 - ${b}x + 1$: $y(${a}) = ${a * a - b * a + 1}$, $y'(${a}) = ${2 * a - b}$, suy ra phương trình tiếp tuyến $y = (${2 * a - b})(x - ${a}) ${signed(a * a - b * a + 1)}$.`
+              };
+            }
+          ],
+          '12': [
+            () => {
+              const m = randInt(1, 3), c0 = randInt(-2, 4);
+              const hi = m + 1;
+              const f0 = c0, fm = -2 * m * m * m + c0, fhi = hi * hi * hi - 3 * m * m * hi + c0;
+              const mx = Math.max(f0, fm, fhi), mn = Math.min(f0, fm, fhi);
+              return {
+                part: 'p4', grade: '12', topic: '[Lớp 12] GTLN – GTNN hàm số', level: 'Vận dụng',
+                text: `Tìm giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y = x^3 - ${3 * m * m}x ${c0 !== 0 ? signed(c0) : ''}$ trên đoạn $[0; ${hi}]$.`,
+                options: [], statements: [], shortAnswer: '',
+                explanation: `Ta có $y' = 3x^2 - ${3 * m * m} = 0 \\Leftrightarrow x = ${m} \\in [0; ${hi}]$ (loại $x = -${m}$). Tính $y(0)=${f0}$, $y(${m})=${fm}$, $y(${hi})=${fhi}$. Vậy $\\max = ${mx}$, $\\min = ${mn}$.`
+              };
+            },
+            () => {
+              const a = randInt(1, 4), b = randInt(1, 4), c = randInt(1, 4);
+              return {
+                part: 'p4', grade: '12', topic: '[Lớp 12] Mặt phẳng đoạn chắn Oxyz', level: 'Vận dụng',
+                text: `Trong không gian $Oxyz$, viết phương trình mặt phẳng $(P)$ đi qua ba điểm $A(${a}; 0; 0)$, $B(0; ${b}; 0)$ và $C(0; 0; ${c})$. Tính khoảng cách từ gốc tọa độ $O$ đến mặt phẳng $(P)$.`,
+                options: [], statements: [], shortAnswer: '',
+                explanation: `Phương trình đoạn chắn của $(P)$: $\\dfrac{x}{${a}} + \\dfrac{y}{${b}} + \\dfrac{z}{${c}} = 1$. Khoảng cách $d(O,(P)) = \\dfrac{1}{\\sqrt{\\frac{1}{${a * a}} + \\frac{1}{${b * b}} + \\frac{1}{${c * c}}}}$.`
+              };
+            }
+          ]
+        };
+
+        const genPools = { p1: P1_GEN, p2: P2_GEN, p3: P3_GEN, p4: P4_GEN };
+        const usedNow = new Set(avoidStems);
+        const result = [];
+        let gIdx = 0;
+
+        ['p1', 'p2', 'p3', 'p4'].forEach((pk) => {
+          const need = Number(counts[pk]) || 0;
+          if (!need) return;
+          let picked = 0;
+
+          // 1. Optional: pull matching non-duplicate questions from teacher's saved Question Bank first
+          if (Array.isArray(qBank) && qBank.length) {
+            const cands = qBank.filter((q) => q && q.part === pk && (!gSet.length || !q.grade || gSet.includes(String(q.grade))));
+            const shuffled = cands.slice().sort(() => Math.random() - 0.5);
+            for (const qb of shuffled) {
+              if (picked >= need) break;
+              const sig = String(qb.text || '').replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 70);
+              if (usedNow.has(sig)) continue;
+              usedNow.add(sig);
+              result.push({
+                ...qb,
+                id: `qb-${pk}-${Date.now()}-${picked}`,
+                options: Array.isArray(qb.options) ? qb.options.slice() : [],
+                statements: Array.isArray(qb.statements) ? qb.statements.map((s) => ({ ...s })) : []
+              });
+              picked++;
+              gIdx++;
+            }
+          }
+
+          // 2. Fill remaining slots with fresh parametric generators matching selected grades
+          const poolMap = genPools[pk];
+          const activeFns = [];
+          gSet.forEach((gn) => { if (Array.isArray(poolMap[gn])) activeFns.push(...poolMap[gn]); });
+          if (!activeFns.length) Object.values(poolMap).forEach((arr) => activeFns.push(...arr));
+
+          for (let i = picked; i < need; i++) {
+            let item = null;
+            for (let attempt = 0; attempt < 14; attempt++) {
+              const fn = activeFns[(i + attempt) % activeFns.length];
+              const cand = fn();
+              const sig = String(cand.text || '').replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 70);
+              if (!usedNow.has(sig) || attempt === 13) {
+                usedNow.add(sig);
+                item = cand;
+                break;
+              }
+            }
+            const lvl = levelQueue[gIdx % Math.max(1, levelQueue.length)] || item.level || 'Thông hiểu';
+            gIdx++;
+            result.push({
+              ...item,
+              id: `param-${pk}-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 5)}`,
+              level: lvl
+            });
+          }
+        });
+        return result;
+      }
+      window.generateParametricMathExam = generateParametricMathExam;
+
       const EXTRA_MULTI_GRADE_POOL = [
         { part: 'p1', gradeNum: '10', topic: 'Mệnh đề & Tập hợp (Lớp 10)', text: 'Cho tập hợp $A = (-2; 3]$ và $B = [1; 5)$. Tập hợp $A \\cap B$ là:', options: ['$[1; 3]$', '$(-2; 5)$', '$(-2; 1)$', '$(3; 5)$'], answerIndex: 0, explanation: 'Giao của $(-2;3]$ và $[1;5)$ là đoạn $[1;3]$.' },
         { part: 'p1', gradeNum: '10', topic: 'Tổ hợp & Xác suất (Lớp 10)', text: 'Số cách chọn $3$ học sinh từ một tổ gồm $10$ học sinh để trực nhật là:', options: ['$C_{10}^3 = 120$', '$A_{10}^3 = 720$', '$10^3 = 1000$', '$30$'], answerIndex: 0, explanation: 'Chọn không phân biệt thứ tự dùng tổ hợp: $C_{10}^3 = \\frac{10\\cdot 9\\cdot 8}{6} = 120$.' },
@@ -7330,7 +7773,8 @@ function jsonOut(o) {
         if (genBtnLabel) genBtnLabel.textContent = '⚡ Đang soạn song song bằng AI...';
 
         try {
-          if (apiKey) {
+          const genSourceMode = $('ai-gen-source')?.value || 'auto';
+          if (apiKey && genSourceMode === 'auto') {
             if (!discoveredMathModels.length) {
               status.textContent = '⚡ Đang kết nối model Gemini nhanh nhất...';
               await discoverLiveMathModels(apiKey);
@@ -7371,15 +7815,39 @@ function jsonOut(o) {
             const tStart = Date.now();
             status.textContent = `⚡ Đang soạn song song ${partTasks.length} nhóm câu hỏi (${totalQ} câu • chế độ ${isFastMode ? 'Nhanh' : 'Chi tiết'})...`;
 
+            const rwThemeMap = {
+              random: 'Đa dạng nhiều bối cảnh thực tế khác nhau (kinh tế, kỹ thuật, nông nghiệp, giao thông, thể thao, y tế, công nghệ) — mỗi câu thực tế 1 bối cảnh mới lạ',
+              kinhte: 'Ưu tiên bối cảnh Kinh tế – Tài chính – Lãi suất kép – Tối ưu lợi nhuận/chi phí doanh nghiệp',
+              xaydung: 'Ưu tiên bối cảnh Kỹ thuật – Xây dựng – Kiến trúc (cầu vòm parabol, mái nhà, bồn chứa, thiết kế tối ưu vật liệu)',
+              nongnghiep: 'Ưu tiên bối cảnh Nông nghiệp – Thủy sản – Đời sống Đồng bằng sông Cửu Long (nuôi trồng, kênh mương, kho lúa, tưới tiêu)',
+              giaothong: 'Ưu tiên bối cảnh Giao thông – Chuyển động – Vật lý (vận tốc, gia tốc, quãng đường, định vị radar Oxyz, góc nâng)',
+              doisong: 'Ưu tiên bối cảnh Thể thao – Y tế – Đời sống học đường (xác suất chẩn đoán, thống kê điểm số, quỹ đạo bóng)',
+              congnghe: 'Ưu tiên bối cảnh Công nghệ – Dữ liệu – Trí tuệ nhân tạo (mạng lưới, cảm biến không gian, phân loại xác suất Bayes)'
+            };
+            const rwKey = $('ai-realworld-theme')?.value || 'random';
+            const rwInstruction = rwThemeMap[rwKey] || rwThemeMap.random;
+            const antiRepeatOn = $('ai-anti-repeat') ? $('ai-anti-repeat').checked : true;
+            const recentStems = antiRepeatOn
+              ? [...(state.draftQuestions || []), ...(state.exams || []).slice(0, 4).flatMap((ex) => ex.questions || [])]
+                  .map((q) => String(q.text || '').replace(/\s+/g, ' ').trim().slice(0, 75))
+                  .filter(Boolean)
+                  .slice(0, 14)
+              : [];
+            const antiRepeatRule = recentStems.length
+              ? `- CHỐNG LẶP BẮT BUỘC (mã ngẫu nhiên #${Math.floor(10000 + Math.random() * 89999)}): TUYỆT ĐỐI KHÔNG lặp lại hàm số, số liệu hay kịch bản tương tự các câu đã ra gần đây: ${recentStems.map((s) => `"${s}"`).join('; ')}.`
+              : `- Sáng tạo hoàn toàn mới (mã ngẫu nhiên #${Math.floor(10000 + Math.random() * 89999)}), tránh các ví dụ sách giáo khoa quá quen thuộc.`;
+
             const taskResults = await Promise.all(partTasks.map(async (task, tIdx) => {
               const scopeTxt = makeSliceText(tIdx, partTasks.length);
-              const tPrompt = `Bạn là chuyên gia ra đề Toán THPT chuẩn Bộ GD&ĐT (GDPT 2018).
+              const tPrompt = `Bạn là chuyên gia ra đề Toán THPT chuẩn Bộ GD&ĐT (GDPT 2018 — SGK Kết nối tri thức 2026).
 Hãy tạo mảng JSON gồm CHÍNH XÁC ${task.count} câu hỏi: ${task.spec}.
 - Phạm vi: ${scopeTxt}${customTopic ? ` | Yêu cầu thêm: ${customTopic}` : ''}.
 - Tỉ lệ mức độ: ~${nb}% Nhận biết, ~${th}% Thông hiểu, ~${vd}% Vận dụng.
+- Bối cảnh thực tế: ${rwInstruction}.
+${antiRepeatRule}
 - ${expRule}
 - Với MỖI câu, đặt "needsDiagram": false nếu là câu tính toán thuần túy; đặt "needsDiagram": true CHỈ khi câu là hình học 2D/3D, đồ thị/BBT, tích phân hình phẳng, quy hoạch tuyến tính hoặc bài toán thực tế có hình minh họa.
-- Mọi công thức viết bằng LaTeX chuẩn trong $...$, tự kiểm tra đáp án chính xác 100%.
+- Mọi công thức viết bằng LaTeX chuẩn trong $...$ (chỉ escape đúng 1 lần trong JSON), tự kiểm tra đáp án chính xác 100%.
 - Mỗi object gồm: "part", "topic", "level" ("Nhận biết"|"Thông hiểu"|"Vận dụng"), "needsDiagram", "text", "options", "answerIndex", "statements", "shortAnswer", "tolerance", "explanation". Chỉ trả về mảng JSON thuần.`;
 
               const resPart = await callGeminiMathModels(apiKey, [{ text: tPrompt }], true, { preferFast: isFastMode, timeoutMs: 55000 });
@@ -7425,38 +7893,24 @@ Hãy tạo mảng JSON gồm CHÍNH XÁC ${task.count} câu hỏi: ${task.spec}.
           }
 
           if (!generated) {
-            const allSeed = [...EXTRA_MULTI_GRADE_POOL];
-            let globalIdx = 0;
-            const pick = (part, n) => {
-              const pool = allSeed.filter((q) => q.part === part);
-              const out = [];
-              for (let i = 0; i < n; i++) {
-                const src = pool[i % pool.length];
-                const chapObj = chosenChaps[globalIdx % chosenChaps.length];
-                const lvl = levelQueue[globalIdx % levelQueue.length] || 'Thông hiểu';
-                globalIdx++;
-                out.push({
-                  ...src,
-                  id: `gen-${part}-${Date.now()}-${i}`,
-                  topic: src.topic || `[Lớp ${chapObj.gradeNum}] ${chapObj.title.split('.')[0]}`,
-                  level: lvl,
-                  options: src.options ? src.options.slice() : [],
-                  statements: src.statements ? src.statements.map((st) => ({ ...st })) : []
-                });
-              }
-              return out;
-            };
-            const p4List = Array.from({ length: c4 }, (_, i) => {
-              const chapObj = chosenChaps[globalIdx % chosenChaps.length];
-              const lvl = levelQueue[globalIdx % levelQueue.length] || 'Vận dụng';
-              globalIdx++;
-              return {
-                id: `gen-p4-${Date.now()}-${i}`, part: 'p4', topic: `[Lớp ${chapObj.gradeNum}] ${chapObj.title.split('.')[0]}`, level: lvl,
-                text: `Bài toán tự luận (${chapObj.title} — Lớp ${chapObj.gradeNum}): Tìm giá trị lớn nhất và nhỏ nhất của hàm số $y = x^3 - 3x + 1$ trên đoạn $[0; 2]$ (trình bày từng bước hoặc chụp ảnh bài làm giấy).`,
-                options: [], statements: [], shortAnswer: '', explanation: 'Tính $y\'=3x^2-3=0 \\Rightarrow x=1 \\in [0;2]$. So sánh $y(0)=1$, $y(1)=-1$, $y(2)=3$ suy ra $\\max = 3$ tại $x=2$, $\\min = -1$ tại $x=1$.'
-              };
+            const antiRepeatOn = $('ai-anti-repeat') ? $('ai-anti-repeat').checked : true;
+            const avoidStems = new Set(antiRepeatOn
+              ? [...(state.draftQuestions || []), ...(state.exams || []).slice(0, 6).flatMap((ex) => ex.questions || [])]
+                  .map((q) => String(q.text || '').replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 70))
+              : []);
+            const useQBankFirst = genSourceMode === 'qbank_mix';
+            generated = generateParametricMathExam({
+              grades: gradeNums.length ? gradeNums : ['12'],
+              counts: { p1: c1, p2: c2, p3: c3, p4: c4 },
+              levelQueue,
+              chosenChaps,
+              qBank: useQBankFirst ? (state.questionBank || []) : [],
+              avoidStems,
+              contextTheme: $('ai-realworld-theme')?.value || 'random'
             });
-            generated = [...pick('p1', c1), ...pick('p2', c2), ...pick('p3', c3), ...p4List];
+            usedModelTag = useQBankFirst
+              ? ' [Kho câu hỏi + Tham số hóa 10–12 • 0 API]'
+              : ' [Bộ sinh tham số hóa 10–12 • 0 API]';
           }
 
           // Identify questions needing custom AI diagrams (without blocking Step 2!)
@@ -27728,6 +28182,76 @@ ${pagesHtml}
         });
         document.getElementById('btn-dq-mathstage')?.addEventListener('click', () => {
           openMathStageProExportModal(state.draftQuestions || [], dx3.headerMeta || {});
+        });
+
+        function detectGradeFromMetaOrText(meta, fileName, text) {
+          const raw = `${meta?.subjectGrade || ''} ${meta?.examTitle || ''} ${fileName || ''} ${text || ''}`.toLowerCase();
+          if (/(lớp\s*10|toán\s*10|khối\s*10|oxy|parabol|mệnh đề)/.test(raw)) return '10';
+          if (/(lớp\s*11|toán\s*11|khối\s*11|cấp số|lượng giác|lôgarit|giới hạn)/.test(raw)) return '11';
+          if (/(lớp\s*12|toán\s*12|khối\s*12|oxyz|tích phân|nguyên hàm|bayes|tiệm cận)/.test(raw)) return '12';
+          return '';
+        }
+
+        function saveDx3QuestionsToBank(qs, sourceName, meta = {}) {
+          if (!Array.isArray(qs) || !qs.length) return 0;
+          if (!Array.isArray(state.questionBank)) state.questionBank = [];
+          const existingSigs = new Set(state.questionBank.map((x) => String(x.text || '').replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 80)));
+          let added = 0;
+          qs.forEach((q, idx) => {
+            const cleanText = String(q.text || '').trim();
+            if (!cleanText) return;
+            const sig = cleanText.replace(/\s+/g, ' ').toLowerCase().slice(0, 80);
+            if (existingSigs.has(sig)) return;
+            existingSigs.add(sig);
+            const gNum = detectGradeFromMetaOrText(meta, sourceName, cleanText);
+            state.questionBank.unshift({
+              id: 'qb-word-' + Date.now() + '-' + idx + '-' + Math.random().toString(36).slice(2, 5),
+              part: q.part || 'p1',
+              grade: gNum,
+              topic: `${gNum ? `[Lớp ${gNum}] ` : ''}${sourceName ? sourceName.replace(/\.docx$/i, '').slice(0, 32) : 'Đề Word'}`,
+              level: q.level || 'Thông hiểu',
+              text: cleanText,
+              options: q.part === 'p1' ? (Array.isArray(q.options) ? q.options.slice(0, 4) : ['A', 'B', 'C', 'D']) : [],
+              answerIndex: q.part === 'p1' ? (Number(q.answerIndex) || 0) : 0,
+              statements: q.part === 'p2' ? (Array.isArray(q.statements) ? q.statements.slice(0, 4).map((s) => ({ text: s.text, isTrue: Boolean(s.isTrue) })) : []) : [],
+              shortAnswer: q.part === 'p3' ? String(q.shortAnswer || '').trim() : '',
+              explanation: q.explanation || '',
+              imgDataUrl: q.imgDataUrl || ''
+            });
+            added++;
+          });
+          if (added > 0) {
+            saveState();
+            if (typeof updateQBankBadge === 'function') updateQBankBadge();
+          }
+          return added;
+        }
+
+        document.getElementById('dx3-btn-save-qbank')?.addEventListener('click', () => {
+          if (!dx3.questions.length) { showToast('Chưa có câu hỏi nào để lưu vào Kho!', 'warning'); return; }
+          const added = saveDx3QuestionsToBank(dx3.questions, dx3.fileName || 'Đề Word', dx3.headerMeta || {});
+          showToast(added > 0
+            ? `✓ Đã lưu thêm ${added} câu vào Kho câu hỏi (tổng ${state.questionBank.length} câu)!`
+            : 'Tất cả câu hỏi trong đề này đã có sẵn trong Kho câu hỏi.', added > 0 ? 'success' : 'info');
+        });
+
+        document.getElementById('dx3-batch-qbank-input')?.addEventListener('change', async (e) => {
+          const files = Array.from(e.target.files || []).filter((f) => /\.docx$/i.test(f.name));
+          e.target.value = '';
+          if (!files.length) return;
+          showToast(`⏳ Đang nạp hàng loạt ${files.length} file Word vào Kho câu hỏi...`, 'info');
+          let totalAdded = 0, okFiles = 0;
+          for (const f of files) {
+            try {
+              const buf = await f.arrayBuffer();
+              const res = await parseDocxOmmlExam(buf);
+              if (res && Array.isArray(res.questions) && res.questions.length) {
+                totalAdded += saveDx3QuestionsToBank(res.questions, f.name, res.headerMeta || {});
+                okFiles++;
+              }
+            } catch (err) { console.error('Batch Word import error:', f.name, err); }
+          }
+          showToast(`✓ Đã nạp ${okFiles}/${files.length} file Word — thêm ${totalAdded} câu mới vào Kho (tổng ${state.questionBank.length} câu)!`, 'success');
         });
       })();
 
